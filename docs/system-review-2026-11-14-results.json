@@ -1,0 +1,63 @@
+{
+  "review_date": "2026-11-14",
+  "timezone": "Asia/Shanghai",
+  "runtime_modified": false,
+  "live_experiment": {
+    "trip_id": "6b9a9918-6434-41b5-8050-3ceb8d5e1124",
+    "run_id": "b3d90e5b-e3ba-47a6-877e-c12c3836405b",
+    "request_id": "audit-20261114-small-01",
+    "submission_path": "Repository.create followed by existing worker recovery scanner",
+    "scenario": "Hangzhou, one day, one attraction and lunch, no overnight stay, one traveler, no budget cap",
+    "status": "PARTIAL",
+    "stage": "PLANNING",
+    "elapsed_seconds": 46.7,
+    "research_elapsed_ms": 33903,
+    "planning_model_elapsed_ms": 104,
+    "poi_queries": 6,
+    "successful_poi_queries": 6,
+    "available_candidates": {"activity": 11, "meal": 15, "hotel": 0},
+    "selected_candidates": {"activity": 1, "meal": 1, "hotel": 0},
+    "completed_model_requests": 7,
+    "completed_model_input_tokens": 59787,
+    "completed_model_output_tokens": 4494,
+    "largest_model_input_tokens": 20953,
+    "event_count": 51,
+    "plan_artifact_count": 0,
+    "validation_record_count": 0,
+    "exception_chain": ["UserError", "BadRequestError", "HTTPStatusError"]
+  },
+  "schema_probes": [
+    {
+      "case": "original_plan_draft_output_schema",
+      "max_output_tokens": 16,
+      "http_status": 400,
+      "error": "Invalid json schema: unknown variant `date`, expected one of `email`, `hostname`, `ipv4`, `ipv6`, `uuid`"
+    },
+    {
+      "case": "output_schema_without_date_and_datetime_formats",
+      "max_output_tokens": 16,
+      "accepted": true,
+      "response_status": "incomplete",
+      "limitation": "Only request compatibility was tested, not a complete plan or tool cycle. Domain validation was not changed."
+    }
+  ],
+  "offline_probes": [
+    {"case": "baseline", "verdict": "PASS", "rules": ["all"]},
+    {"case": "single_activity_without_meals_or_hours", "verdict": "PASS", "rules": ["all"]},
+    {"case": "report_gap_dropped_by_plan", "verdict": "PASS", "rules": ["all"]},
+    {"case": "driving_against_transit_requirement", "verdict": "PASS", "rules": ["all"]},
+    {"case": "two_transfers_only_one_transport_fee", "verdict": "PASS", "rules": ["all"]},
+    {"case": "no_overnight_with_default_budget", "verdict": "UNKNOWN", "rules": ["budget"]},
+    {"case": "empty_selection_all_not_needed", "discovery_complete": true},
+    {"case": "route_only_version_diff", "diff": {"added": [], "removed": [], "changed": []}},
+    {"case": "expired_run_reclaimed", "claimed": true, "heartbeat_error": "TimeoutError", "status": "RUNNING"},
+    {"case": "account_delete_v2_retention", "user_exists": false, "trip_exists": true, "run_exists": true}
+  ],
+  "configuration_observations": {"verified_source_domains_configured": false},
+  "limitations": [
+    "One live scenario does not establish an overall success rate.",
+    "The live experiment bypassed HTTP authentication and form normalization; no browser E2E was performed.",
+    "Offline fixtures used an isolated in-memory database and did not delete the real user.",
+    "No production runtime changes, deployment, concurrency load test, or public penetration test was performed."
+  ]
+}

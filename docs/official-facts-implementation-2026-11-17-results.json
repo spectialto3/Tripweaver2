@@ -1,0 +1,1859 @@
+{
+  "date": "2026-11-17",
+  "experiments": [
+    {
+      "trip_id": "a6d01b85-35e4-4aff-95e0-d1c23ae20946",
+      "run_id": "5401ee4b-6afb-4dc8-97a8-fac878472c44",
+      "status": "PARTIAL",
+      "stage": "RESEARCH",
+      "started_at": "2026-11-16 17:58:33.822365+00:00",
+      "finished_at": "2026-11-16 17:59:44.585936+00:00",
+      "elapsed_seconds": 70.8,
+      "counters": {
+        "research": 1,
+        "workflow": 1,
+        "amap_http": 3,
+        "poi_search": 3,
+        "tavily_http": 6,
+        "model_input_tokens": 113953,
+        "model_output_tokens": 6906
+      },
+      "outcome": null,
+      "failure": {
+        "code": "CALL_BUDGET_EXCEEDED",
+        "stage": "RESEARCH",
+        "message": "Agent 调用次数预算已耗尽，请查看阶段结果后继续调整。",
+        "diagnostics": {
+          "exception_chain": [
+            {
+              "frames": [
+                {
+                  "file": "run.py",
+                  "line": 610,
+                  "function": "run"
+                },
+                {
+                  "file": "run.py",
+                  "line": 1909,
+                  "function": "_run_impl"
+                },
+                {
+                  "file": "run_loop.py",
+                  "line": 2905,
+                  "function": "run_single_turn"
+                },
+                {
+                  "file": "turn_resolution.py",
+                  "line": 4053,
+                  "function": "get_single_step_result_from_response"
+                },
+                {
+                  "file": "run_loop.py",
+                  "line": 2895,
+                  "function": "after_invocation_validation"
+                },
+                {
+                  "file": "_asyncio_tasks.py",
+                  "line": 104,
+                  "function": "gather_with_cancel"
+                },
+                {
+                  "file": "app/app/agents/v2/telemetry.py",
+                  "line": 51,
+                  "function": "on_llm_end"
+                },
+                {
+                  "file": "app/app/persistence/repository.py",
+                  "line": 221,
+                  "function": "record_model_usage"
+                }
+              ],
+              "error_type": "BudgetExceeded"
+            }
+          ]
+        },
+        "recoverable": true,
+        "elapsed_seconds": 70.8,
+        "partial_artifact_ids": [
+          "69c4dc30-d029-4b21-989f-a59a4aeddf56",
+          "4623ac19-324b-4c0f-840e-9d9d9f331b75",
+          "1f05b399-9ae6-4abc-ba2c-bf5b9fa0c2e4",
+          "932f8c8a-0365-42e5-805e-7953108f2f82",
+          "c98a3d38-7be0-432e-9025-e667cdbfffc5",
+          "320b5507-4822-4dce-8aa7-160757a762ae",
+          "ed522ee2-cae9-41ce-b79f-7616b74b09d0",
+          "4db05c72-278f-47ce-9c28-b41af8d0ac1e",
+          "97af4d80-c967-48be-9cc3-1975f4d2e0b6"
+        ]
+      },
+      "delivery_level": null,
+      "gap_resolution": null,
+      "validations": [],
+      "plans": [],
+      "verified_facts": [],
+      "web": [
+        {
+          "operation": "web_search",
+          "status": "OK",
+          "provider_code": null,
+          "source": "https://api.tavily.com/search",
+          "query": null,
+          "domains": null,
+          "usage": {
+            "credits": 1
+          },
+          "content_truncated": null,
+          "characters": 0,
+          "results": [
+            {
+              "url": "https://news.qq.com/rain/a/20250425A04F7400",
+              "title": "提前收藏！杭州博物馆“五一”开放时间＋预约入口_腾讯新闻"
+            },
+            {
+              "url": "https://hk.trip.com/travel-guide/attraction/hangzhou/hangzhou-museum-88616",
+              "title": "杭州博物館門票【2026】- 預約、開放時間、評論及資訊 | Trip.com"
+            },
+            {
+              "url": "https://www.hangzhou.gov.cn/art/2024/3/28/art_812269_59095252.html",
+              "title": "杭州亚运会博物馆、游泳场地陆续面向公众开放"
+            },
+            {
+              "url": "https://wgly.hangzhou.gov.cn/art/2023/1/30/art_1229505585_58944126.html",
+              "title": "“宋”福杭州年 | 博物馆里“涨姿势”"
+            }
+          ],
+          "facts": []
+        },
+        {
+          "operation": "web_search",
+          "status": "OK",
+          "provider_code": null,
+          "source": "https://api.tavily.com/search",
+          "query": null,
+          "domains": null,
+          "usage": {
+            "credits": 1
+          },
+          "content_truncated": null,
+          "characters": 0,
+          "results": [
+            {
+              "url": "https://jrsh.hangzhou.com.cn/read/content/2023-07/29/content_8589412.htm",
+              "title": "杭州最全博物馆攻略 哪些全周开放？哪些周一闭馆？哪些周二闭馆？如何预约？ -今日生活-杭州网"
+            },
+            {
+              "url": "https://baike.baidu.com/item/%E6%9D%AD%E5%B7%9E%E5%8D%9A%E7%89%A9%E9%A6%86/5133976",
+              "title": "杭州博物馆"
+            },
+            {
+              "url": "https://au.trip.com/travel-guide/attraction/hangzhou/hangzhou-museum-88616?locale=zh-HK&curr=HKD",
+              "title": "Hangzhou Museum Tickets [2026] - Promos, Prices, Reviews & Opening Hours | Trip.com"
+            },
+            {
+              "url": "https://www.hangzhou.gov.cn/art/2024/3/28/art_812269_59095252.html",
+              "title": "杭州亚运会博物馆、游泳场地陆续面向公众开放"
+            }
+          ],
+          "facts": []
+        },
+        {
+          "operation": "web_extract",
+          "status": "OK",
+          "provider_code": null,
+          "source": "https://jrsh.hangzhou.com.cn/read/content/2023-07/29/content_8589412.htm",
+          "query": null,
+          "domains": null,
+          "usage": null,
+          "content_truncated": false,
+          "characters": 3084,
+          "results": [],
+          "facts": []
+        },
+        {
+          "operation": "web_search",
+          "status": "OK",
+          "provider_code": null,
+          "source": "https://api.tavily.com/search",
+          "query": null,
+          "domains": null,
+          "usage": {
+            "credits": 1
+          },
+          "content_truncated": null,
+          "characters": 0,
+          "results": [
+            {
+              "url": "https://zhuanlan.zhihu.com/p/33138100",
+              "title": "杭州博物馆参观指南"
+            },
+            {
+              "url": "https://news.qq.com/rain/a/20250425A04F7400",
+              "title": "提前收藏！杭州博物馆“五一”开放时间＋预约入口_腾讯新闻"
+            },
+            {
+              "url": "https://zjumaa.zju.edu.cn/71813/list.htm",
+              "title": "参观预约"
+            },
+            {
+              "url": "https://zjnews.zjol.com.cn/zjnews/202403/t20240327_26738908.shtml",
+              "title": "杭州亚运会博物馆4月3日起正式对公众开放"
+            }
+          ],
+          "facts": []
+        },
+        {
+          "operation": "web_search",
+          "status": "OK",
+          "provider_code": null,
+          "source": "https://api.tavily.com/search",
+          "query": null,
+          "domains": null,
+          "usage": {
+            "credits": 1
+          },
+          "content_truncated": null,
+          "characters": 0,
+          "results": [
+            {
+              "url": "https://zhuanlan.zhihu.com/p/33138100",
+              "title": "杭州博物馆参观指南"
+            },
+            {
+              "url": "https://au.trip.com/travel-guide/attraction/hangzhou/hangzhou-museum-88616?locale=zh-HK&curr=HKD",
+              "title": "Hangzhou Museum Tickets [2026] - Promos, Prices, Reviews & Opening Hours | Trip.com"
+            },
+            {
+              "url": "https://m.hz.bendibao.com/tour/93844.shtm",
+              "title": "2026浙江省博物馆参观攻略（时间地点+预约入口+展览活动+交通）- 杭州本地宝"
+            },
+            {
+              "url": "https://hznews.hangzhou.com.cn/chengshi/content/2020-11/16/content_7854756.htm",
+              "title": "明天起，杭州博物馆部分场馆暂时关闭-杭州新闻中心-杭州网"
+            },
+            {
+              "url": "https://www.zmnh.com/henryhtml/service_reference_anji.html",
+              "title": "浙江自然博物院"
+            }
+          ],
+          "facts": []
+        },
+        {
+          "operation": "web_extract",
+          "status": "OK",
+          "provider_code": null,
+          "source": "https://wgly.hangzhou.gov.cn/art/2023/1/30/art_1229505585_58944126.html",
+          "query": null,
+          "domains": null,
+          "usage": null,
+          "content_truncated": false,
+          "characters": 1585,
+          "results": [],
+          "facts": []
+        }
+      ],
+      "published_versions": 0
+    },
+    {
+      "trip_id": "c928fa30-7dde-4f52-a3e6-66c2591b8f61",
+      "run_id": "9a3dfe7d-ce6e-4a68-ae00-edc2a19a63f8",
+      "status": "PARTIAL",
+      "stage": "RESEARCH",
+      "started_at": "2026-11-16 18:10:05.726092+00:00",
+      "finished_at": "2026-11-16 18:10:12.964865+00:00",
+      "elapsed_seconds": 7.2,
+      "counters": {
+        "research": 1,
+        "workflow": 1,
+        "amap_http": 1,
+        "poi_search": 1,
+        "tavily_http": 1,
+        "model_input_tokens": 10005,
+        "model_output_tokens": 727
+      },
+      "outcome": null,
+      "failure": {
+        "code": "EXECUTION_ERROR",
+        "stage": "RESEARCH",
+        "message": "执行失败（ModelBehaviorError），请检查配置或重试",
+        "diagnostics": {
+          "exception_chain": [
+            {
+              "frames": [
+                {
+                  "file": "tool_execution.py",
+                  "line": 2071,
+                  "function": "_execute_single_tool_body"
+                },
+                {
+                  "file": "tool_execution.py",
+                  "line": 2208,
+                  "function": "_await_invoke_task"
+                },
+                {
+                  "file": "tool_execution.py",
+                  "line": 2091,
+                  "function": "_invoke_tool_and_run_post_invoke"
+                },
+                {
+                  "file": "tool.py",
+                  "line": 2289,
+                  "function": "_invoke_function_tool_with_metadata"
+                },
+                {
+                  "file": "tool.py",
+                  "line": 699,
+                  "function": "__call__"
+                },
+                {
+                  "file": "tool.py",
+                  "line": 2814,
+                  "function": "_on_invoke_tool_impl"
+                },
+                {
+                  "file": "tool.py",
+                  "line": 2781,
+                  "function": "_prepare_arguments"
+                },
+                {
+                  "file": "tool.py",
+                  "line": 1978,
+                  "function": "_parse_function_tool_json_input"
+                }
+              ],
+              "error_type": "ModelBehaviorError"
+            }
+          ]
+        },
+        "recoverable": true,
+        "elapsed_seconds": 7.2,
+        "partial_artifact_ids": [
+          "9e482979-54be-4e38-98c1-f2bc1252986e"
+        ]
+      },
+      "delivery_level": null,
+      "gap_resolution": null,
+      "validations": [],
+      "plans": [],
+      "verified_facts": [],
+      "web": [],
+      "published_versions": 0
+    },
+    {
+      "trip_id": "c928fa30-7dde-4f52-a3e6-66c2591b8f61",
+      "run_id": "acbb1f24-74ff-4602-bb53-abd3eb1ec59a",
+      "status": "PARTIAL",
+      "stage": "PLANNING",
+      "started_at": "2026-11-16 18:15:16.989316+00:00",
+      "finished_at": "2026-11-16 18:17:46.621928+00:00",
+      "elapsed_seconds": 149.6,
+      "counters": {
+        "planning": 1,
+        "research": 1,
+        "workflow": 1,
+        "amap_http": 1,
+        "tavily_http": 3,
+        "model_input_tokens": 43285,
+        "model_output_tokens": 11070,
+        "tool_argument_errors": 2
+      },
+      "outcome": null,
+      "failure": {
+        "code": "EXECUTION_ERROR",
+        "stage": "PLANNING",
+        "message": "执行失败（UserError），请检查配置或重试",
+        "diagnostics": {
+          "exception_chain": [
+            {
+              "frames": [
+                {
+                  "file": "tool_planning.py",
+                  "line": 1002,
+                  "function": "_execute_tool_plan"
+                },
+                {
+                  "file": "_asyncio_tasks.py",
+                  "line": 104,
+                  "function": "gather_with_cancel"
+                },
+                {
+                  "file": "tool_execution.py",
+                  "line": 2358,
+                  "function": "execute_function_tool_calls"
+                },
+                {
+                  "file": "tool_execution.py",
+                  "line": 1631,
+                  "function": "execute"
+                },
+                {
+                  "file": "tool_execution.py",
+                  "line": 1687,
+                  "function": "_drain_pending_tasks"
+                },
+                {
+                  "file": "tool_execution.py",
+                  "line": 1721,
+                  "function": "_raise_failure_after_draining_siblings"
+                },
+                {
+                  "file": "tool_execution.py",
+                  "line": 350,
+                  "function": "_record_completed_function_tool_tasks"
+                },
+                {
+                  "file": "tool_execution.py",
+                  "line": 1861,
+                  "function": "_run_single_tool"
+                }
+              ],
+              "error_type": "UserError"
+            },
+            {
+              "frames": [
+                {
+                  "file": "tool_execution.py",
+                  "line": 2208,
+                  "function": "_await_invoke_task"
+                },
+                {
+                  "file": "tool_execution.py",
+                  "line": 2091,
+                  "function": "_invoke_tool_and_run_post_invoke"
+                },
+                {
+                  "file": "tool.py",
+                  "line": 2289,
+                  "function": "_invoke_function_tool_with_metadata"
+                },
+                {
+                  "file": "app/app/agents/v2/runtime.py",
+                  "line": 75,
+                  "function": "invoke"
+                },
+                {
+                  "file": "tool.py",
+                  "line": 699,
+                  "function": "__call__"
+                },
+                {
+                  "file": "tool.py",
+                  "line": 2825,
+                  "function": "_on_invoke_tool_impl"
+                },
+                {
+                  "file": "app/app/tools/travel.py",
+                  "line": 504,
+                  "function": "load_plan_version"
+                },
+                {
+                  "file": "app/app/persistence/repository.py",
+                  "line": 249,
+                  "function": "artifact"
+                }
+              ],
+              "error_type": "NotFound"
+            }
+          ]
+        },
+        "recoverable": true,
+        "elapsed_seconds": 149.6,
+        "partial_artifact_ids": [
+          "63888a64-2052-4cc1-8e46-0d575b633e11",
+          "3dacb948-0d46-4f88-9f0b-7bcc87b4664a",
+          "bbb7b221-166c-40a5-956a-15f9f3b3e715",
+          "f43b56cc-edcc-4dac-8053-fd89728439c2",
+          "68654e2c-d67f-4c04-877a-ae5eb5cd2b27",
+          "a86e0b47-c882-47a7-8f6c-0bdffbda8e27",
+          "6a7db64f-0efb-401c-a55e-15ad372890ed",
+          "0656af8e-11f4-4ccf-a9f1-999691f4655c",
+          "1980eadf-2c23-4cf8-a4b9-be6c49acc86a",
+          "4641f0e5-8315-44f2-9ccf-cbadb841fc33"
+        ]
+      },
+      "delivery_level": null,
+      "gap_resolution": null,
+      "validations": [],
+      "plans": [],
+      "verified_facts": [
+        {
+          "id": "e1f55da5-4e3a-4bec-9b3d-df71f82d8876",
+          "field": "route",
+          "value": "{\"duration_minutes\": 0.016666666666666666, \"distance_meters\": 1.0, \"queried_at\": \"2026-11-16T18:17:40.056964+00:00\", \"temporal_scope\": \"reference\", \"walking_distance_meters\": 1.0}",
+          "status": "VERIFIED",
+          "payload": null,
+          "entity_id": "B0JAO7X58K:B0JAO7X58K:walking",
+          "applies_on": [],
+          "expires_at": "2026-11-16T19:17:39.975500Z",
+          "source_url": "https://restapi.amap.com/v3/direction/walking",
+          "observed_at": "2026-11-16T18:17:39.975500Z",
+          "schema_version": 1
+        }
+      ],
+      "web": [
+        {
+          "operation": "web_search",
+          "status": "OK",
+          "provider_code": null,
+          "source": "https://api.tavily.com/search",
+          "query": "杭州亚运会博物馆",
+          "domains": [],
+          "usage": {
+            "credits": 1
+          },
+          "content_truncated": null,
+          "characters": 0,
+          "results": [
+            {
+              "url": "https://tidenews.com.cn/news.html?id=2758243",
+              "title": "再“办”一次亚运会？杭州这家新博物馆做到了 - 潮新闻"
+            },
+            {
+              "url": "https://zjnews.zjol.com.cn/zjnews/202403/t20240327_26738908.shtml",
+              "title": "杭州亚运会博物馆4月3日起正式对公众开放"
+            },
+            {
+              "url": "https://baike.baidu.com/item/%E6%9D%AD%E5%B7%9E%E4%BA%9A%E8%BF%90%E4%BC%9A%E5%8D%9A%E7%89%A9%E9%A6%86/62046728",
+              "title": "杭州亚运会博物馆"
+            },
+            {
+              "url": "https://www.youtube.com/watch?v=sbXLN50iML4",
+              "title": "杭州亚运会博物馆：“AI＋VR”带你提前感受亚运赛场"
+            },
+            {
+              "url": "https://hznews.hangzhou.com.cn/wenti/content/2024-03/28/content_8707665.htm",
+              "title": "杭州亚运会博物馆、游泳场地陆续面向公众开放-杭州新闻中心-杭州网"
+            }
+          ],
+          "facts": []
+        },
+        {
+          "operation": "web_search",
+          "status": "OK",
+          "provider_code": null,
+          "source": "https://api.tavily.com/search",
+          "query": "杭州亚运会博物馆 开放时间 预约",
+          "domains": [
+            "hangzhou.gov.cn"
+          ],
+          "usage": {
+            "credits": 1
+          },
+          "content_truncated": null,
+          "characters": 0,
+          "results": [
+            {
+              "url": "https://www.hangzhou.gov.cn/art/2024/3/28/art_812269_59095252.html",
+              "title": "杭州亚运会博物馆、游泳场地陆续面向公众开放"
+            },
+            {
+              "url": "https://wgly.hangzhou.gov.cn/art/2024/3/4/art_1229505585_58953033.html",
+              "title": "杭州这些亚运场馆以后做什么？看这里！"
+            },
+            {
+              "url": "https://wgly.hangzhou.gov.cn/art/2023/4/14/art_1229697384_58945916.html",
+              "title": "杭州博物馆"
+            },
+            {
+              "url": "https://wgly.hangzhou.gov.cn/art/2022/12/7/art_1229696394_58943282.html",
+              "title": "中国京杭大运河博物馆"
+            },
+            {
+              "url": "https://wgly.hangzhou.gov.cn/art/2023/1/30/art_1229505585_58944126.html",
+              "title": "“宋”福杭州年 | 博物馆里“涨姿势”"
+            }
+          ],
+          "facts": []
+        },
+        {
+          "operation": "web_extract",
+          "status": "OK",
+          "provider_code": null,
+          "source": "https://www.hangzhou.gov.cn/art/2024/3/28/art_812269_59095252.html",
+          "query": null,
+          "domains": null,
+          "usage": null,
+          "content_truncated": false,
+          "characters": 881,
+          "results": [],
+          "facts": []
+        },
+        {
+          "operation": "verify_public_fact",
+          "status": "UNKNOWN",
+          "provider_code": "CLAIM_NOT_SUPPORTED",
+          "source": "https://www.hangzhou.gov.cn/art/2024/3/28/art_812269_59095252.html",
+          "query": null,
+          "domains": null,
+          "usage": null,
+          "content_truncated": null,
+          "characters": 0,
+          "results": [],
+          "facts": []
+        },
+        {
+          "operation": "verify_public_fact",
+          "status": "UNKNOWN",
+          "provider_code": "CLAIM_NOT_SUPPORTED",
+          "source": "https://www.hangzhou.gov.cn/art/2024/3/28/art_812269_59095252.html",
+          "query": null,
+          "domains": null,
+          "usage": null,
+          "content_truncated": null,
+          "characters": 0,
+          "results": [],
+          "facts": []
+        }
+      ],
+      "published_versions": 0
+    },
+    {
+      "trip_id": "c928fa30-7dde-4f52-a3e6-66c2591b8f61",
+      "run_id": "7b4a5e8b-85cf-4aad-91d3-eeea15f57563",
+      "status": "FAILED",
+      "stage": "PLANNING",
+      "started_at": "2026-11-16 18:38:20.624796+00:00",
+      "finished_at": "2026-11-16 18:39:06.430492+00:00",
+      "elapsed_seconds": 45.8,
+      "counters": {
+        "planning": 1,
+        "workflow": 1,
+        "model_input_tokens": 70943,
+        "model_output_tokens": 5265
+      },
+      "outcome": null,
+      "failure": {
+        "code": "EXECUTION_ERROR",
+        "stage": "PLANNING",
+        "message": "执行失败（MaxTurnsExceeded），请检查配置或重试",
+        "diagnostics": {
+          "exception_chain": [
+            {
+              "frames": [
+                {
+                  "file": "app/app/application/planning_workflow.py",
+                  "line": 104,
+                  "function": "advance"
+                },
+                {
+                  "file": "app/app/agents/v2/runtime.py",
+                  "line": 341,
+                  "function": "plan"
+                },
+                {
+                  "file": "app/app/agents/v2/runtime.py",
+                  "line": 280,
+                  "function": "invoke"
+                },
+                {
+                  "file": "tool.py",
+                  "line": 699,
+                  "function": "__call__"
+                },
+                {
+                  "file": "agent.py",
+                  "line": 1044,
+                  "function": "_run_agent_impl"
+                },
+                {
+                  "file": "run.py",
+                  "line": 352,
+                  "function": "run"
+                },
+                {
+                  "file": "run.py",
+                  "line": 610,
+                  "function": "run"
+                },
+                {
+                  "file": "run.py",
+                  "line": 1622,
+                  "function": "_run_impl"
+                }
+              ],
+              "error_type": "MaxTurnsExceeded"
+            }
+          ]
+        },
+        "recoverable": true,
+        "elapsed_seconds": 45.8,
+        "partial_artifact_ids": []
+      },
+      "delivery_level": null,
+      "gap_resolution": null,
+      "validations": [],
+      "plans": [],
+      "verified_facts": [],
+      "web": [],
+      "published_versions": 0
+    },
+    {
+      "trip_id": "c928fa30-7dde-4f52-a3e6-66c2591b8f61",
+      "run_id": "97b48814-cd9d-4b17-ab4e-a8428d6c5404",
+      "status": "PARTIAL",
+      "stage": "REVISION",
+      "started_at": "2026-11-16 18:50:56.981194+00:00",
+      "finished_at": "2026-11-16 18:52:52.935636+00:00",
+      "elapsed_seconds": 116.0,
+      "counters": {
+        "planning": 2,
+        "research": 1,
+        "workflow": 3,
+        "tavily_http": 1,
+        "model_input_tokens": 55946,
+        "model_output_tokens": 12279
+      },
+      "outcome": {
+        "status": "PARTIAL",
+        "plan_id": "c84b5f0b-5483-4251-a004-f1cd63549db2",
+        "summary": "已生成建议行程；关键事实尚未确认，请逐项查看验证结果。",
+        "questions": []
+      },
+      "failure": null,
+      "delivery_level": "SUGGESTED",
+      "gap_resolution": {
+        "all_gaps": [
+          {
+            "id": "gap-20261118-museum-open-hours",
+            "date": "2026-11-18",
+            "field": "opening_hours",
+            "message": "杭州亚运会博物馆2026-11-18的开放时间未核实，09:30至11:30参观时段是否在开放时间内无法确认，建议出发前通过官方渠道核实。",
+            "category": null,
+            "critical": true,
+            "entity_id": "B0JAO7X58K",
+            "resolved_by": []
+          },
+          {
+            "id": "gap-20261118-museum-reservation",
+            "date": "2026-11-18",
+            "field": "reservation",
+            "message": "杭州亚运会博物馆当前预约条件（是否需预约、预约渠道、余票情况）未核实，不宣称余票或本人预约确认。",
+            "category": null,
+            "critical": true,
+            "entity_id": "B0JAO7X58K",
+            "resolved_by": []
+          },
+          {
+            "id": "gap-1bb0d12fd7cad613c61abbdb",
+            "date": "2026-11-18",
+            "field": "reservation_channel",
+            "message": "杭州亚运会博物馆当前预约条件（是否需预约、预约渠道、余票情况）未核实，不宣称余票或本人预约确认。",
+            "category": null,
+            "critical": true,
+            "entity_id": "B0JAO7X58K",
+            "resolved_by": []
+          },
+          {
+            "id": "gap-0036ac1ac8b4859b5aee3301",
+            "date": "2026-11-18",
+            "field": "reservation_availability",
+            "message": "杭州亚运会博物馆当前预约条件（是否需预约、预约渠道、余票情况）未核实，不宣称余票或本人预约确认。",
+            "category": null,
+            "critical": true,
+            "entity_id": "B0JAO7X58K",
+            "resolved_by": []
+          },
+          {
+            "id": "gap-20261118-museum-ticket",
+            "date": "2026-11-18",
+            "field": "cost",
+            "message": "杭州亚运会博物馆门票费用未核实，因无预算上限不作为硬性阻塞，但保留未知状态，不编造票价证据。",
+            "category": "activity",
+            "critical": false,
+            "entity_id": "B0JAO7X58K",
+            "resolved_by": []
+          },
+          {
+            "id": "gap-b42d56324eb5b8a9dc634556",
+            "date": "2026-11-18",
+            "field": "opening_hours",
+            "message": "杭州亚运会博物馆2026-11-18的开放时间（是否09:30至11:30可参观）",
+            "category": null,
+            "critical": true,
+            "entity_id": "B0JAO7X58K",
+            "resolved_by": []
+          },
+          {
+            "id": "gap-d9b47a7dc7b7e22e6f13c7a4",
+            "date": "2026-11-18",
+            "field": "reservation",
+            "message": "杭州亚运会博物馆当前预约条件与预约渠道",
+            "category": null,
+            "critical": true,
+            "entity_id": "B0JAO7X58K",
+            "resolved_by": []
+          },
+          {
+            "id": "gap-189f735bab01ebe357bd5978",
+            "date": "2026-11-18",
+            "field": "reservation_channel",
+            "message": "杭州亚运会博物馆当前预约条件与预约渠道",
+            "category": null,
+            "critical": true,
+            "entity_id": "B0JAO7X58K",
+            "resolved_by": []
+          },
+          {
+            "id": "gap-e535303706be6c6115ae563a",
+            "date": "2026-11-18",
+            "field": "cost",
+            "message": "杭州亚运会博物馆门票价格（无预算上限，保留未知状态）",
+            "category": "activity",
+            "critical": false,
+            "entity_id": "B0JAO7X58K",
+            "resolved_by": []
+          },
+          {
+            "id": "gap-6ff20ac2375fd5b971ec6866",
+            "date": "2026-11-18",
+            "field": "opening_hours",
+            "message": "行程需要已核实的当日营业时间",
+            "category": null,
+            "critical": true,
+            "entity_id": "B0JAO7X58K",
+            "resolved_by": []
+          },
+          {
+            "id": "gap-9c1ef187103709099458d47b",
+            "date": "2026-11-18",
+            "field": "reservation",
+            "message": "游览活动需要已核实的当日预约规则",
+            "category": null,
+            "critical": true,
+            "entity_id": "B0JAO7X58K",
+            "resolved_by": []
+          }
+        ],
+        "resolved": [],
+        "irrelevant": [],
+        "unresolved": [
+          {
+            "id": "gap-20261118-museum-open-hours",
+            "date": "2026-11-18",
+            "field": "opening_hours",
+            "message": "杭州亚运会博物馆2026-11-18的开放时间未核实，09:30至11:30参观时段是否在开放时间内无法确认，建议出发前通过官方渠道核实。",
+            "category": null,
+            "critical": true,
+            "entity_id": "B0JAO7X58K",
+            "resolved_by": []
+          },
+          {
+            "id": "gap-20261118-museum-reservation",
+            "date": "2026-11-18",
+            "field": "reservation",
+            "message": "杭州亚运会博物馆当前预约条件（是否需预约、预约渠道、余票情况）未核实，不宣称余票或本人预约确认。",
+            "category": null,
+            "critical": true,
+            "entity_id": "B0JAO7X58K",
+            "resolved_by": []
+          },
+          {
+            "id": "gap-1bb0d12fd7cad613c61abbdb",
+            "date": "2026-11-18",
+            "field": "reservation_channel",
+            "message": "杭州亚运会博物馆当前预约条件（是否需预约、预约渠道、余票情况）未核实，不宣称余票或本人预约确认。",
+            "category": null,
+            "critical": true,
+            "entity_id": "B0JAO7X58K",
+            "resolved_by": []
+          },
+          {
+            "id": "gap-0036ac1ac8b4859b5aee3301",
+            "date": "2026-11-18",
+            "field": "reservation_availability",
+            "message": "杭州亚运会博物馆当前预约条件（是否需预约、预约渠道、余票情况）未核实，不宣称余票或本人预约确认。",
+            "category": null,
+            "critical": true,
+            "entity_id": "B0JAO7X58K",
+            "resolved_by": []
+          },
+          {
+            "id": "gap-20261118-museum-ticket",
+            "date": "2026-11-18",
+            "field": "cost",
+            "message": "杭州亚运会博物馆门票费用未核实，因无预算上限不作为硬性阻塞，但保留未知状态，不编造票价证据。",
+            "category": "activity",
+            "critical": false,
+            "entity_id": "B0JAO7X58K",
+            "resolved_by": []
+          },
+          {
+            "id": "gap-b42d56324eb5b8a9dc634556",
+            "date": "2026-11-18",
+            "field": "opening_hours",
+            "message": "杭州亚运会博物馆2026-11-18的开放时间（是否09:30至11:30可参观）",
+            "category": null,
+            "critical": true,
+            "entity_id": "B0JAO7X58K",
+            "resolved_by": []
+          },
+          {
+            "id": "gap-d9b47a7dc7b7e22e6f13c7a4",
+            "date": "2026-11-18",
+            "field": "reservation",
+            "message": "杭州亚运会博物馆当前预约条件与预约渠道",
+            "category": null,
+            "critical": true,
+            "entity_id": "B0JAO7X58K",
+            "resolved_by": []
+          },
+          {
+            "id": "gap-189f735bab01ebe357bd5978",
+            "date": "2026-11-18",
+            "field": "reservation_channel",
+            "message": "杭州亚运会博物馆当前预约条件与预约渠道",
+            "category": null,
+            "critical": true,
+            "entity_id": "B0JAO7X58K",
+            "resolved_by": []
+          },
+          {
+            "id": "gap-e535303706be6c6115ae563a",
+            "date": "2026-11-18",
+            "field": "cost",
+            "message": "杭州亚运会博物馆门票价格（无预算上限，保留未知状态）",
+            "category": "activity",
+            "critical": false,
+            "entity_id": "B0JAO7X58K",
+            "resolved_by": []
+          },
+          {
+            "id": "gap-6ff20ac2375fd5b971ec6866",
+            "date": "2026-11-18",
+            "field": "opening_hours",
+            "message": "行程需要已核实的当日营业时间",
+            "category": null,
+            "critical": true,
+            "entity_id": "B0JAO7X58K",
+            "resolved_by": []
+          },
+          {
+            "id": "gap-9c1ef187103709099458d47b",
+            "date": "2026-11-18",
+            "field": "reservation",
+            "message": "游览活动需要已核实的当日预约规则",
+            "category": null,
+            "critical": true,
+            "entity_id": "B0JAO7X58K",
+            "resolved_by": []
+          }
+        ]
+      },
+      "validations": [
+        {
+          "issues": [
+            {
+              "rule": "research_gap",
+              "message": "杭州亚运会博物馆2026-11-18的开放时间未核实，09:30至11:30参观时段是否在开放时间内无法确认，建议出发前通过官方渠道核实。（字段 opening_hours · 地点 B0JAO7X58K · 日期 2026-11-18）",
+              "verdict": "UNKNOWN",
+              "repairable": true,
+              "activity_ids": [],
+              "evidence_ids": []
+            },
+            {
+              "rule": "research_gap",
+              "message": "杭州亚运会博物馆当前预约条件（是否需预约、预约渠道、余票情况）未核实，不宣称余票或本人预约确认。（字段 reservation · 地点 B0JAO7X58K · 日期 2026-11-18）",
+              "verdict": "UNKNOWN",
+              "repairable": true,
+              "activity_ids": [],
+              "evidence_ids": []
+            },
+            {
+              "rule": "research_gap",
+              "message": "杭州亚运会博物馆当前预约条件（是否需预约、预约渠道、余票情况）未核实，不宣称余票或本人预约确认。（字段 reservation_channel · 地点 B0JAO7X58K · 日期 2026-11-18）",
+              "verdict": "UNKNOWN",
+              "repairable": true,
+              "activity_ids": [],
+              "evidence_ids": []
+            },
+            {
+              "rule": "research_gap",
+              "message": "杭州亚运会博物馆当前预约条件（是否需预约、预约渠道、余票情况）未核实，不宣称余票或本人预约确认。（字段 reservation_availability · 地点 B0JAO7X58K · 日期 2026-11-18）",
+              "verdict": "UNKNOWN",
+              "repairable": true,
+              "activity_ids": [],
+              "evidence_ids": []
+            },
+            {
+              "rule": "research_gap",
+              "message": "杭州亚运会博物馆2026-11-18的开放时间（是否09:30至11:30可参观）（字段 opening_hours · 地点 B0JAO7X58K · 日期 2026-11-18）",
+              "verdict": "UNKNOWN",
+              "repairable": true,
+              "activity_ids": [],
+              "evidence_ids": []
+            },
+            {
+              "rule": "research_gap",
+              "message": "杭州亚运会博物馆当前预约条件与预约渠道（字段 reservation · 地点 B0JAO7X58K · 日期 2026-11-18）",
+              "verdict": "UNKNOWN",
+              "repairable": true,
+              "activity_ids": [],
+              "evidence_ids": []
+            },
+            {
+              "rule": "research_gap",
+              "message": "杭州亚运会博物馆当前预约条件与预约渠道（字段 reservation_channel · 地点 B0JAO7X58K · 日期 2026-11-18）",
+              "verdict": "UNKNOWN",
+              "repairable": true,
+              "activity_ids": [],
+              "evidence_ids": []
+            },
+            {
+              "rule": "research_gap",
+              "message": "行程需要已核实的当日营业时间（字段 opening_hours · 地点 B0JAO7X58K · 日期 2026-11-18）",
+              "verdict": "UNKNOWN",
+              "repairable": true,
+              "activity_ids": [],
+              "evidence_ids": []
+            },
+            {
+              "rule": "research_gap",
+              "message": "游览活动需要已核实的当日预约规则（字段 reservation · 地点 B0JAO7X58K · 日期 2026-11-18）",
+              "verdict": "UNKNOWN",
+              "repairable": true,
+              "activity_ids": [],
+              "evidence_ids": []
+            },
+            {
+              "rule": "opening_hours",
+              "message": "缺少活动当日的营业时间证据",
+              "verdict": "UNKNOWN",
+              "repairable": true,
+              "activity_ids": [
+                "d8244a13-72a7-4962-857a-76654dab6cc1"
+              ],
+              "evidence_ids": []
+            },
+            {
+              "rule": "reservation",
+              "message": "缺少活动当日的入园预约规则证据",
+              "verdict": "UNKNOWN",
+              "repairable": true,
+              "activity_ids": [
+                "d8244a13-72a7-4962-857a-76654dab6cc1"
+              ],
+              "evidence_ids": []
+            }
+          ],
+          "verdict": "UNKNOWN",
+          "checked_at": "2026-11-16T18:51:14.258376Z"
+        },
+        {
+          "issues": [
+            {
+              "rule": "research_gap",
+              "message": "杭州亚运会博物馆2026-11-18的开放时间未核实，09:30至11:30参观时段是否在开放时间内无法确认，建议出发前通过官方渠道核实。（字段 opening_hours · 地点 B0JAO7X58K · 日期 2026-11-18）",
+              "verdict": "UNKNOWN",
+              "repairable": true,
+              "activity_ids": [],
+              "evidence_ids": []
+            },
+            {
+              "rule": "research_gap",
+              "message": "杭州亚运会博物馆当前预约条件（是否需预约、预约渠道、余票情况）未核实，不宣称余票或本人预约确认。（字段 reservation · 地点 B0JAO7X58K · 日期 2026-11-18）",
+              "verdict": "UNKNOWN",
+              "repairable": true,
+              "activity_ids": [],
+              "evidence_ids": []
+            },
+            {
+              "rule": "research_gap",
+              "message": "杭州亚运会博物馆当前预约条件（是否需预约、预约渠道、余票情况）未核实，不宣称余票或本人预约确认。（字段 reservation_channel · 地点 B0JAO7X58K · 日期 2026-11-18）",
+              "verdict": "UNKNOWN",
+              "repairable": true,
+              "activity_ids": [],
+              "evidence_ids": []
+            },
+            {
+              "rule": "research_gap",
+              "message": "杭州亚运会博物馆当前预约条件（是否需预约、预约渠道、余票情况）未核实，不宣称余票或本人预约确认。（字段 reservation_availability · 地点 B0JAO7X58K · 日期 2026-11-18）",
+              "verdict": "UNKNOWN",
+              "repairable": true,
+              "activity_ids": [],
+              "evidence_ids": []
+            },
+            {
+              "rule": "research_gap",
+              "message": "杭州亚运会博物馆2026-11-18的开放时间（是否09:30至11:30可参观）（字段 opening_hours · 地点 B0JAO7X58K · 日期 2026-11-18）",
+              "verdict": "UNKNOWN",
+              "repairable": true,
+              "activity_ids": [],
+              "evidence_ids": []
+            },
+            {
+              "rule": "research_gap",
+              "message": "杭州亚运会博物馆当前预约条件与预约渠道（字段 reservation · 地点 B0JAO7X58K · 日期 2026-11-18）",
+              "verdict": "UNKNOWN",
+              "repairable": true,
+              "activity_ids": [],
+              "evidence_ids": []
+            },
+            {
+              "rule": "research_gap",
+              "message": "杭州亚运会博物馆当前预约条件与预约渠道（字段 reservation_channel · 地点 B0JAO7X58K · 日期 2026-11-18）",
+              "verdict": "UNKNOWN",
+              "repairable": true,
+              "activity_ids": [],
+              "evidence_ids": []
+            },
+            {
+              "rule": "research_gap",
+              "message": "行程需要已核实的当日营业时间（字段 opening_hours · 地点 B0JAO7X58K · 日期 2026-11-18）",
+              "verdict": "UNKNOWN",
+              "repairable": true,
+              "activity_ids": [],
+              "evidence_ids": []
+            },
+            {
+              "rule": "research_gap",
+              "message": "游览活动需要已核实的当日预约规则（字段 reservation · 地点 B0JAO7X58K · 日期 2026-11-18）",
+              "verdict": "UNKNOWN",
+              "repairable": true,
+              "activity_ids": [],
+              "evidence_ids": []
+            },
+            {
+              "rule": "opening_hours",
+              "message": "缺少活动当日的营业时间证据",
+              "verdict": "UNKNOWN",
+              "repairable": true,
+              "activity_ids": [
+                "7675b466-91c5-407f-8c7b-dac0adfb3a8b"
+              ],
+              "evidence_ids": []
+            },
+            {
+              "rule": "reservation",
+              "message": "缺少活动当日的入园预约规则证据",
+              "verdict": "UNKNOWN",
+              "repairable": true,
+              "activity_ids": [
+                "7675b466-91c5-407f-8c7b-dac0adfb3a8b"
+              ],
+              "evidence_ids": []
+            }
+          ],
+          "verdict": "UNKNOWN",
+          "checked_at": "2026-11-16T18:52:52.896243Z"
+        }
+      ],
+      "plans": [
+        {
+          "artifact_id": "52132003-292b-45b4-8a56-3099a1f7b3fc",
+          "payload": {
+            "days": [
+              {
+                "date": "2026-11-18",
+                "routes": [],
+                "activities": [
+                  {
+                    "id": "d8244a13-72a7-4962-857a-76654dab6cc1",
+                    "end": "2026-11-18T11:30:00+08:00",
+                    "kind": "activity",
+                    "costs": [],
+                    "start": "2026-11-18T09:30:00+08:00",
+                    "title": "杭州亚运会博物馆参观",
+                    "place_id": "B0JAO7X58K",
+                    "description": "参观杭州亚运会博物馆主场馆（杭州奥体中心体育场西南角B1层），仅安排该单一参观活动，不拆分展厅、不重复到达/离开。开放时间与预约条件尚未核实，建议出发前通过官方渠道确认。",
+                    "stay_nights": 1,
+                    "evidence_ids": [
+                      "c97ab20a-8658-4f3a-8806-1e891ab45b98"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "gaps": [
+              {
+                "id": "gap-20261118-museum-open-hours",
+                "date": "2026-11-18",
+                "field": "opening_hours",
+                "message": "杭州亚运会博物馆2026-11-18的开放时间未核实，09:30至11:30参观时段是否在开放时间内无法确认，建议出发前通过官方渠道核实。",
+                "category": null,
+                "critical": true,
+                "entity_id": "B0JAO7X58K",
+                "resolved_by": []
+              },
+              {
+                "id": "gap-20261118-museum-reservation",
+                "date": "2026-11-18",
+                "field": "reservation",
+                "message": "杭州亚运会博物馆当前预约条件（是否需预约、预约渠道、余票情况）未核实，不宣称余票或本人预约确认。",
+                "category": null,
+                "critical": true,
+                "entity_id": "B0JAO7X58K",
+                "resolved_by": []
+              },
+              {
+                "id": "gap-1bb0d12fd7cad613c61abbdb",
+                "date": "2026-11-18",
+                "field": "reservation_channel",
+                "message": "杭州亚运会博物馆当前预约条件（是否需预约、预约渠道、余票情况）未核实，不宣称余票或本人预约确认。",
+                "category": null,
+                "critical": true,
+                "entity_id": "B0JAO7X58K",
+                "resolved_by": []
+              },
+              {
+                "id": "gap-0036ac1ac8b4859b5aee3301",
+                "date": "2026-11-18",
+                "field": "reservation_availability",
+                "message": "杭州亚运会博物馆当前预约条件（是否需预约、预约渠道、余票情况）未核实，不宣称余票或本人预约确认。",
+                "category": null,
+                "critical": true,
+                "entity_id": "B0JAO7X58K",
+                "resolved_by": []
+              },
+              {
+                "id": "gap-20261118-museum-ticket",
+                "date": "2026-11-18",
+                "field": "cost",
+                "message": "杭州亚运会博物馆门票费用未核实，因无预算上限不作为硬性阻塞，但保留未知状态，不编造票价证据。",
+                "category": "activity",
+                "critical": false,
+                "entity_id": "B0JAO7X58K",
+                "resolved_by": []
+              },
+              {
+                "id": "gap-b42d56324eb5b8a9dc634556",
+                "date": "2026-11-18",
+                "field": "opening_hours",
+                "message": "杭州亚运会博物馆2026-11-18的开放时间（是否09:30至11:30可参观）",
+                "category": null,
+                "critical": true,
+                "entity_id": "B0JAO7X58K",
+                "resolved_by": []
+              },
+              {
+                "id": "gap-d9b47a7dc7b7e22e6f13c7a4",
+                "date": "2026-11-18",
+                "field": "reservation",
+                "message": "杭州亚运会博物馆当前预约条件与预约渠道",
+                "category": null,
+                "critical": true,
+                "entity_id": "B0JAO7X58K",
+                "resolved_by": []
+              },
+              {
+                "id": "gap-1c984ff476ddd8882f7a71b4",
+                "date": "2026-11-18",
+                "field": "reservation_channel",
+                "message": "杭州亚运会博物馆当前预约条件与预约渠道",
+                "category": null,
+                "critical": true,
+                "entity_id": "B0JAO7X58K",
+                "resolved_by": []
+              },
+              {
+                "id": "gap-e535303706be6c6115ae563a",
+                "date": "2026-11-18",
+                "field": "cost",
+                "message": "杭州亚运会博物馆门票价格（无预算上限，保留未知状态）",
+                "category": "activity",
+                "critical": false,
+                "entity_id": "B0JAO7X58K",
+                "resolved_by": []
+              }
+            ],
+            "title": "杭州亚运会博物馆参观（2026-11-18 上午）",
+            "report_ids": [
+              "0656af8e-11f4-4ccf-a9f1-999691f4655c"
+            ],
+            "base_plan_id": null,
+            "requirements": {
+              "days": 1,
+              "pace": "relaxed",
+              "meals": [],
+              "rooms": null,
+              "budget": null,
+              "origin": null,
+              "end_date": "2026-11-18",
+              "timezone": "Asia/Shanghai",
+              "daily_end": "11:30",
+              "overnight": false,
+              "travelers": 1,
+              "start_date": "2026-11-18",
+              "daily_start": "09:30",
+              "destination": "杭州",
+              "preferences": [],
+              "transportation": "walking",
+              "hard_constraints": [
+                {
+                  "id": "keep-asian-games-museum",
+                  "kind": "keep",
+                  "value": "杭州亚运会博物馆"
+                }
+              ],
+              "activity_required": true
+            },
+            "changed_dates": [
+              "2026-11-18"
+            ],
+            "missing_facts": [
+              "杭州亚运会博物馆2026-11-18的开放时间（是否09:30至11:30可参观）",
+              "杭州亚运会博物馆当前预约条件与预约渠道",
+              "杭州亚运会博物馆门票价格（无预算上限，保留未知状态）"
+            ]
+          }
+        },
+        {
+          "artifact_id": "c84b5f0b-5483-4251-a004-f1cd63549db2",
+          "payload": {
+            "days": [
+              {
+                "date": "2026-11-18",
+                "routes": [],
+                "activities": [
+                  {
+                    "id": "7675b466-91c5-407f-8c7b-dac0adfb3a8b",
+                    "end": "2026-11-18T11:30:00+08:00",
+                    "kind": "activity",
+                    "costs": [],
+                    "start": "2026-11-18T09:30:00+08:00",
+                    "title": "杭州亚运会博物馆参观",
+                    "place_id": "B0JAO7X58K",
+                    "description": "参观杭州亚运会博物馆主场馆（杭州奥体中心体育场西南角B1层），仅安排该单一参观活动，不拆分展厅、不重复到达/离开。开放时间与预约条件尚未核实，建议出发前通过官方渠道确认；不宣称余票或本人预约确认。",
+                    "stay_nights": 1,
+                    "evidence_ids": [
+                      "c97ab20a-8658-4f3a-8806-1e891ab45b98"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "gaps": [
+              {
+                "id": "gap-20261118-museum-open-hours",
+                "date": "2026-11-18",
+                "field": "opening_hours",
+                "message": "杭州亚运会博物馆2026-11-18的开放时间未核实，09:30至11:30参观时段是否在开放时间内无法确认，建议出发前通过官方渠道核实。",
+                "category": null,
+                "critical": true,
+                "entity_id": "B0JAO7X58K",
+                "resolved_by": []
+              },
+              {
+                "id": "gap-20261118-museum-reservation",
+                "date": "2026-11-18",
+                "field": "reservation",
+                "message": "杭州亚运会博物馆当前预约条件（是否需预约、预约渠道、余票情况）未核实，不宣称余票或本人预约确认。",
+                "category": null,
+                "critical": true,
+                "entity_id": "B0JAO7X58K",
+                "resolved_by": []
+              },
+              {
+                "id": "gap-1bb0d12fd7cad613c61abbdb",
+                "date": "2026-11-18",
+                "field": "reservation_channel",
+                "message": "杭州亚运会博物馆当前预约条件（是否需预约、预约渠道、余票情况）未核实，不宣称余票或本人预约确认。",
+                "category": null,
+                "critical": true,
+                "entity_id": "B0JAO7X58K",
+                "resolved_by": []
+              },
+              {
+                "id": "gap-0036ac1ac8b4859b5aee3301",
+                "date": "2026-11-18",
+                "field": "reservation_availability",
+                "message": "杭州亚运会博物馆当前预约条件（是否需预约、预约渠道、余票情况）未核实，不宣称余票或本人预约确认。",
+                "category": null,
+                "critical": true,
+                "entity_id": "B0JAO7X58K",
+                "resolved_by": []
+              },
+              {
+                "id": "gap-20261118-museum-ticket",
+                "date": "2026-11-18",
+                "field": "cost",
+                "message": "杭州亚运会博物馆门票费用未核实，因无预算上限不作为硬性阻塞，但保留未知状态，不编造票价证据。",
+                "category": "activity",
+                "critical": false,
+                "entity_id": "B0JAO7X58K",
+                "resolved_by": []
+              },
+              {
+                "id": "gap-b42d56324eb5b8a9dc634556",
+                "date": "2026-11-18",
+                "field": "opening_hours",
+                "message": "杭州亚运会博物馆2026-11-18的开放时间（是否09:30至11:30可参观）",
+                "category": null,
+                "critical": true,
+                "entity_id": "B0JAO7X58K",
+                "resolved_by": []
+              },
+              {
+                "id": "gap-d9b47a7dc7b7e22e6f13c7a4",
+                "date": "2026-11-18",
+                "field": "reservation",
+                "message": "杭州亚运会博物馆当前预约条件与预约渠道",
+                "category": null,
+                "critical": true,
+                "entity_id": "B0JAO7X58K",
+                "resolved_by": []
+              },
+              {
+                "id": "gap-1c984ff476ddd8882f7a71b4",
+                "date": "2026-11-18",
+                "field": "reservation_channel",
+                "message": "杭州亚运会博物馆当前预约条件与预约渠道",
+                "category": null,
+                "critical": true,
+                "entity_id": "B0JAO7X58K",
+                "resolved_by": []
+              },
+              {
+                "id": "gap-e535303706be6c6115ae563a",
+                "date": "2026-11-18",
+                "field": "cost",
+                "message": "杭州亚运会博物馆门票价格（无预算上限，保留未知状态）",
+                "category": "activity",
+                "critical": false,
+                "entity_id": "B0JAO7X58K",
+                "resolved_by": []
+              }
+            ],
+            "title": "杭州亚运会博物馆参观（2026-11-18 上午）",
+            "report_ids": [
+              "0656af8e-11f4-4ccf-a9f1-999691f4655c",
+              "22d23678-5c5b-4b58-8af3-55cf91c2a78e"
+            ],
+            "base_plan_id": null,
+            "requirements": {
+              "days": 1,
+              "pace": "relaxed",
+              "meals": [],
+              "rooms": null,
+              "budget": null,
+              "origin": null,
+              "end_date": "2026-11-18",
+              "timezone": "Asia/Shanghai",
+              "daily_end": "11:30",
+              "overnight": false,
+              "travelers": 1,
+              "start_date": "2026-11-18",
+              "daily_start": "09:30",
+              "destination": "杭州",
+              "preferences": [],
+              "transportation": "walking",
+              "hard_constraints": [
+                {
+                  "id": "keep-asian-games-museum",
+                  "kind": "keep",
+                  "value": "杭州亚运会博物馆"
+                }
+              ],
+              "activity_required": true
+            },
+            "changed_dates": [
+              "2026-11-18"
+            ],
+            "missing_facts": [
+              "杭州亚运会博物馆2026-11-18的开放时间（是否09:30至11:30可参观）",
+              "杭州亚运会博物馆当前预约条件与预约渠道",
+              "杭州亚运会博物馆门票价格（无预算上限，保留未知状态）"
+            ]
+          }
+        }
+      ],
+      "verified_facts": [],
+      "web": [
+        {
+          "operation": "web_search",
+          "status": "OK",
+          "provider_code": null,
+          "source": "https://api.tavily.com/search",
+          "query": "杭州亚运会博物馆 开放时间 预约",
+          "domains": [],
+          "usage": {
+            "credits": 1
+          },
+          "content_truncated": null,
+          "characters": 0,
+          "results": [
+            {
+              "url": "https://tidenews.com.cn/news.html?id=2758243",
+              "title": "再“办”一次亚运会？杭州这家新博物馆做到了 - 潮新闻"
+            },
+            {
+              "url": "https://zjnews.zjol.com.cn/zjnews/202403/t20240327_26738908.shtml",
+              "title": "杭州亚运会博物馆4月3日起正式对公众开放"
+            },
+            {
+              "url": "https://baike.baidu.com/item/%E6%9D%AD%E5%B7%9E%E4%BA%9A%E8%BF%90%E4%BC%9A%E5%8D%9A%E7%89%A9%E9%A6%86/62046728",
+              "title": "杭州亚运会博物馆_百度百科"
+            },
+            {
+              "url": "https://hk.trip.com/travel-guide/attraction/hangzhou/hangzhou-asian-games-museum-145094365",
+              "title": "杭州亞運會博物館門票【2026】- 預約、開放時間、評論及資訊 | Trip.com"
+            }
+          ],
+          "facts": []
+        }
+      ],
+      "published_versions": 0
+    }
+  ],
+  "final_code_replay": {
+    "checked_at": "2026-11-16T18:55:02.000221+00:00",
+    "mode": "READ_ONLY_FINAL_CODE_REPLAY",
+    "run_id": "97b48814-cd9d-4b17-ab4e-a8428d6c5404",
+    "plan_id": "c84b5f0b-5483-4251-a004-f1cd63549db2",
+    "api_read_status": 200,
+    "api_task_status": "PARTIAL",
+    "api_draft_available": true,
+    "capabilities": {
+      "planning": true,
+      "official_fact_verification": true,
+      "web_search": true,
+      "auto_government_sources": true,
+      "hosted_web_search": false,
+      "schema_profile": "portable"
+    },
+    "validation": {
+      "verdict": "UNKNOWN",
+      "issues": [
+        {
+          "rule": "research_gap",
+          "verdict": "UNKNOWN",
+          "message": "杭州亚运会博物馆2026-11-18的开放时间未核实，09:30至11:30参观时段是否在开放时间内无法确认，建议出发前通过官方渠道核实。（字段 opening_hours · 地点 B0JAO7X58K · 日期 2026-11-18）",
+          "activity_ids": [],
+          "evidence_ids": [],
+          "repairable": true
+        },
+        {
+          "rule": "research_gap",
+          "verdict": "UNKNOWN",
+          "message": "杭州亚运会博物馆当前预约条件（是否需预约、预约渠道、余票情况）未核实，不宣称余票或本人预约确认。（字段 reservation · 地点 B0JAO7X58K · 日期 2026-11-18）",
+          "activity_ids": [],
+          "evidence_ids": [],
+          "repairable": true
+        },
+        {
+          "rule": "research_gap",
+          "verdict": "UNKNOWN",
+          "message": "杭州亚运会博物馆当前预约条件（是否需预约、预约渠道、余票情况）未核实，不宣称余票或本人预约确认。（字段 reservation_channel · 地点 B0JAO7X58K · 日期 2026-11-18）",
+          "activity_ids": [],
+          "evidence_ids": [],
+          "repairable": true
+        },
+        {
+          "rule": "research_gap",
+          "verdict": "UNKNOWN",
+          "message": "杭州亚运会博物馆2026-11-18的开放时间（是否09:30至11:30可参观）（字段 opening_hours · 地点 B0JAO7X58K · 日期 2026-11-18）",
+          "activity_ids": [],
+          "evidence_ids": [],
+          "repairable": true
+        },
+        {
+          "rule": "research_gap",
+          "verdict": "UNKNOWN",
+          "message": "杭州亚运会博物馆当前预约条件与预约渠道（字段 reservation · 地点 B0JAO7X58K · 日期 2026-11-18）",
+          "activity_ids": [],
+          "evidence_ids": [],
+          "repairable": true
+        },
+        {
+          "rule": "research_gap",
+          "verdict": "UNKNOWN",
+          "message": "杭州亚运会博物馆当前预约条件与预约渠道（字段 reservation_channel · 地点 B0JAO7X58K · 日期 2026-11-18）",
+          "activity_ids": [],
+          "evidence_ids": [],
+          "repairable": true
+        },
+        {
+          "rule": "research_gap",
+          "verdict": "UNKNOWN",
+          "message": "行程需要已核实的当日营业时间（字段 opening_hours · 地点 B0JAO7X58K · 日期 2026-11-18）",
+          "activity_ids": [],
+          "evidence_ids": [],
+          "repairable": true
+        },
+        {
+          "rule": "research_gap",
+          "verdict": "UNKNOWN",
+          "message": "游览活动需要已核实的当日预约规则（字段 reservation · 地点 B0JAO7X58K · 日期 2026-11-18）",
+          "activity_ids": [],
+          "evidence_ids": [],
+          "repairable": true
+        },
+        {
+          "rule": "opening_hours",
+          "verdict": "UNKNOWN",
+          "message": "缺少活动当日的营业时间证据",
+          "activity_ids": [
+            "7675b466-91c5-407f-8c7b-dac0adfb3a8b"
+          ],
+          "evidence_ids": [],
+          "repairable": true
+        },
+        {
+          "rule": "reservation",
+          "verdict": "UNKNOWN",
+          "message": "缺少活动当日的入园预约规则证据",
+          "activity_ids": [
+            "7675b466-91c5-407f-8c7b-dac0adfb3a8b"
+          ],
+          "evidence_ids": [],
+          "repairable": true
+        }
+      ],
+      "checked_at": "2026-11-16T18:55:01.923076Z"
+    },
+    "critical_fields": [
+      "opening_hours",
+      "reservation",
+      "reservation_channel"
+    ],
+    "reference_fields": [
+      "cost",
+      "reservation_availability"
+    ],
+    "gap_resolution": {
+      "all_gaps": [
+        {
+          "id": "gap-20261118-museum-open-hours",
+          "field": "opening_hours",
+          "entity_id": "B0JAO7X58K",
+          "date": "2026-11-18",
+          "critical": true,
+          "message": "杭州亚运会博物馆2026-11-18的开放时间未核实，09:30至11:30参观时段是否在开放时间内无法确认，建议出发前通过官方渠道核实。",
+          "resolved_by": [],
+          "category": null
+        },
+        {
+          "id": "gap-20261118-museum-reservation",
+          "field": "reservation",
+          "entity_id": "B0JAO7X58K",
+          "date": "2026-11-18",
+          "critical": true,
+          "message": "杭州亚运会博物馆当前预约条件（是否需预约、预约渠道、余票情况）未核实，不宣称余票或本人预约确认。",
+          "resolved_by": [],
+          "category": null
+        },
+        {
+          "id": "gap-1bb0d12fd7cad613c61abbdb",
+          "field": "reservation_channel",
+          "entity_id": "B0JAO7X58K",
+          "date": "2026-11-18",
+          "critical": true,
+          "message": "杭州亚运会博物馆当前预约条件（是否需预约、预约渠道、余票情况）未核实，不宣称余票或本人预约确认。",
+          "resolved_by": [],
+          "category": null
+        },
+        {
+          "id": "gap-0036ac1ac8b4859b5aee3301",
+          "field": "reservation_availability",
+          "entity_id": "B0JAO7X58K",
+          "date": "2026-11-18",
+          "critical": false,
+          "message": "杭州亚运会博物馆当前预约条件（是否需预约、预约渠道、余票情况）未核实，不宣称余票或本人预约确认。",
+          "resolved_by": [],
+          "category": null
+        },
+        {
+          "id": "gap-20261118-museum-ticket",
+          "field": "cost",
+          "entity_id": "B0JAO7X58K",
+          "date": "2026-11-18",
+          "critical": false,
+          "message": "杭州亚运会博物馆门票费用未核实，因无预算上限不作为硬性阻塞，但保留未知状态，不编造票价证据。",
+          "resolved_by": [],
+          "category": "activity"
+        },
+        {
+          "id": "gap-b42d56324eb5b8a9dc634556",
+          "field": "opening_hours",
+          "entity_id": "B0JAO7X58K",
+          "date": "2026-11-18",
+          "critical": true,
+          "message": "杭州亚运会博物馆2026-11-18的开放时间（是否09:30至11:30可参观）",
+          "resolved_by": [],
+          "category": null
+        },
+        {
+          "id": "gap-d9b47a7dc7b7e22e6f13c7a4",
+          "field": "reservation",
+          "entity_id": "B0JAO7X58K",
+          "date": "2026-11-18",
+          "critical": true,
+          "message": "杭州亚运会博物馆当前预约条件与预约渠道",
+          "resolved_by": [],
+          "category": null
+        },
+        {
+          "id": "gap-189f735bab01ebe357bd5978",
+          "field": "reservation_channel",
+          "entity_id": "B0JAO7X58K",
+          "date": "2026-11-18",
+          "critical": true,
+          "message": "杭州亚运会博物馆当前预约条件与预约渠道",
+          "resolved_by": [],
+          "category": null
+        },
+        {
+          "id": "gap-e535303706be6c6115ae563a",
+          "field": "cost",
+          "entity_id": "B0JAO7X58K",
+          "date": "2026-11-18",
+          "critical": false,
+          "message": "杭州亚运会博物馆门票价格（无预算上限，保留未知状态）",
+          "resolved_by": [],
+          "category": "activity"
+        },
+        {
+          "id": "gap-6ff20ac2375fd5b971ec6866",
+          "field": "opening_hours",
+          "entity_id": "B0JAO7X58K",
+          "date": "2026-11-18",
+          "critical": true,
+          "message": "行程需要已核实的当日营业时间",
+          "resolved_by": [],
+          "category": null
+        },
+        {
+          "id": "gap-9c1ef187103709099458d47b",
+          "field": "reservation",
+          "entity_id": "B0JAO7X58K",
+          "date": "2026-11-18",
+          "critical": true,
+          "message": "游览活动需要已核实的当日预约规则",
+          "resolved_by": [],
+          "category": null
+        }
+      ],
+      "resolved": [],
+      "unresolved": [
+        {
+          "id": "gap-20261118-museum-open-hours",
+          "field": "opening_hours",
+          "entity_id": "B0JAO7X58K",
+          "date": "2026-11-18",
+          "critical": true,
+          "message": "杭州亚运会博物馆2026-11-18的开放时间未核实，09:30至11:30参观时段是否在开放时间内无法确认，建议出发前通过官方渠道核实。",
+          "resolved_by": [],
+          "category": null
+        },
+        {
+          "id": "gap-20261118-museum-reservation",
+          "field": "reservation",
+          "entity_id": "B0JAO7X58K",
+          "date": "2026-11-18",
+          "critical": true,
+          "message": "杭州亚运会博物馆当前预约条件（是否需预约、预约渠道、余票情况）未核实，不宣称余票或本人预约确认。",
+          "resolved_by": [],
+          "category": null
+        },
+        {
+          "id": "gap-1bb0d12fd7cad613c61abbdb",
+          "field": "reservation_channel",
+          "entity_id": "B0JAO7X58K",
+          "date": "2026-11-18",
+          "critical": true,
+          "message": "杭州亚运会博物馆当前预约条件（是否需预约、预约渠道、余票情况）未核实，不宣称余票或本人预约确认。",
+          "resolved_by": [],
+          "category": null
+        },
+        {
+          "id": "gap-0036ac1ac8b4859b5aee3301",
+          "field": "reservation_availability",
+          "entity_id": "B0JAO7X58K",
+          "date": "2026-11-18",
+          "critical": false,
+          "message": "杭州亚运会博物馆当前预约条件（是否需预约、预约渠道、余票情况）未核实，不宣称余票或本人预约确认。",
+          "resolved_by": [],
+          "category": null
+        },
+        {
+          "id": "gap-20261118-museum-ticket",
+          "field": "cost",
+          "entity_id": "B0JAO7X58K",
+          "date": "2026-11-18",
+          "critical": false,
+          "message": "杭州亚运会博物馆门票费用未核实，因无预算上限不作为硬性阻塞，但保留未知状态，不编造票价证据。",
+          "resolved_by": [],
+          "category": "activity"
+        },
+        {
+          "id": "gap-b42d56324eb5b8a9dc634556",
+          "field": "opening_hours",
+          "entity_id": "B0JAO7X58K",
+          "date": "2026-11-18",
+          "critical": true,
+          "message": "杭州亚运会博物馆2026-11-18的开放时间（是否09:30至11:30可参观）",
+          "resolved_by": [],
+          "category": null
+        },
+        {
+          "id": "gap-d9b47a7dc7b7e22e6f13c7a4",
+          "field": "reservation",
+          "entity_id": "B0JAO7X58K",
+          "date": "2026-11-18",
+          "critical": true,
+          "message": "杭州亚运会博物馆当前预约条件与预约渠道",
+          "resolved_by": [],
+          "category": null
+        },
+        {
+          "id": "gap-189f735bab01ebe357bd5978",
+          "field": "reservation_channel",
+          "entity_id": "B0JAO7X58K",
+          "date": "2026-11-18",
+          "critical": true,
+          "message": "杭州亚运会博物馆当前预约条件与预约渠道",
+          "resolved_by": [],
+          "category": null
+        },
+        {
+          "id": "gap-e535303706be6c6115ae563a",
+          "field": "cost",
+          "entity_id": "B0JAO7X58K",
+          "date": "2026-11-18",
+          "critical": false,
+          "message": "杭州亚运会博物馆门票价格（无预算上限，保留未知状态）",
+          "resolved_by": [],
+          "category": "activity"
+        },
+        {
+          "id": "gap-6ff20ac2375fd5b971ec6866",
+          "field": "opening_hours",
+          "entity_id": "B0JAO7X58K",
+          "date": "2026-11-18",
+          "critical": true,
+          "message": "行程需要已核实的当日营业时间",
+          "resolved_by": [],
+          "category": null
+        },
+        {
+          "id": "gap-9c1ef187103709099458d47b",
+          "field": "reservation",
+          "entity_id": "B0JAO7X58K",
+          "date": "2026-11-18",
+          "critical": true,
+          "message": "游览活动需要已核实的当日预约规则",
+          "resolved_by": [],
+          "category": null
+        }
+      ],
+      "irrelevant": []
+    }
+  },
+  "verification": {
+    "backend": {
+      "passed": 541,
+      "skipped": 0,
+      "failed": 0,
+      "seconds": 12.95,
+      "environment": "Docker; isolated PostgreSQL tripweaver_verify_20261112; Redis DB 1"
+    },
+    "frontend": {
+      "passed": 5,
+      "typecheck": "PASS",
+      "production_build": "PASS",
+      "browser_interaction": "NOT_RUN"
+    },
+    "migration_upgrade": "PASS",
+    "migration_schema_check": "NO_NEW_OPERATIONS",
+    "api_health": 200,
+    "web_health": 200
+  }
+}

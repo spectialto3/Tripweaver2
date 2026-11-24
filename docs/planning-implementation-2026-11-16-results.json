@@ -1,0 +1,213 @@
+{
+  "date": "2026-11-16",
+  "browser_ui": {
+    "status": "NOT_VERIFIED",
+    "reason": "Local browser access is unavailable for this chat; native Chrome binding did not complete.",
+    "login_or_click_performed": false,
+    "new_planning_requests": 0
+  },
+  "backend": {
+    "passed": 253,
+    "skipped": 0,
+    "database": "isolated PostgreSQL",
+    "redis_db": 1,
+    "alembic_check": "No new upgrade operations detected"
+  },
+  "frontend": {
+    "behavior_tests_passed": 4,
+    "typecheck": "passed",
+    "vite_build": "passed",
+    "production_dependency_vulnerabilities": 0,
+    "development_moderate_vulnerabilities": 3
+  },
+  "live_experiments": [
+    {
+      "run_id": "d4b466e9-606a-4f3e-b34d-3201220c7572",
+      "trip_id": "d0c667d9-8881-417f-aa80-b5b3823e75ec",
+      "status": "PARTIAL",
+      "stage": "PLANNING",
+      "error": "执行失败（ModelBehaviorError），请检查配置或重试",
+      "delivery_level": null,
+      "elapsed_seconds": 104.9,
+      "counters": {
+        "planning": 1,
+        "research": 1,
+        "workflow": 1,
+        "amap_http": 3,
+        "poi_search": 2,
+        "model_input_tokens": 58194,
+        "model_output_tokens": 7820
+      },
+      "artifact_counts": {
+        "research": 6
+      },
+      "validation_verdicts": [],
+      "validation_rules": [],
+      "quality": null
+    },
+    {
+      "run_id": "c0f82d3d-81ff-4b6c-8403-263546073db0",
+      "trip_id": "d0c667d9-8881-417f-aa80-b5b3823e75ec",
+      "status": "PARTIAL",
+      "stage": "REVISION",
+      "error": null,
+      "delivery_level": "SUGGESTED",
+      "elapsed_seconds": 56.9,
+      "counters": {
+        "planning": 1,
+        "workflow": 2,
+        "model_input_tokens": 10083,
+        "model_output_tokens": 4386
+      },
+      "artifact_counts": {
+        "plan": 1
+      },
+      "validation_verdicts": [
+        "UNKNOWN"
+      ],
+      "validation_rules": [
+        "missing_facts",
+        "opening_hours",
+        "research_gap"
+      ],
+      "quality": {
+        "note": "质量分为可解释的参考指标，不代表事实验证或硬约束通过；偏好文本匹配需人工审查。",
+        "score": 100,
+        "issues": [
+          {
+            "rule": "route_reference",
+            "message": "路线耗时来自查询参考，出行前仍需确认实际班次与路况。",
+            "severity": "info",
+            "activity_ids": []
+          }
+        ],
+        "metrics": {
+          "days": [
+            {
+              "date": "2026-11-17",
+              "travel_ratio": 0.126,
+              "activity_count": 1,
+              "travel_minutes": 32,
+              "distance_meters": 1253,
+              "activity_minutes": 220
+            }
+          ],
+          "preference_text_matches": {
+            "湖景": true,
+            "轻松": true
+          }
+        },
+        "suggestions": []
+      },
+      "plan_id": "6ff0bf8d-c223-4d11-86c4-c294012da8bc",
+      "activities": [
+        {
+          "id": "fb140388-9f93-4a93-bdd7-84670a61febd",
+          "title": "太子湾公园游览（西湖湖景）",
+          "kind": "activity",
+          "start": "2026-11-17T09:00:00+08:00",
+          "end": "2026-11-17T11:30:00+08:00",
+          "place_id": "B023B02074"
+        },
+        {
+          "id": "d3232a0d-9f6f-4e86-9a8f-60df9d1a6c90",
+          "title": "解香楼午餐（浙江菜）",
+          "kind": "meal",
+          "start": "2026-11-17T12:05:00+08:00",
+          "end": "2026-11-17T13:15:00+08:00",
+          "place_id": "B023B09I4S"
+        }
+      ],
+      "missing_facts": [
+        "太子湾公园门票价格与开放时间：UNKNOWN（未取得官方原文核实，不可宣称已核实）。",
+        "解香楼营业时间与人均价格：UNKNOWN/ESTIMATED（未取得官方原文核实）。",
+        "2026-11-17 杭州天气：UNKNOWN（日期超出可预报范围，属远期未知，不可冒充预报）。"
+      ]
+    },
+    {
+      "run_id": "aecff7d4-9815-41bd-a3a5-547b40f748e2",
+      "trip_id": "d0c667d9-8881-417f-aa80-b5b3823e75ec",
+      "status": "PARTIAL",
+      "stage": "REVISION",
+      "error": null,
+      "delivery_level": "SUGGESTED",
+      "elapsed_seconds": 37.5,
+      "counters": {
+        "planning": 1,
+        "workflow": 2,
+        "model_input_tokens": 10904,
+        "model_output_tokens": 2946
+      },
+      "artifact_counts": {
+        "research": 1,
+        "plan": 1
+      },
+      "validation_verdicts": [
+        "UNKNOWN"
+      ],
+      "validation_rules": [
+        "missing_facts",
+        "opening_hours",
+        "research_gap"
+      ],
+      "quality": {
+        "note": "质量分为可解释的参考指标，不代表事实验证或硬约束通过；偏好文本匹配需人工审查。",
+        "score": 100,
+        "issues": [
+          {
+            "rule": "route_reference",
+            "message": "路线耗时来自查询参考，出行前仍需确认实际班次与路况。",
+            "severity": "info",
+            "activity_ids": []
+          }
+        ],
+        "metrics": {
+          "days": [
+            {
+              "date": "2026-11-17",
+              "travel_ratio": 0.126,
+              "activity_count": 1,
+              "travel_minutes": 32,
+              "distance_meters": 1253,
+              "activity_minutes": 220
+            }
+          ],
+          "preference_text_matches": {
+            "湖景": true,
+            "轻松": true
+          }
+        },
+        "suggestions": []
+      },
+      "plan_id": "a838d7e4-1dcd-4d51-af27-a753f7328b21",
+      "activities": [
+        {
+          "id": "fb140388-9f93-4a93-bdd7-84670a61febd",
+          "title": "太子湾公园游览（西湖湖景）",
+          "kind": "activity",
+          "start": "2026-11-17T09:00:00+08:00",
+          "end": "2026-11-17T11:30:00+08:00",
+          "place_id": "B023B02074"
+        },
+        {
+          "id": "d3232a0d-9f6f-4e86-9a8f-60df9d1a6c90",
+          "title": "解香楼午餐（浙江菜）",
+          "kind": "meal",
+          "start": "2026-11-17T12:15:00+08:00",
+          "end": "2026-11-17T13:25:00+08:00",
+          "place_id": "B023B09I4S"
+        }
+      ],
+      "missing_facts": [
+        "太子湾公园门票价格与开放时间：UNKNOWN（未取得官方原文核实，official_fact_verification 关闭，不可宣称已核实）。",
+        "解香楼营业时间与人均价格：UNKNOWN/ESTIMATED（未取得官方原文核实）。"
+      ]
+    }
+  ],
+  "revision_comparison": {
+    "sight_unchanged": true,
+    "meal_id_unchanged": true,
+    "route_ids_unchanged": true,
+    "meal_duration_unchanged": true
+  }
+}

@@ -1,0 +1,771 @@
+{
+  "trip_id": "1283b843-6212-475e-8bb3-3056b7234a5d",
+  "run_id": "9b42182f-0d14-4872-93c2-78da28eecce1",
+  "status": "PARTIAL",
+  "stage": "VALIDATION",
+  "deadline_at": null,
+  "counters": {
+    "planning": 2,
+    "research": 1,
+    "workflow": 2,
+    "amap_http": 11,
+    "poi_search": 8,
+    "model_input_tokens": 25807,
+    "model_output_tokens": 8036
+  },
+  "delivery_level": "SUGGESTED",
+  "manager_review": {
+    "action": "REVISE_PLAN",
+    "summary": "路线或用户要求尚未通过检查，交回 Planning 处理。",
+    "instructions": [
+      "相邻活动必须有唯一交通段"
+    ],
+    "research_purpose": "discover"
+  },
+  "manager_revisions": 1,
+  "api_status": 200,
+  "draft_available": true,
+  "outcome": {
+    "status": "PARTIAL",
+    "plan_id": "17e42010-2c0f-4e7f-80ee-ed3e5f859f57",
+    "summary": "已保留建议行程及验证结果；后续修订未完成。",
+    "questions": []
+  },
+  "request": {
+    "requirements": {
+      "destination": "杭州",
+      "start_date": "2026-11-19",
+      "days": 1,
+      "travelers": 1,
+      "rooms": 1,
+      "transportation": "transit",
+      "daily_start": "09:00",
+      "daily_end": "18:00",
+      "meals": [
+        "lunch"
+      ],
+      "overnight": null,
+      "activity_required": true,
+      "pace": "balanced",
+      "preferences": [],
+      "hard_constraints": []
+    },
+    "message": "安排杭州普通一日游，包含午餐。",
+    "request_id": "roles-review-ordinary-day-20261118-1"
+  },
+  "started_at": "2026-11-17 18:58:16.413617+00:00",
+  "validations": [
+    {
+      "issues": [
+        {
+          "rule": "opening_hours",
+          "message": "缺少活动当日的营业时间证据",
+          "verdict": "UNKNOWN",
+          "repairable": true,
+          "activity_ids": [
+            "a4ff0a0d-de17-419b-8b14-a654fcc1e8b0"
+          ],
+          "evidence_ids": []
+        },
+        {
+          "rule": "opening_hours",
+          "message": "缺少活动当日的营业时间证据",
+          "verdict": "UNKNOWN",
+          "repairable": true,
+          "activity_ids": [
+            "f8fbb80b-4d14-4eb3-b4d0-b2fe65abffa8"
+          ],
+          "evidence_ids": []
+        },
+        {
+          "rule": "reservation",
+          "message": "缺少活动当日的入园预约规则证据",
+          "verdict": "UNKNOWN",
+          "repairable": true,
+          "activity_ids": [
+            "f8fbb80b-4d14-4eb3-b4d0-b2fe65abffa8"
+          ],
+          "evidence_ids": []
+        },
+        {
+          "rule": "opening_hours",
+          "message": "缺少活动当日的营业时间证据",
+          "verdict": "UNKNOWN",
+          "repairable": true,
+          "activity_ids": [
+            "6b1a25a4-f56c-498a-9a89-6f1bc041106f"
+          ],
+          "evidence_ids": []
+        },
+        {
+          "rule": "reservation",
+          "message": "缺少活动当日的入园预约规则证据",
+          "verdict": "UNKNOWN",
+          "repairable": true,
+          "activity_ids": [
+            "a4ff0a0d-de17-419b-8b14-a654fcc1e8b0"
+          ],
+          "evidence_ids": []
+        },
+        {
+          "rule": "route",
+          "message": "相邻活动必须有唯一交通段",
+          "verdict": "UNKNOWN",
+          "repairable": true,
+          "activity_ids": [
+            "6b1a25a4-f56c-498a-9a89-6f1bc041106f",
+            "a4ff0a0d-de17-419b-8b14-a654fcc1e8b0"
+          ],
+          "evidence_ids": []
+        }
+      ],
+      "verdict": "UNKNOWN",
+      "checked_at": "2026-11-17T18:59:28.915461Z"
+    },
+    {
+      "issues": [
+        {
+          "rule": "opening_hours",
+          "message": "缺少活动当日的营业时间证据",
+          "verdict": "UNKNOWN",
+          "repairable": true,
+          "activity_ids": [
+            "9552068d-beb0-4c2e-8668-812428aec3f6"
+          ],
+          "evidence_ids": []
+        },
+        {
+          "rule": "opening_hours",
+          "message": "缺少活动当日的营业时间证据",
+          "verdict": "UNKNOWN",
+          "repairable": true,
+          "activity_ids": [
+            "1bc0f5af-6a6d-420d-9b86-9a26d0897acf"
+          ],
+          "evidence_ids": []
+        },
+        {
+          "rule": "reservation",
+          "message": "缺少活动当日的入园预约规则证据",
+          "verdict": "UNKNOWN",
+          "repairable": true,
+          "activity_ids": [
+            "1bc0f5af-6a6d-420d-9b86-9a26d0897acf"
+          ],
+          "evidence_ids": []
+        },
+        {
+          "rule": "opening_hours",
+          "message": "缺少活动当日的营业时间证据",
+          "verdict": "UNKNOWN",
+          "repairable": true,
+          "activity_ids": [
+            "19860b4a-0193-452e-afbd-673bdf913deb"
+          ],
+          "evidence_ids": []
+        },
+        {
+          "rule": "reservation",
+          "message": "缺少活动当日的入园预约规则证据",
+          "verdict": "UNKNOWN",
+          "repairable": true,
+          "activity_ids": [
+            "9552068d-beb0-4c2e-8668-812428aec3f6"
+          ],
+          "evidence_ids": []
+        }
+      ],
+      "verdict": "UNKNOWN",
+      "checked_at": "2026-11-17T18:59:37.085376Z"
+    },
+    {
+      "issues": [
+        {
+          "rule": "opening_hours",
+          "message": "缺少活动当日的营业时间证据",
+          "verdict": "UNKNOWN",
+          "repairable": true,
+          "activity_ids": [
+            "9552068d-beb0-4c2e-8668-812428aec3f6"
+          ],
+          "evidence_ids": []
+        },
+        {
+          "rule": "opening_hours",
+          "message": "缺少活动当日的营业时间证据",
+          "verdict": "UNKNOWN",
+          "repairable": true,
+          "activity_ids": [
+            "1bc0f5af-6a6d-420d-9b86-9a26d0897acf"
+          ],
+          "evidence_ids": []
+        },
+        {
+          "rule": "reservation",
+          "message": "缺少活动当日的入园预约规则证据",
+          "verdict": "UNKNOWN",
+          "repairable": true,
+          "activity_ids": [
+            "1bc0f5af-6a6d-420d-9b86-9a26d0897acf"
+          ],
+          "evidence_ids": []
+        },
+        {
+          "rule": "opening_hours",
+          "message": "缺少活动当日的营业时间证据",
+          "verdict": "UNKNOWN",
+          "repairable": true,
+          "activity_ids": [
+            "19860b4a-0193-452e-afbd-673bdf913deb"
+          ],
+          "evidence_ids": []
+        },
+        {
+          "rule": "reservation",
+          "message": "缺少活动当日的入园预约规则证据",
+          "verdict": "UNKNOWN",
+          "repairable": true,
+          "activity_ids": [
+            "9552068d-beb0-4c2e-8668-812428aec3f6"
+          ],
+          "evidence_ids": []
+        }
+      ],
+      "verdict": "UNKNOWN",
+      "checked_at": "2026-11-17T18:59:37.132674Z"
+    }
+  ],
+  "quality": {
+    "note": "质量分为可解释的参考指标，不代表事实验证或硬约束通过；偏好文本匹配需人工审查。",
+    "score": 90,
+    "issues": [
+      {
+        "rule": "long_transfer",
+        "message": "存在超过一小时的单段交通，建议比较更近的候选",
+        "severity": "warning",
+        "activity_ids": [
+          "1bc0f5af-6a6d-420d-9b86-9a26d0897acf",
+          "19860b4a-0193-452e-afbd-673bdf913deb"
+        ]
+      },
+      {
+        "rule": "route_reference",
+        "message": "路线耗时来自查询参考，出行前仍需确认实际班次与路况。",
+        "severity": "info",
+        "activity_ids": []
+      }
+    ],
+    "metrics": {
+      "days": [
+        {
+          "date": "2026-11-19",
+          "travel_ratio": 0.21,
+          "activity_count": 2,
+          "route_coverage": 1.0,
+          "travel_minutes": 96,
+          "distance_meters": 11326,
+          "required_routes": 2,
+          "verified_routes": 2,
+          "activity_minutes": 360,
+          "known_travel_minutes": 96
+        }
+      ],
+      "preference_text_matches": {}
+    },
+    "suggestions": [
+      "存在超过一小时的单段交通，建议比较更近的候选"
+    ]
+  },
+  "usage_by_phase": {
+    "repair": {
+      "input_tokens": 5645,
+      "total_tokens": 6723,
+      "cached_tokens": 0,
+      "output_tokens": 1078,
+      "reasoning_tokens": 0
+    },
+    "manager": {
+      "input_tokens": 3949,
+      "total_tokens": 4029,
+      "cached_tokens": 0,
+      "output_tokens": 80,
+      "reasoning_tokens": 0
+    },
+    "planning": {
+      "input_tokens": 3795,
+      "total_tokens": 7837,
+      "cached_tokens": 0,
+      "output_tokens": 4042,
+      "reasoning_tokens": 3386
+    },
+    "discovery": {
+      "input_tokens": 10441,
+      "total_tokens": 11092,
+      "cached_tokens": 3584,
+      "output_tokens": 651,
+      "reasoning_tokens": 228
+    },
+    "assessment": {
+      "input_tokens": 1977,
+      "total_tokens": 4162,
+      "cached_tokens": 0,
+      "output_tokens": 2185,
+      "reasoning_tokens": 1560
+    }
+  },
+  "plans": [
+    {
+      "id": "1ced73e3-3ae3-49f1-973a-a4459ac7c066",
+      "plan": {
+        "days": [
+          {
+            "date": "2026-11-19",
+            "routes": [
+              {
+                "id": "route-4ba5ebb1326a8ebe09aa8983",
+                "mode": "transit",
+                "costs": [],
+                "departure_at": null,
+                "evidence_ids": [
+                  "83ff72c3-ff96-4fd2-bdce-617d11b7c633"
+                ],
+                "buffer_minutes": 15,
+                "to_activity_id": "6b1a25a4-f56c-498a-9a89-6f1bc041106f",
+                "distance_meters": 11229.0,
+                "duration_minutes": 64.33333333333333,
+                "from_activity_id": "f8fbb80b-4d14-4eb3-b4d0-b2fe65abffa8"
+              }
+            ],
+            "activities": [
+              {
+                "id": "f8fbb80b-4d14-4eb3-b4d0-b2fe65abffa8",
+                "end": "2026-11-19T10:45:00+08:00",
+                "kind": "activity",
+                "costs": [],
+                "start": "2026-11-19T09:00:00+08:00",
+                "title": "游览灵隐寺",
+                "place_id": "B023B02842",
+                "description": "上午游览灵隐寺主体区域，参观寺庙建筑与周边景观，按现场开放区域活动。",
+                "stay_nights": 1,
+                "evidence_ids": [
+                  "123f0390-fc3e-49ea-8bf9-9b88aa76c38c"
+                ]
+              },
+              {
+                "id": "6b1a25a4-f56c-498a-9a89-6f1bc041106f",
+                "end": "2026-11-19T13:15:00+08:00",
+                "kind": "meal",
+                "costs": [],
+                "start": "2026-11-19T12:15:00+08:00",
+                "title": "源兴面馆(惠民店)午餐",
+                "place_id": "B0FFIYDMUD",
+                "description": "在清河坊附近的源兴面馆(惠民店)用午餐，选择本地简餐。",
+                "stay_nights": 1,
+                "evidence_ids": [
+                  "d1872408-a801-4c15-99a3-e233b8a3f6d2"
+                ]
+              },
+              {
+                "id": "a4ff0a0d-de17-419b-8b14-a654fcc1e8b0",
+                "end": "2026-11-19T17:00:00+08:00",
+                "kind": "activity",
+                "costs": [],
+                "start": "2026-11-19T13:45:00+08:00",
+                "title": "漫步清河坊历史文化特色街区",
+                "place_id": "B023B07SJZ",
+                "description": "下午游览清河坊历史文化特色街区，沿街漫步历史建筑与特色店铺。",
+                "stay_nights": 1,
+                "evidence_ids": [
+                  "30ab4d18-865a-4ac8-a4cd-bf1f39305b3e"
+                ]
+              }
+            ]
+          }
+        ],
+        "gaps": [
+          {
+            "id": "gap-0eb682f7c3b95f032c79e854",
+            "date": "2026-11-19",
+            "field": "cost",
+            "message": "缺少灵隐寺门票价格范围、是否含飞来峰门票及优惠政策的证据。",
+            "origins": [
+              "缺少灵隐寺门票价格范围、是否含飞来峰门票及优惠政策的证据。"
+            ],
+            "category": "activity",
+            "critical": false,
+            "entity_id": "B023B02842",
+            "route_edge": null,
+            "resolved_by": []
+          },
+          {
+            "id": "gap-747e0900efbea4bcc054493f",
+            "date": "2026-11-19",
+            "field": "cost",
+            "message": "缺少源兴面馆(惠民店)午市人均消费价格及是否需要取号/排队的证据。",
+            "origins": [
+              "缺少源兴面馆(惠民店)午市人均消费价格及是否需要取号/排队的证据。"
+            ],
+            "category": "meal",
+            "critical": false,
+            "entity_id": "B0FFIYDMUD",
+            "route_edge": null,
+            "resolved_by": []
+          },
+          {
+            "id": "gap-40591522d8ee9bd928efa21f",
+            "date": "2026-11-19",
+            "field": "opening_hours",
+            "message": "缺少清河坊历史文化特色街区是否整体免费开放、内部展馆是否单独收费及具体收费清单的证据。",
+            "origins": [
+              "缺少清河坊历史文化特色街区是否整体免费开放、内部展馆是否单独收费及具体收费清单的证据。"
+            ],
+            "category": null,
+            "critical": true,
+            "entity_id": "B023B07SJZ",
+            "route_edge": null,
+            "resolved_by": []
+          },
+          {
+            "id": "gap-8cbb1e17bbe1504e6e11bfb7",
+            "date": "2026-11-19",
+            "field": "cost",
+            "message": "缺少清河坊历史文化特色街区是否整体免费开放、内部展馆是否单独收费及具体收费清单的证据。",
+            "origins": [
+              "缺少清河坊历史文化特色街区是否整体免费开放、内部展馆是否单独收费及具体收费清单的证据。"
+            ],
+            "category": null,
+            "critical": false,
+            "entity_id": "B023B07SJZ",
+            "route_edge": null,
+            "resolved_by": []
+          }
+        ],
+        "title": "杭州普通一日游（灵隐寺+清河坊）",
+        "report_ids": [
+          "54b20162-8431-4d6d-ba59-a8b046b3f5c6"
+        ],
+        "base_plan_id": null,
+        "requirements": {
+          "days": 1,
+          "pace": "balanced",
+          "meals": [
+            "lunch"
+          ],
+          "rooms": 1,
+          "budget": null,
+          "origin": null,
+          "end_date": "2026-11-19",
+          "timezone": "Asia/Shanghai",
+          "daily_end": "18:00",
+          "overnight": null,
+          "travelers": 1,
+          "start_date": "2026-11-19",
+          "daily_start": "09:00",
+          "destination": "杭州",
+          "preferences": [],
+          "transportation": "transit",
+          "hard_constraints": [],
+          "activity_required": true
+        },
+        "changed_dates": [
+          "2026-11-19"
+        ],
+        "missing_facts": [
+          "缺少灵隐寺门票价格范围、是否含飞来峰门票及优惠政策的证据。",
+          "缺少源兴面馆(惠民店)午市人均消费价格及是否需要取号/排队的证据。",
+          "缺少清河坊历史文化特色街区是否整体免费开放、内部展馆是否单独收费及具体收费清单的证据。"
+        ]
+      }
+    },
+    {
+      "id": "17e42010-2c0f-4e7f-80ee-ed3e5f859f57",
+      "plan": {
+        "days": [
+          {
+            "date": "2026-11-19",
+            "routes": [
+              {
+                "id": "56d7bf5a-689f-47fe-814e-aff741efafb6",
+                "mode": "transit",
+                "costs": [],
+                "departure_at": null,
+                "evidence_ids": [
+                  "83ff72c3-ff96-4fd2-bdce-617d11b7c633"
+                ],
+                "buffer_minutes": 15,
+                "to_activity_id": "19860b4a-0193-452e-afbd-673bdf913deb",
+                "distance_meters": 11229.0,
+                "duration_minutes": 64.33333333333333,
+                "from_activity_id": "1bc0f5af-6a6d-420d-9b86-9a26d0897acf"
+              },
+              {
+                "id": "363724f7-b52d-4c40-a95b-b5b42f067c46",
+                "mode": "walking",
+                "costs": [],
+                "departure_at": null,
+                "evidence_ids": [
+                  "5d61822c-6687-4aab-8d39-957a24d6f41b"
+                ],
+                "buffer_minutes": 15,
+                "to_activity_id": "9552068d-beb0-4c2e-8668-812428aec3f6",
+                "distance_meters": 97.0,
+                "duration_minutes": 1.3,
+                "from_activity_id": "19860b4a-0193-452e-afbd-673bdf913deb"
+              }
+            ],
+            "activities": [
+              {
+                "id": "1bc0f5af-6a6d-420d-9b86-9a26d0897acf",
+                "end": "2026-11-19T10:45:00+08:00",
+                "kind": "activity",
+                "costs": [],
+                "start": "2026-11-19T09:00:00+08:00",
+                "title": "游览灵隐寺",
+                "place_id": "B023B02842",
+                "description": "上午游览灵隐寺主体区域，参观寺庙建筑与周边景观，按现场开放区域活动。",
+                "stay_nights": 1,
+                "evidence_ids": [
+                  "123f0390-fc3e-49ea-8bf9-9b88aa76c38c"
+                ]
+              },
+              {
+                "id": "19860b4a-0193-452e-afbd-673bdf913deb",
+                "end": "2026-11-19T13:15:00+08:00",
+                "kind": "meal",
+                "costs": [],
+                "start": "2026-11-19T12:15:00+08:00",
+                "title": "源兴面馆(惠民店)午餐",
+                "place_id": "B0FFIYDMUD",
+                "description": "在清河坊附近的源兴面馆(惠民店)用午餐，选择本地简餐。",
+                "stay_nights": 1,
+                "evidence_ids": [
+                  "d1872408-a801-4c15-99a3-e233b8a3f6d2"
+                ]
+              },
+              {
+                "id": "9552068d-beb0-4c2e-8668-812428aec3f6",
+                "end": "2026-11-19T17:00:00+08:00",
+                "kind": "activity",
+                "costs": [],
+                "start": "2026-11-19T13:45:00+08:00",
+                "title": "漫步清河坊历史文化特色街区",
+                "place_id": "B023B07SJZ",
+                "description": "下午游览清河坊历史文化特色街区，沿街漫步历史建筑与特色店铺。",
+                "stay_nights": 1,
+                "evidence_ids": [
+                  "30ab4d18-865a-4ac8-a4cd-bf1f39305b3e"
+                ]
+              }
+            ]
+          }
+        ],
+        "gaps": [
+          {
+            "id": "gap-0eb682f7c3b95f032c79e854",
+            "date": "2026-11-19",
+            "field": "cost",
+            "message": "缺少灵隐寺门票价格范围、是否含飞来峰门票及优惠政策的证据。",
+            "origins": [
+              "缺少灵隐寺门票价格范围、是否含飞来峰门票及优惠政策的证据。"
+            ],
+            "category": "activity",
+            "critical": false,
+            "entity_id": "B023B02842",
+            "route_edge": null,
+            "resolved_by": []
+          },
+          {
+            "id": "gap-747e0900efbea4bcc054493f",
+            "date": "2026-11-19",
+            "field": "cost",
+            "message": "缺少源兴面馆(惠民店)午市人均消费价格及是否需要取号/排队的证据。",
+            "origins": [
+              "缺少源兴面馆(惠民店)午市人均消费价格及是否需要取号/排队的证据。"
+            ],
+            "category": "meal",
+            "critical": false,
+            "entity_id": "B0FFIYDMUD",
+            "route_edge": null,
+            "resolved_by": []
+          },
+          {
+            "id": "gap-40591522d8ee9bd928efa21f",
+            "date": "2026-11-19",
+            "field": "opening_hours",
+            "message": "缺少清河坊历史文化特色街区是否整体免费开放、内部展馆是否单独收费及具体收费清单的证据。",
+            "origins": [
+              "缺少清河坊历史文化特色街区是否整体免费开放、内部展馆是否单独收费及具体收费清单的证据。"
+            ],
+            "category": null,
+            "critical": true,
+            "entity_id": "B023B07SJZ",
+            "route_edge": null,
+            "resolved_by": []
+          },
+          {
+            "id": "gap-8cbb1e17bbe1504e6e11bfb7",
+            "date": "2026-11-19",
+            "field": "cost",
+            "message": "缺少清河坊历史文化特色街区是否整体免费开放、内部展馆是否单独收费及具体收费清单的证据。",
+            "origins": [
+              "缺少清河坊历史文化特色街区是否整体免费开放、内部展馆是否单独收费及具体收费清单的证据。"
+            ],
+            "category": null,
+            "critical": false,
+            "entity_id": "B023B07SJZ",
+            "route_edge": null,
+            "resolved_by": []
+          },
+          {
+            "id": "gap-5cfec5f07eba2dff1ce52009",
+            "date": "2026-11-19",
+            "field": "route",
+            "message": "清河坊与源兴面馆之间步行距离和实际步行路径尚未由路线查询核实，需补充该相邻路段的真实导航数据。",
+            "origins": [
+              "清河坊与源兴面馆之间步行距离和实际步行路径尚未由路线查询核实，需补充该相邻路段的真实导航数据。"
+            ],
+            "category": null,
+            "critical": true,
+            "entity_id": null,
+            "route_edge": null,
+            "resolved_by": []
+          }
+        ],
+        "title": "杭州普通一日游（灵隐寺+清河坊）",
+        "report_ids": [
+          "54b20162-8431-4d6d-ba59-a8b046b3f5c6"
+        ],
+        "base_plan_id": null,
+        "requirements": {
+          "days": 1,
+          "pace": "balanced",
+          "meals": [
+            "lunch"
+          ],
+          "rooms": 1,
+          "budget": null,
+          "origin": null,
+          "end_date": "2026-11-19",
+          "timezone": "Asia/Shanghai",
+          "daily_end": "18:00",
+          "overnight": null,
+          "travelers": 1,
+          "start_date": "2026-11-19",
+          "daily_start": "09:00",
+          "destination": "杭州",
+          "preferences": [],
+          "transportation": "transit",
+          "hard_constraints": [],
+          "activity_required": true
+        },
+        "changed_dates": [
+          "2026-11-19"
+        ],
+        "missing_facts": [
+          "缺少灵隐寺门票价格范围、是否含飞来峰门票及优惠政策的证据。",
+          "缺少源兴面馆(惠民店)午市人均消费价格及是否需要取号/排队的证据。",
+          "缺少清河坊历史文化特色街区是否整体免费开放、内部展馆是否单独收费及具体收费清单的证据。",
+          "清河坊与源兴面馆之间步行距离和实际步行路径尚未由路线查询核实，需补充该相邻路段的真实导航数据。"
+        ]
+      }
+    }
+  ],
+  "manager_reviews": [
+    {
+      "action": "REVISE_PLAN",
+      "plan_id": "1ced73e3-3ae3-49f1-973a-a4459ac7c066",
+      "summary": "路线或用户要求尚未通过检查，交回 Planning 处理。",
+      "instructions": [
+        "相邻活动必须有唯一交通段"
+      ],
+      "research_purpose": "discover"
+    }
+  ],
+  "elapsed_seconds": 80.7,
+  "total_tokens": 33843,
+  "verified_versions": 0,
+  "failure": {
+    "code": "MODEL_REQUEST_BUDGET_INSUFFICIENT",
+    "stage": "VALIDATION",
+    "message": "本次模型请求或阶段的 token 余量不足，已保留草案与验证结果。",
+    "diagnostics": {
+      "phase": "manager",
+      "exception_chain": [
+        {
+          "frames": [
+            {
+              "file": "run_loop.py",
+              "line": 980,
+              "function": "preserve_tool_task_cancellation"
+            },
+            {
+              "file": "run_loop.py",
+              "line": 2864,
+              "function": "run_single_turn"
+            },
+            {
+              "file": "run_loop.py",
+              "line": 3025,
+              "function": "get_new_response"
+            },
+            {
+              "file": "model_retry.py",
+              "line": 612,
+              "function": "get_response_with_retry"
+            },
+            {
+              "file": "model_retry.py",
+              "line": 296,
+              "function": "_await_model_attempt"
+            },
+            {
+              "file": "app/app/adapters/model_provider.py",
+              "line": 177,
+              "function": "get_response"
+            },
+            {
+              "file": "app/app/adapters/model_provider.py",
+              "line": 218,
+              "function": "admit"
+            },
+            {
+              "file": "app/app/application/model_budget.py",
+              "line": 103,
+              "function": "admit_request"
+            }
+          ],
+          "error_type": "ModelRequestBudgetExceeded"
+        }
+      ],
+      "remaining_tokens": 66157,
+      "estimated_input_tokens": 5522
+    },
+    "recoverable": true,
+    "elapsed_seconds": 80.7,
+    "partial_artifact_ids": [
+      "09dc48e0-52b7-4fd0-a1a5-5f37062f8d6b",
+      "9389cd25-85c7-42b2-a0e0-491a5c5823e5",
+      "b5da142f-7e7f-477f-b6eb-2160c606d4ba",
+      "09fdd0d7-f3cb-4688-9025-3dd8637a842c",
+      "a81d9b08-4c80-46ba-a682-3fe10697010d",
+      "54b20162-8431-4d6d-ba59-a8b046b3f5c6",
+      "7a374cf0-c253-46c4-bf02-705da8092b11",
+      "bec6bfdc-6f1a-44c5-8e2d-031e4147e7aa",
+      "57c8a21f-05ac-4e91-af07-e33ac7d74301",
+      "1ced73e3-3ae3-49f1-973a-a4459ac7c066",
+      "c7f568b0-0890-483d-a1c5-9f109929a47f",
+      "17e42010-2c0f-4e7f-80ee-ed3e5f859f57"
+    ]
+  },
+  "verification": {
+    "targeted_unique_cases_passed": 60,
+    "frontend_production_build": "passed",
+    "real_planning_submissions": 1,
+    "real_run_after_final_fixes": false,
+    "last_normal_sdk_replay": "passed"
+  },
+  "post_acceptance_fixes": [
+    "Manager final review uses whole-run remaining budget with bounded calls/output",
+    "Successful empty nearby transit result queries real walking route when permitted"
+  ]
+}

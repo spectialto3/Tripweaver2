@@ -1,0 +1,3480 @@
+{
+  "date": "2026-11-17",
+  "scope": "POST_RECHARGE_ONLY",
+  "experiments": [
+    {
+      "mode": "ordinary_baseline",
+      "run_id": "9314f7e1-85d0-4278-9bd8-2091651b3ce3",
+      "trip_id": "f47d2531-170b-448f-b17a-cd30eab266d6",
+      "status": "PARTIAL",
+      "stage": "RESEARCH",
+      "requirements": {
+        "days": 1,
+        "pace": "balanced",
+        "meals": [
+          "lunch"
+        ],
+        "rooms": 1,
+        "budget": null,
+        "origin": null,
+        "end_date": "2026-11-18",
+        "timezone": "Asia/Shanghai",
+        "daily_end": "18:00",
+        "overnight": null,
+        "travelers": 1,
+        "start_date": "2026-11-18",
+        "daily_start": "09:00",
+        "destination": "杭州",
+        "preferences": [],
+        "transportation": "transit",
+        "hard_constraints": [],
+        "activity_required": true
+      },
+      "deadline_at": null,
+      "counters": {
+        "planning": 1,
+        "research": 2,
+        "workflow": 2,
+        "amap_http": 7,
+        "poi_search": 5,
+        "tavily_http": 8,
+        "model_input_tokens": 44638,
+        "model_output_tokens": 19410,
+        "tool_argument_errors": 1
+      },
+      "input_tokens": 44638,
+      "output_tokens": 19410,
+      "total_tokens": 64048,
+      "usage_by_phase": {
+        "planning": {
+          "input_tokens": 3491,
+          "total_tokens": 13491,
+          "cached_tokens": 1920,
+          "output_tokens": 10000,
+          "reasoning_tokens": 9751
+        },
+        "discovery": {
+          "input_tokens": 10357,
+          "total_tokens": 11672,
+          "cached_tokens": 5888,
+          "output_tokens": 1315,
+          "reasoning_tokens": 477
+        },
+        "assessment": {
+          "input_tokens": 1840,
+          "total_tokens": 3214,
+          "cached_tokens": 1152,
+          "output_tokens": 1374,
+          "reasoning_tokens": 830
+        },
+        "verification": {
+          "input_tokens": 25103,
+          "total_tokens": 27384,
+          "cached_tokens": 9984,
+          "output_tokens": 2281,
+          "reasoning_tokens": 947
+        },
+        "planning_final": {
+          "input_tokens": 3847,
+          "total_tokens": 8287,
+          "cached_tokens": 0,
+          "output_tokens": 4440,
+          "reasoning_tokens": 3781
+        }
+      },
+      "validation": [
+        {
+          "issues": [
+            {
+              "rule": "opening_hours",
+              "message": "缺少活动当日的营业时间证据",
+              "verdict": "UNKNOWN",
+              "repairable": true,
+              "activity_ids": [
+                "bb4fdbf3-2392-4d56-9bd8-df2acba6421e"
+              ],
+              "evidence_ids": []
+            },
+            {
+              "rule": "reservation",
+              "message": "缺少活动当日的入园预约规则证据",
+              "verdict": "UNKNOWN",
+              "repairable": true,
+              "activity_ids": [
+                "bb4fdbf3-2392-4d56-9bd8-df2acba6421e"
+              ],
+              "evidence_ids": []
+            },
+            {
+              "rule": "opening_hours",
+              "message": "缺少活动当日的营业时间证据",
+              "verdict": "UNKNOWN",
+              "repairable": true,
+              "activity_ids": [
+                "a95d7051-d597-462b-804f-43191982e472"
+              ],
+              "evidence_ids": []
+            },
+            {
+              "rule": "opening_hours",
+              "message": "缺少活动当日的营业时间证据",
+              "verdict": "UNKNOWN",
+              "repairable": true,
+              "activity_ids": [
+                "be1bb467-7791-4564-994b-ad57349e694b"
+              ],
+              "evidence_ids": []
+            },
+            {
+              "rule": "reservation",
+              "message": "缺少活动当日的入园预约规则证据",
+              "verdict": "UNKNOWN",
+              "repairable": true,
+              "activity_ids": [
+                "be1bb467-7791-4564-994b-ad57349e694b"
+              ],
+              "evidence_ids": []
+            }
+          ],
+          "verdict": "UNKNOWN",
+          "checked_at": "2026-11-17T12:43:28.752700Z"
+        }
+      ],
+      "delivery_level": "SUGGESTED",
+      "outcome": {
+        "status": "PARTIAL",
+        "plan_id": "79b6041c-0efc-4c19-9db9-809c3f2f3ab6",
+        "summary": "已生成建议行程；关键事实尚未确认，请逐项查看验证结果。",
+        "questions": []
+      },
+      "elapsed_seconds": 326.1,
+      "operations": {
+        "search_poi": 5,
+        "select_candidates": 3,
+        "web_search": 6,
+        "web_extract": 3,
+        "weather": 1,
+        "route": 2
+      },
+      "field_reviews": [],
+      "field_unknowns": [],
+      "claims": [],
+      "plan": {
+        "days": [
+          {
+            "date": "2026-11-18",
+            "routes": [
+              {
+                "id": "route-0f4b6e4ff3522fcd0d345934",
+                "mode": "transit",
+                "costs": [],
+                "departure_at": null,
+                "evidence_ids": [
+                  "f48343d3-a8a6-47e8-8f93-4698cb0e0f11"
+                ],
+                "buffer_minutes": 15,
+                "to_activity_id": "a95d7051-d597-462b-804f-43191982e472",
+                "distance_meters": 9239.0,
+                "duration_minutes": 54.78333333333333,
+                "from_activity_id": "bb4fdbf3-2392-4d56-9bd8-df2acba6421e"
+              },
+              {
+                "id": "route-fee8e922e200cb28411fef2f",
+                "mode": "transit",
+                "costs": [],
+                "departure_at": null,
+                "evidence_ids": [
+                  "1eae2978-f4f8-4bc4-aa41-ae8c04aad1fe"
+                ],
+                "buffer_minutes": 15,
+                "to_activity_id": "be1bb467-7791-4564-994b-ad57349e694b",
+                "distance_meters": 2442.0,
+                "duration_minutes": 34.3,
+                "from_activity_id": "a95d7051-d597-462b-804f-43191982e472"
+              }
+            ],
+            "activities": [
+              {
+                "id": "bb4fdbf3-2392-4d56-9bd8-df2acba6421e",
+                "end": "2026-11-18T10:30:00+08:00",
+                "kind": "activity",
+                "costs": [],
+                "start": "2026-11-18T09:00:00+08:00",
+                "title": "漫步北山街历史文化街区",
+                "place_id": "B0FFHU2BPX",
+                "description": "从白堤西湖风景区一侧开始，沿北山街历史文化街区轻松游览。当日预报有小雨可能，降水概率约84%，最高气温约14℃，建议携带雨具。",
+                "stay_nights": 1,
+                "evidence_ids": [
+                  "6dc57fdd-32df-48eb-8c90-5ebd28e65965",
+                  "054c282e-a918-42a5-b8a1-ceb45b2f03d8"
+                ]
+              },
+              {
+                "id": "a95d7051-d597-462b-804f-43191982e472",
+                "end": "2026-11-18T13:30:00+08:00",
+                "kind": "meal",
+                "costs": [],
+                "start": "2026-11-18T12:15:00+08:00",
+                "title": "珊英茶楼午餐",
+                "place_id": "B023B1AH55",
+                "description": "在龙井村的珊英茶楼用午餐，体验本地茶楼餐饮。",
+                "stay_nights": 1,
+                "evidence_ids": [
+                  "686e8eaa-ba01-4ebf-846b-2d64be46da93"
+                ]
+              },
+              {
+                "id": "be1bb467-7791-4564-994b-ad57349e694b",
+                "end": "2026-11-18T17:04:18+08:00",
+                "kind": "activity",
+                "costs": [],
+                "start": "2026-11-18T14:19:18+08:00",
+                "title": "游览杭州西湖风景名胜区",
+                "place_id": "B023B13L9M",
+                "description": "下午游览杭州西湖风景名胜区核心区域；当日可能有雨，预留弹性时间。",
+                "stay_nights": 1,
+                "evidence_ids": [
+                  "54c4f111-09d2-4318-8045-743fe52bd11c"
+                ]
+              }
+            ]
+          }
+        ],
+        "gaps": [
+          {
+            "id": "gap-ff914efe7e7d073d08cc0afd",
+            "date": "2026-11-18",
+            "field": "cost",
+            "message": "珊英茶楼午餐人均价格未取得，未填写午餐费用。",
+            "origins": [
+              "珊英茶楼午餐人均价格未取得，未填写午餐费用。"
+            ],
+            "category": "meal",
+            "critical": false,
+            "entity_id": "B023B1AH55",
+            "route_edge": null,
+            "resolved_by": []
+          },
+          {
+            "id": "gap-83379f86ed3784986f744e5c",
+            "date": "2026-11-18",
+            "field": "cost",
+            "message": "杭州西湖风景名胜区与北山街历史文化街区是否需门票及具体费用未取得，未填写景点费用。",
+            "origins": [
+              "杭州西湖风景名胜区与北山街历史文化街区是否需门票及具体费用未取得，未填写景点费用。"
+            ],
+            "category": "activity",
+            "critical": false,
+            "entity_id": "B023B13L9M",
+            "route_edge": null,
+            "resolved_by": []
+          },
+          {
+            "id": "gap-cab95c102553acf1351d4050",
+            "date": "2026-11-18",
+            "field": "cost",
+            "message": "杭州西湖风景名胜区与北山街历史文化街区是否需门票及具体费用未取得，未填写景点费用。",
+            "origins": [
+              "杭州西湖风景名胜区与北山街历史文化街区是否需门票及具体费用未取得，未填写景点费用。"
+            ],
+            "category": "activity",
+            "critical": false,
+            "entity_id": "B0FFHU2BPX",
+            "route_edge": null,
+            "resolved_by": []
+          }
+        ],
+        "title": "杭州西湖一日游",
+        "report_ids": [
+          "8c422193-43b7-4d0b-a156-659ffe96ba75"
+        ],
+        "base_plan_id": null,
+        "requirements": {
+          "days": 1,
+          "pace": "balanced",
+          "meals": [
+            "lunch"
+          ],
+          "rooms": 1,
+          "budget": null,
+          "origin": null,
+          "end_date": "2026-11-18",
+          "timezone": "Asia/Shanghai",
+          "daily_end": "18:00",
+          "overnight": null,
+          "travelers": 1,
+          "start_date": "2026-11-18",
+          "daily_start": "09:00",
+          "destination": "杭州",
+          "preferences": [],
+          "transportation": "transit",
+          "hard_constraints": [],
+          "activity_required": true
+        },
+        "changed_dates": [
+          "2026-11-18"
+        ],
+        "missing_facts": [
+          "珊英茶楼午餐人均价格未取得，未填写午餐费用。",
+          "杭州西湖风景名胜区与北山街历史文化街区是否需门票及具体费用未取得，未填写景点费用。"
+        ]
+      },
+      "gap_resolution": {
+        "all_gaps": [
+          {
+            "id": "gap-ff914efe7e7d073d08cc0afd",
+            "date": "2026-11-18",
+            "field": "cost",
+            "message": "珊英茶楼午餐人均价格未取得，未填写午餐费用。",
+            "origins": [
+              "珊英茶楼午餐人均价格未取得，未填写午餐费用。"
+            ],
+            "category": "meal",
+            "critical": false,
+            "entity_id": "B023B1AH55",
+            "route_edge": null,
+            "resolved_by": []
+          },
+          {
+            "id": "gap-83379f86ed3784986f744e5c",
+            "date": "2026-11-18",
+            "field": "cost",
+            "message": "杭州西湖风景名胜区与北山街历史文化街区是否需门票及具体费用未取得，未填写景点费用。",
+            "origins": [
+              "杭州西湖风景名胜区与北山街历史文化街区是否需门票及具体费用未取得，未填写景点费用。"
+            ],
+            "category": "activity",
+            "critical": false,
+            "entity_id": "B023B13L9M",
+            "route_edge": null,
+            "resolved_by": []
+          },
+          {
+            "id": "gap-cab95c102553acf1351d4050",
+            "date": "2026-11-18",
+            "field": "cost",
+            "message": "杭州西湖风景名胜区与北山街历史文化街区是否需门票及具体费用未取得，未填写景点费用。",
+            "origins": [
+              "杭州西湖风景名胜区与北山街历史文化街区是否需门票及具体费用未取得，未填写景点费用。"
+            ],
+            "category": "activity",
+            "critical": false,
+            "entity_id": "B0FFHU2BPX",
+            "route_edge": null,
+            "resolved_by": []
+          },
+          {
+            "id": "gap-d083b4a597d87057e23b1b96",
+            "date": "2026-11-18",
+            "field": "opening_hours",
+            "message": "行程需要已核实的当日营业时间",
+            "origins": [
+              "行程需要已核实的当日营业时间"
+            ],
+            "category": null,
+            "critical": true,
+            "entity_id": "B0FFHU2BPX",
+            "route_edge": null,
+            "resolved_by": []
+          },
+          {
+            "id": "gap-4d49dd7c350c5f79c5b5eda7",
+            "date": "2026-11-18",
+            "field": "reservation",
+            "message": "游览活动需要已核实的当日预约规则",
+            "origins": [
+              "游览活动需要已核实的当日预约规则"
+            ],
+            "category": null,
+            "critical": true,
+            "entity_id": "B0FFHU2BPX",
+            "route_edge": null,
+            "resolved_by": []
+          },
+          {
+            "id": "gap-adef97690d4b3bb1b14a7ebc",
+            "date": "2026-11-18",
+            "field": "opening_hours",
+            "message": "行程需要已核实的当日营业时间",
+            "origins": [
+              "行程需要已核实的当日营业时间"
+            ],
+            "category": null,
+            "critical": true,
+            "entity_id": "B023B1AH55",
+            "route_edge": null,
+            "resolved_by": []
+          },
+          {
+            "id": "gap-b10321838bdc4a51ba45d30f",
+            "date": "2026-11-18",
+            "field": "opening_hours",
+            "message": "行程需要已核实的当日营业时间",
+            "origins": [
+              "行程需要已核实的当日营业时间"
+            ],
+            "category": null,
+            "critical": true,
+            "entity_id": "B023B13L9M",
+            "route_edge": null,
+            "resolved_by": []
+          },
+          {
+            "id": "gap-17eb8c3f0806613423cbf66f",
+            "date": "2026-11-18",
+            "field": "reservation",
+            "message": "游览活动需要已核实的当日预约规则",
+            "origins": [
+              "游览活动需要已核实的当日预约规则"
+            ],
+            "category": null,
+            "critical": true,
+            "entity_id": "B023B13L9M",
+            "route_edge": null,
+            "resolved_by": []
+          },
+          {
+            "id": "gap-53a9efda4d431aa63d075532",
+            "date": "2026-11-18",
+            "field": "route",
+            "message": "相邻活动需要已核实的交通路线与耗时",
+            "origins": [
+              "相邻活动需要已核实的交通路线与耗时"
+            ],
+            "category": null,
+            "critical": true,
+            "entity_id": "B0FFHU2BPX:B023B1AH55:transit",
+            "route_edge": "[\"bb4fdbf3-2392-4d56-9bd8-df2acba6421e\",\"a95d7051-d597-462b-804f-43191982e472\"]",
+            "resolved_by": [
+              "f48343d3-a8a6-47e8-8f93-4698cb0e0f11"
+            ]
+          },
+          {
+            "id": "gap-b4186eaeb2db66dac4bc9eab",
+            "date": "2026-11-18",
+            "field": "route",
+            "message": "相邻活动需要已核实的交通路线与耗时",
+            "origins": [
+              "相邻活动需要已核实的交通路线与耗时"
+            ],
+            "category": null,
+            "critical": true,
+            "entity_id": "B023B1AH55:B023B13L9M:transit",
+            "route_edge": "[\"a95d7051-d597-462b-804f-43191982e472\",\"be1bb467-7791-4564-994b-ad57349e694b\"]",
+            "resolved_by": [
+              "1eae2978-f4f8-4bc4-aa41-ae8c04aad1fe"
+            ]
+          }
+        ],
+        "resolved": [
+          {
+            "id": "gap-53a9efda4d431aa63d075532",
+            "date": "2026-11-18",
+            "field": "route",
+            "message": "相邻活动需要已核实的交通路线与耗时",
+            "origins": [
+              "相邻活动需要已核实的交通路线与耗时"
+            ],
+            "category": null,
+            "critical": true,
+            "entity_id": "B0FFHU2BPX:B023B1AH55:transit",
+            "route_edge": "[\"bb4fdbf3-2392-4d56-9bd8-df2acba6421e\",\"a95d7051-d597-462b-804f-43191982e472\"]",
+            "resolved_by": [
+              "f48343d3-a8a6-47e8-8f93-4698cb0e0f11"
+            ]
+          },
+          {
+            "id": "gap-b4186eaeb2db66dac4bc9eab",
+            "date": "2026-11-18",
+            "field": "route",
+            "message": "相邻活动需要已核实的交通路线与耗时",
+            "origins": [
+              "相邻活动需要已核实的交通路线与耗时"
+            ],
+            "category": null,
+            "critical": true,
+            "entity_id": "B023B1AH55:B023B13L9M:transit",
+            "route_edge": "[\"a95d7051-d597-462b-804f-43191982e472\",\"be1bb467-7791-4564-994b-ad57349e694b\"]",
+            "resolved_by": [
+              "1eae2978-f4f8-4bc4-aa41-ae8c04aad1fe"
+            ]
+          }
+        ],
+        "irrelevant": [],
+        "unresolved": [
+          {
+            "id": "gap-ff914efe7e7d073d08cc0afd",
+            "date": "2026-11-18",
+            "field": "cost",
+            "message": "珊英茶楼午餐人均价格未取得，未填写午餐费用。",
+            "origins": [
+              "珊英茶楼午餐人均价格未取得，未填写午餐费用。"
+            ],
+            "category": "meal",
+            "critical": false,
+            "entity_id": "B023B1AH55",
+            "route_edge": null,
+            "resolved_by": []
+          },
+          {
+            "id": "gap-83379f86ed3784986f744e5c",
+            "date": "2026-11-18",
+            "field": "cost",
+            "message": "杭州西湖风景名胜区与北山街历史文化街区是否需门票及具体费用未取得，未填写景点费用。",
+            "origins": [
+              "杭州西湖风景名胜区与北山街历史文化街区是否需门票及具体费用未取得，未填写景点费用。"
+            ],
+            "category": "activity",
+            "critical": false,
+            "entity_id": "B023B13L9M",
+            "route_edge": null,
+            "resolved_by": []
+          },
+          {
+            "id": "gap-cab95c102553acf1351d4050",
+            "date": "2026-11-18",
+            "field": "cost",
+            "message": "杭州西湖风景名胜区与北山街历史文化街区是否需门票及具体费用未取得，未填写景点费用。",
+            "origins": [
+              "杭州西湖风景名胜区与北山街历史文化街区是否需门票及具体费用未取得，未填写景点费用。"
+            ],
+            "category": "activity",
+            "critical": false,
+            "entity_id": "B0FFHU2BPX",
+            "route_edge": null,
+            "resolved_by": []
+          },
+          {
+            "id": "gap-d083b4a597d87057e23b1b96",
+            "date": "2026-11-18",
+            "field": "opening_hours",
+            "message": "行程需要已核实的当日营业时间",
+            "origins": [
+              "行程需要已核实的当日营业时间"
+            ],
+            "category": null,
+            "critical": true,
+            "entity_id": "B0FFHU2BPX",
+            "route_edge": null,
+            "resolved_by": []
+          },
+          {
+            "id": "gap-4d49dd7c350c5f79c5b5eda7",
+            "date": "2026-11-18",
+            "field": "reservation",
+            "message": "游览活动需要已核实的当日预约规则",
+            "origins": [
+              "游览活动需要已核实的当日预约规则"
+            ],
+            "category": null,
+            "critical": true,
+            "entity_id": "B0FFHU2BPX",
+            "route_edge": null,
+            "resolved_by": []
+          },
+          {
+            "id": "gap-adef97690d4b3bb1b14a7ebc",
+            "date": "2026-11-18",
+            "field": "opening_hours",
+            "message": "行程需要已核实的当日营业时间",
+            "origins": [
+              "行程需要已核实的当日营业时间"
+            ],
+            "category": null,
+            "critical": true,
+            "entity_id": "B023B1AH55",
+            "route_edge": null,
+            "resolved_by": []
+          },
+          {
+            "id": "gap-b10321838bdc4a51ba45d30f",
+            "date": "2026-11-18",
+            "field": "opening_hours",
+            "message": "行程需要已核实的当日营业时间",
+            "origins": [
+              "行程需要已核实的当日营业时间"
+            ],
+            "category": null,
+            "critical": true,
+            "entity_id": "B023B13L9M",
+            "route_edge": null,
+            "resolved_by": []
+          },
+          {
+            "id": "gap-17eb8c3f0806613423cbf66f",
+            "date": "2026-11-18",
+            "field": "reservation",
+            "message": "游览活动需要已核实的当日预约规则",
+            "origins": [
+              "游览活动需要已核实的当日预约规则"
+            ],
+            "category": null,
+            "critical": true,
+            "entity_id": "B023B13L9M",
+            "route_edge": null,
+            "resolved_by": []
+          }
+        ]
+      },
+      "research_reused": null,
+      "reuse_reports_only": null,
+      "failure": null
+    },
+    {
+      "mode": "ordinary_source_fixes",
+      "run_id": "c132611f-db5a-43e4-a29d-537065f4863b",
+      "trip_id": "062fd4a7-7868-48d3-8614-810bea71c88b",
+      "status": "PARTIAL",
+      "stage": "PLANNING",
+      "requirements": {
+        "days": 1,
+        "pace": "balanced",
+        "meals": [
+          "lunch"
+        ],
+        "rooms": 1,
+        "budget": null,
+        "origin": null,
+        "end_date": "2026-11-18",
+        "timezone": "Asia/Shanghai",
+        "daily_end": "18:00",
+        "overnight": null,
+        "travelers": 1,
+        "start_date": "2026-11-18",
+        "daily_start": "09:00",
+        "destination": "杭州",
+        "preferences": [],
+        "transportation": "transit",
+        "hard_constraints": [],
+        "activity_required": true
+      },
+      "deadline_at": null,
+      "counters": {
+        "planning": 2,
+        "research": 2,
+        "workflow": 2,
+        "amap_http": 7,
+        "poi_search": 5,
+        "tavily_http": 5,
+        "model_input_tokens": 48959,
+        "model_output_tokens": 13256,
+        "tool_argument_errors": 1
+      },
+      "input_tokens": 48959,
+      "output_tokens": 13256,
+      "total_tokens": 62215,
+      "usage_by_phase": {
+        "repair": {
+          "input_tokens": 6113,
+          "total_tokens": 8843,
+          "cached_tokens": 0,
+          "output_tokens": 2730,
+          "reasoning_tokens": 2730
+        },
+        "planning": {
+          "input_tokens": 3382,
+          "total_tokens": 8732,
+          "cached_tokens": 1920,
+          "output_tokens": 5350,
+          "reasoning_tokens": 4711
+        },
+        "discovery": {
+          "input_tokens": 10554,
+          "total_tokens": 11651,
+          "cached_tokens": 5888,
+          "output_tokens": 1097,
+          "reasoning_tokens": 400
+        },
+        "assessment": {
+          "input_tokens": 1831,
+          "total_tokens": 3249,
+          "cached_tokens": 1152,
+          "output_tokens": 1418,
+          "reasoning_tokens": 895
+        },
+        "verification": {
+          "input_tokens": 27079,
+          "total_tokens": 29740,
+          "cached_tokens": 4992,
+          "output_tokens": 2661,
+          "reasoning_tokens": 1156
+        }
+      },
+      "validation": [
+        {
+          "issues": [
+            {
+              "rule": "opening_hours",
+              "message": "缺少活动当日的营业时间证据",
+              "verdict": "UNKNOWN",
+              "repairable": true,
+              "activity_ids": [
+                "5c82e3e2-b511-4d1c-ab14-dae79d17f92a",
+                "f6cf5f3e-56ea-4022-a940-9bb6fb9c22a2"
+              ],
+              "evidence_ids": []
+            },
+            {
+              "rule": "reservation",
+              "message": "缺少活动当日的入园预约规则证据",
+              "verdict": "UNKNOWN",
+              "repairable": true,
+              "activity_ids": [
+                "5c82e3e2-b511-4d1c-ab14-dae79d17f92a",
+                "f6cf5f3e-56ea-4022-a940-9bb6fb9c22a2"
+              ],
+              "evidence_ids": []
+            },
+            {
+              "rule": "opening_hours",
+              "message": "缺少活动当日的营业时间证据",
+              "verdict": "UNKNOWN",
+              "repairable": true,
+              "activity_ids": [
+                "69a6c363-fee4-4da1-bce8-bf251383368c"
+              ],
+              "evidence_ids": []
+            },
+            {
+              "rule": "schedule",
+              "message": "交通与缓冲时间不足或活动重叠",
+              "verdict": "FAIL",
+              "repairable": true,
+              "activity_ids": [
+                "69a6c363-fee4-4da1-bce8-bf251383368c",
+                "f6cf5f3e-56ea-4022-a940-9bb6fb9c22a2"
+              ],
+              "evidence_ids": []
+            }
+          ],
+          "verdict": "FAIL",
+          "checked_at": "2026-11-17T12:57:18.969875Z"
+        },
+        {
+          "issues": [
+            {
+              "rule": "opening_hours",
+              "message": "缺少活动当日的营业时间证据",
+              "verdict": "UNKNOWN",
+              "repairable": true,
+              "activity_ids": [
+                "5c82e3e2-b511-4d1c-ab14-dae79d17f92a",
+                "f6cf5f3e-56ea-4022-a940-9bb6fb9c22a2"
+              ],
+              "evidence_ids": []
+            },
+            {
+              "rule": "reservation",
+              "message": "缺少活动当日的入园预约规则证据",
+              "verdict": "UNKNOWN",
+              "repairable": true,
+              "activity_ids": [
+                "5c82e3e2-b511-4d1c-ab14-dae79d17f92a",
+                "f6cf5f3e-56ea-4022-a940-9bb6fb9c22a2"
+              ],
+              "evidence_ids": []
+            },
+            {
+              "rule": "opening_hours",
+              "message": "缺少活动当日的营业时间证据",
+              "verdict": "UNKNOWN",
+              "repairable": true,
+              "activity_ids": [
+                "69a6c363-fee4-4da1-bce8-bf251383368c"
+              ],
+              "evidence_ids": []
+            },
+            {
+              "rule": "schedule",
+              "message": "交通与缓冲时间不足或活动重叠",
+              "verdict": "FAIL",
+              "repairable": true,
+              "activity_ids": [
+                "69a6c363-fee4-4da1-bce8-bf251383368c",
+                "f6cf5f3e-56ea-4022-a940-9bb6fb9c22a2"
+              ],
+              "evidence_ids": []
+            }
+          ],
+          "verdict": "FAIL",
+          "checked_at": "2026-11-17T12:58:08.739683Z"
+        }
+      ],
+      "delivery_level": "BLOCKED",
+      "outcome": {
+        "status": "PARTIAL",
+        "plan_id": "d53b2be6-8215-4395-9e9e-998e81de23fe",
+        "summary": "已保留建议行程及验证结果；后续修订未完成。",
+        "questions": []
+      },
+      "elapsed_seconds": 217.9,
+      "operations": {
+        "search_poi": 5,
+        "select_candidates": 3,
+        "web_search": 3,
+        "web_extract": 3,
+        "verify_public_fact": 3,
+        "field_review": 2,
+        "weather": 1,
+        "route": 2
+      },
+      "field_reviews": [
+        {
+          "claims": 3,
+          "status": "CLAIMS_CHECKED",
+          "attempt": 1,
+          "model_note": "",
+          "stop_reason": null,
+          "failed_claims": 3,
+          "verified_claims": 0,
+          "model_note_is_evidence": false
+        },
+        {
+          "claims": 0,
+          "status": "NO_SUPPORTED_CLAIMS",
+          "attempt": 1,
+          "model_note": "",
+          "stop_reason": "ModelRequestBudgetExceeded",
+          "failed_claims": 0,
+          "verified_claims": 0,
+          "model_note_is_evidence": false
+        }
+      ],
+      "field_unknowns": [],
+      "claims": [
+        {
+          "status": "UNKNOWN",
+          "provider_code": "SOURCE_REQUIRES_APPROVAL",
+          "source_url": "https://www.sohu.com/a/1097957689_122879620",
+          "entity_id": "B023B13L9M",
+          "field": "opening_hours",
+          "reason": "SOURCE_REQUIRES_APPROVAL"
+        },
+        {
+          "status": "UNKNOWN",
+          "provider_code": "SOURCE_REQUIRES_APPROVAL",
+          "source_url": "https://www.sohu.com/a/1097957689_122879620",
+          "entity_id": "B023B13L9M",
+          "field": "cost",
+          "reason": "SOURCE_REQUIRES_APPROVAL"
+        },
+        {
+          "status": "UNKNOWN",
+          "provider_code": "SOURCE_REQUIRES_APPROVAL",
+          "source_url": "https://www.sohu.com/a/1097957689_122879620",
+          "entity_id": "B023B13L9M",
+          "field": "reservation",
+          "reason": "SOURCE_REQUIRES_APPROVAL"
+        }
+      ],
+      "plan": {
+        "days": [
+          {
+            "date": "2026-11-18",
+            "routes": [
+              {
+                "id": "route-1854761aa9c53f78fb3e5055",
+                "mode": "transit",
+                "costs": [],
+                "departure_at": null,
+                "evidence_ids": [
+                  "88408750-f2c9-451f-b815-d584200611d7"
+                ],
+                "buffer_minutes": 15,
+                "to_activity_id": "69a6c363-fee4-4da1-bce8-bf251383368c",
+                "distance_meters": 15928.0,
+                "duration_minutes": 108.81666666666666,
+                "from_activity_id": "5c82e3e2-b511-4d1c-ab14-dae79d17f92a"
+              },
+              {
+                "id": "route-adee7a4f6f46671e6e046c9f",
+                "mode": "transit",
+                "costs": [],
+                "departure_at": null,
+                "evidence_ids": [
+                  "b6976dd0-3968-4734-bc01-914ab9bc39ed"
+                ],
+                "buffer_minutes": 15,
+                "to_activity_id": "f6cf5f3e-56ea-4022-a940-9bb6fb9c22a2",
+                "distance_meters": 8444.0,
+                "duration_minutes": 77.71666666666667,
+                "from_activity_id": "69a6c363-fee4-4da1-bce8-bf251383368c"
+              }
+            ],
+            "activities": [
+              {
+                "id": "5c82e3e2-b511-4d1c-ab14-dae79d17f92a",
+                "end": "2026-11-18T11:00:00+08:00",
+                "kind": "activity",
+                "costs": [],
+                "start": "2026-11-18T09:00:00+08:00",
+                "title": "西湖风景名胜区游览（上午）",
+                "place_id": "B023B13L9M",
+                "description": "从西湖街道龙井路1号进入西湖风景名胜区，沿湖慢行游览。",
+                "stay_nights": 1,
+                "evidence_ids": [
+                  "5d0a050d-28d8-4d90-8bd5-c403f47bdc38"
+                ]
+              },
+              {
+                "id": "69a6c363-fee4-4da1-bce8-bf251383368c",
+                "end": "2026-11-18T14:03:49+08:00",
+                "kind": "meal",
+                "costs": [],
+                "start": "2026-11-18T13:03:49+08:00",
+                "title": "午餐：楼外楼卤味熟食店(松木场店)",
+                "place_id": "B0LG3HVH3B",
+                "description": "前往楼外楼卤味熟食店(松木场店)用午餐，选择卤味熟食等便捷餐食。",
+                "stay_nights": 1,
+                "evidence_ids": [
+                  "778f8d34-fad4-497e-9bb4-ab352d491255"
+                ]
+              },
+              {
+                "id": "f6cf5f3e-56ea-4022-a940-9bb6fb9c22a2",
+                "end": "2026-11-18T17:00:00+08:00",
+                "kind": "activity",
+                "costs": [],
+                "start": "2026-11-18T14:00:00+08:00",
+                "title": "西湖风景名胜区游览（下午）",
+                "place_id": "B023B13L9M",
+                "description": "午后返回西湖风景名胜区，继续游览湖畔核心区域。",
+                "stay_nights": 1,
+                "evidence_ids": [
+                  "5d0a050d-28d8-4d90-8bd5-c403f47bdc38"
+                ]
+              }
+            ]
+          }
+        ],
+        "gaps": [
+          {
+            "id": "gap-83379f86ed3784986f744e5c",
+            "date": "2026-11-18",
+            "field": "cost",
+            "message": "缺少杭州西湖风景名胜区门票/收费项目及楼外楼卤味熟食店(松木场店)人均餐费证据，无法生成费用项。",
+            "origins": [
+              "缺少杭州西湖风景名胜区门票/收费项目及楼外楼卤味熟食店(松木场店)人均餐费证据，无法生成费用项。"
+            ],
+            "category": "activity",
+            "critical": false,
+            "entity_id": "B023B13L9M",
+            "route_edge": null,
+            "resolved_by": []
+          },
+          {
+            "id": "gap-e51f46a24d233662b8a01f41",
+            "date": "2026-11-18",
+            "field": "cost",
+            "message": "缺少杭州西湖风景名胜区门票/收费项目及楼外楼卤味熟食店(松木场店)人均餐费证据，无法生成费用项。",
+            "origins": [
+              "缺少杭州西湖风景名胜区门票/收费项目及楼外楼卤味熟食店(松木场店)人均餐费证据，无法生成费用项。"
+            ],
+            "category": "meal",
+            "critical": false,
+            "entity_id": "B0LG3HVH3B",
+            "route_edge": null,
+            "resolved_by": []
+          }
+        ],
+        "title": "杭州一日游（西湖+楼外楼午餐）",
+        "report_ids": [
+          "2230c44e-5805-47a9-a96d-5ff3629d6aff"
+        ],
+        "base_plan_id": null,
+        "requirements": {
+          "days": 1,
+          "pace": "balanced",
+          "meals": [
+            "lunch"
+          ],
+          "rooms": 1,
+          "budget": null,
+          "origin": null,
+          "end_date": "2026-11-18",
+          "timezone": "Asia/Shanghai",
+          "daily_end": "18:00",
+          "overnight": null,
+          "travelers": 1,
+          "start_date": "2026-11-18",
+          "daily_start": "09:00",
+          "destination": "杭州",
+          "preferences": [],
+          "transportation": "transit",
+          "hard_constraints": [],
+          "activity_required": true
+        },
+        "changed_dates": [
+          "2026-11-18"
+        ],
+        "missing_facts": [
+          "缺少杭州西湖风景名胜区门票/收费项目及楼外楼卤味熟食店(松木场店)人均餐费证据，无法生成费用项。"
+        ]
+      },
+      "gap_resolution": {
+        "all_gaps": [
+          {
+            "id": "gap-83379f86ed3784986f744e5c",
+            "date": "2026-11-18",
+            "field": "cost",
+            "message": "缺少杭州西湖风景名胜区门票/收费项目及楼外楼卤味熟食店(松木场店)人均餐费证据，无法生成费用项。",
+            "origins": [
+              "缺少杭州西湖风景名胜区门票/收费项目及楼外楼卤味熟食店(松木场店)人均餐费证据，无法生成费用项。"
+            ],
+            "category": "activity",
+            "critical": false,
+            "entity_id": "B023B13L9M",
+            "route_edge": null,
+            "resolved_by": []
+          },
+          {
+            "id": "gap-e51f46a24d233662b8a01f41",
+            "date": "2026-11-18",
+            "field": "cost",
+            "message": "缺少杭州西湖风景名胜区门票/收费项目及楼外楼卤味熟食店(松木场店)人均餐费证据，无法生成费用项。",
+            "origins": [
+              "缺少杭州西湖风景名胜区门票/收费项目及楼外楼卤味熟食店(松木场店)人均餐费证据，无法生成费用项。"
+            ],
+            "category": "meal",
+            "critical": false,
+            "entity_id": "B0LG3HVH3B",
+            "route_edge": null,
+            "resolved_by": []
+          },
+          {
+            "id": "gap-b10321838bdc4a51ba45d30f",
+            "date": "2026-11-18",
+            "field": "opening_hours",
+            "message": "行程需要已核实的当日营业时间",
+            "origins": [
+              "行程需要已核实的当日营业时间"
+            ],
+            "category": null,
+            "critical": true,
+            "entity_id": "B023B13L9M",
+            "route_edge": null,
+            "resolved_by": []
+          },
+          {
+            "id": "gap-17eb8c3f0806613423cbf66f",
+            "date": "2026-11-18",
+            "field": "reservation",
+            "message": "游览活动需要已核实的当日预约规则",
+            "origins": [
+              "游览活动需要已核实的当日预约规则"
+            ],
+            "category": null,
+            "critical": true,
+            "entity_id": "B023B13L9M",
+            "route_edge": null,
+            "resolved_by": []
+          },
+          {
+            "id": "gap-5acc07493df11a381765a053",
+            "date": "2026-11-18",
+            "field": "opening_hours",
+            "message": "行程需要已核实的当日营业时间",
+            "origins": [
+              "行程需要已核实的当日营业时间"
+            ],
+            "category": null,
+            "critical": true,
+            "entity_id": "B0LG3HVH3B",
+            "route_edge": null,
+            "resolved_by": []
+          },
+          {
+            "id": "gap-9c02530ccb2b2899bea3fd34",
+            "date": "2026-11-18",
+            "field": "route",
+            "message": "相邻活动需要已核实的交通路线与耗时",
+            "origins": [
+              "相邻活动需要已核实的交通路线与耗时"
+            ],
+            "category": null,
+            "critical": true,
+            "entity_id": "B023B13L9M:B0LG3HVH3B:transit",
+            "route_edge": "[\"5c82e3e2-b511-4d1c-ab14-dae79d17f92a\",\"69a6c363-fee4-4da1-bce8-bf251383368c\"]",
+            "resolved_by": [
+              "88408750-f2c9-451f-b815-d584200611d7"
+            ]
+          },
+          {
+            "id": "gap-8b63c1854cdc48d0fc93ead4",
+            "date": "2026-11-18",
+            "field": "route",
+            "message": "相邻活动需要已核实的交通路线与耗时",
+            "origins": [
+              "相邻活动需要已核实的交通路线与耗时"
+            ],
+            "category": null,
+            "critical": true,
+            "entity_id": "B0LG3HVH3B:B023B13L9M:transit",
+            "route_edge": "[\"69a6c363-fee4-4da1-bce8-bf251383368c\",\"f6cf5f3e-56ea-4022-a940-9bb6fb9c22a2\"]",
+            "resolved_by": [
+              "b6976dd0-3968-4734-bc01-914ab9bc39ed"
+            ]
+          }
+        ],
+        "resolved": [
+          {
+            "id": "gap-9c02530ccb2b2899bea3fd34",
+            "date": "2026-11-18",
+            "field": "route",
+            "message": "相邻活动需要已核实的交通路线与耗时",
+            "origins": [
+              "相邻活动需要已核实的交通路线与耗时"
+            ],
+            "category": null,
+            "critical": true,
+            "entity_id": "B023B13L9M:B0LG3HVH3B:transit",
+            "route_edge": "[\"5c82e3e2-b511-4d1c-ab14-dae79d17f92a\",\"69a6c363-fee4-4da1-bce8-bf251383368c\"]",
+            "resolved_by": [
+              "88408750-f2c9-451f-b815-d584200611d7"
+            ]
+          },
+          {
+            "id": "gap-8b63c1854cdc48d0fc93ead4",
+            "date": "2026-11-18",
+            "field": "route",
+            "message": "相邻活动需要已核实的交通路线与耗时",
+            "origins": [
+              "相邻活动需要已核实的交通路线与耗时"
+            ],
+            "category": null,
+            "critical": true,
+            "entity_id": "B0LG3HVH3B:B023B13L9M:transit",
+            "route_edge": "[\"69a6c363-fee4-4da1-bce8-bf251383368c\",\"f6cf5f3e-56ea-4022-a940-9bb6fb9c22a2\"]",
+            "resolved_by": [
+              "b6976dd0-3968-4734-bc01-914ab9bc39ed"
+            ]
+          }
+        ],
+        "irrelevant": [],
+        "unresolved": [
+          {
+            "id": "gap-83379f86ed3784986f744e5c",
+            "date": "2026-11-18",
+            "field": "cost",
+            "message": "缺少杭州西湖风景名胜区门票/收费项目及楼外楼卤味熟食店(松木场店)人均餐费证据，无法生成费用项。",
+            "origins": [
+              "缺少杭州西湖风景名胜区门票/收费项目及楼外楼卤味熟食店(松木场店)人均餐费证据，无法生成费用项。"
+            ],
+            "category": "activity",
+            "critical": false,
+            "entity_id": "B023B13L9M",
+            "route_edge": null,
+            "resolved_by": []
+          },
+          {
+            "id": "gap-e51f46a24d233662b8a01f41",
+            "date": "2026-11-18",
+            "field": "cost",
+            "message": "缺少杭州西湖风景名胜区门票/收费项目及楼外楼卤味熟食店(松木场店)人均餐费证据，无法生成费用项。",
+            "origins": [
+              "缺少杭州西湖风景名胜区门票/收费项目及楼外楼卤味熟食店(松木场店)人均餐费证据，无法生成费用项。"
+            ],
+            "category": "meal",
+            "critical": false,
+            "entity_id": "B0LG3HVH3B",
+            "route_edge": null,
+            "resolved_by": []
+          },
+          {
+            "id": "gap-b10321838bdc4a51ba45d30f",
+            "date": "2026-11-18",
+            "field": "opening_hours",
+            "message": "行程需要已核实的当日营业时间",
+            "origins": [
+              "行程需要已核实的当日营业时间"
+            ],
+            "category": null,
+            "critical": true,
+            "entity_id": "B023B13L9M",
+            "route_edge": null,
+            "resolved_by": []
+          },
+          {
+            "id": "gap-17eb8c3f0806613423cbf66f",
+            "date": "2026-11-18",
+            "field": "reservation",
+            "message": "游览活动需要已核实的当日预约规则",
+            "origins": [
+              "游览活动需要已核实的当日预约规则"
+            ],
+            "category": null,
+            "critical": true,
+            "entity_id": "B023B13L9M",
+            "route_edge": null,
+            "resolved_by": []
+          },
+          {
+            "id": "gap-5acc07493df11a381765a053",
+            "date": "2026-11-18",
+            "field": "opening_hours",
+            "message": "行程需要已核实的当日营业时间",
+            "origins": [
+              "行程需要已核实的当日营业时间"
+            ],
+            "category": null,
+            "critical": true,
+            "entity_id": "B0LG3HVH3B",
+            "route_edge": null,
+            "resolved_by": []
+          }
+        ]
+      },
+      "research_reused": null,
+      "reuse_reports_only": null,
+      "failure": {
+        "code": "MODEL_REQUEST_BUDGET_INSUFFICIENT",
+        "stage": "PLANNING",
+        "message": "本次模型请求或阶段的 token 余量不足，已保留草案与验证结果。",
+        "diagnostics": {
+          "phase": "repair",
+          "exception_chain": [
+            {
+              "frames": [
+                {
+                  "file": "run_loop.py",
+                  "line": 980,
+                  "function": "preserve_tool_task_cancellation"
+                },
+                {
+                  "file": "run_loop.py",
+                  "line": 2864,
+                  "function": "run_single_turn"
+                },
+                {
+                  "file": "run_loop.py",
+                  "line": 3025,
+                  "function": "get_new_response"
+                },
+                {
+                  "file": "model_retry.py",
+                  "line": 612,
+                  "function": "get_response_with_retry"
+                },
+                {
+                  "file": "model_retry.py",
+                  "line": 296,
+                  "function": "_await_model_attempt"
+                },
+                {
+                  "file": "app/app/adapters/model_provider.py",
+                  "line": 177,
+                  "function": "get_response"
+                },
+                {
+                  "file": "app/app/adapters/model_provider.py",
+                  "line": 218,
+                  "function": "admit"
+                },
+                {
+                  "file": "app/app/application/model_budget.py",
+                  "line": 98,
+                  "function": "admit_request"
+                }
+              ],
+              "error_type": "ModelRequestBudgetExceeded"
+            }
+          ],
+          "remaining_tokens": 37785,
+          "estimated_input_tokens": 7517
+        },
+        "recoverable": true,
+        "elapsed_seconds": 217.9,
+        "partial_artifact_ids": [
+          "033299ee-bdd0-4d1f-a7ef-8652ecf3e512",
+          "329ce502-d9c6-4e25-93a1-4e5175bed508",
+          "0ef7e93c-f335-4116-bb25-109454e89769",
+          "aa94d7d0-107d-43b9-8f1f-80d4a6b54aa3",
+          "2230c44e-5805-47a9-a96d-5ff3629d6aff",
+          "2396ce57-3481-437a-8f53-a37f66aa2ada",
+          "7d2568f1-1c75-4d55-ba19-1f668fa462eb",
+          "f1285153-4a78-4ebe-87ec-f3b1bd36e77b",
+          "d53b2be6-8215-4395-9e9e-998e81de23fe",
+          "f395edcc-330a-40da-9f92-1dfc1c08d97b",
+          "df057587-765f-4d0b-8f9f-612cbeebb12c",
+          "319784d9-dbd6-4a28-8aaf-51ecb04925fb"
+        ]
+      }
+    },
+    {
+      "mode": "ordinary_typed_fields",
+      "run_id": "93a77030-81b5-4691-af94-65d8e8ab09b2",
+      "trip_id": "0eba1b3a-8f19-44ee-a36c-f09c84951351",
+      "status": "PARTIAL",
+      "stage": "PLANNING",
+      "requirements": {
+        "days": 1,
+        "pace": "balanced",
+        "meals": [
+          "lunch"
+        ],
+        "rooms": 1,
+        "budget": null,
+        "origin": null,
+        "end_date": "2026-11-18",
+        "timezone": "Asia/Shanghai",
+        "daily_end": "18:00",
+        "overnight": null,
+        "travelers": 1,
+        "start_date": "2026-11-18",
+        "daily_start": "09:00",
+        "destination": "杭州",
+        "preferences": [],
+        "transportation": "transit",
+        "hard_constraints": [],
+        "activity_required": true
+      },
+      "deadline_at": null,
+      "counters": {
+        "planning": 2,
+        "research": 2,
+        "workflow": 2,
+        "amap_http": 6,
+        "poi_search": 4,
+        "tavily_http": 4,
+        "model_input_tokens": 45418,
+        "model_output_tokens": 13117,
+        "tool_argument_errors": 1
+      },
+      "input_tokens": 45418,
+      "output_tokens": 13117,
+      "total_tokens": 58535,
+      "usage_by_phase": {
+        "repair": {
+          "input_tokens": 6331,
+          "total_tokens": 8632,
+          "cached_tokens": 384,
+          "output_tokens": 2301,
+          "reasoning_tokens": 2301
+        },
+        "planning": {
+          "input_tokens": 3635,
+          "total_tokens": 9776,
+          "cached_tokens": 1920,
+          "output_tokens": 6141,
+          "reasoning_tokens": 5506
+        },
+        "discovery": {
+          "input_tokens": 9838,
+          "total_tokens": 10973,
+          "cached_tokens": 5760,
+          "output_tokens": 1135,
+          "reasoning_tokens": 528
+        },
+        "assessment": {
+          "input_tokens": 1824,
+          "total_tokens": 3288,
+          "cached_tokens": 1152,
+          "output_tokens": 1464,
+          "reasoning_tokens": 909
+        },
+        "verification": {
+          "input_tokens": 23790,
+          "total_tokens": 25866,
+          "cached_tokens": 2944,
+          "output_tokens": 2076,
+          "reasoning_tokens": 797
+        }
+      },
+      "validation": [
+        {
+          "issues": [
+            {
+              "rule": "opening_hours",
+              "message": "缺少活动当日的营业时间证据",
+              "verdict": "UNKNOWN",
+              "repairable": true,
+              "activity_ids": [
+                "522e5599-2498-4621-b639-99639af03284"
+              ],
+              "evidence_ids": []
+            },
+            {
+              "rule": "opening_hours",
+              "message": "缺少活动当日的营业时间证据",
+              "verdict": "UNKNOWN",
+              "repairable": true,
+              "activity_ids": [
+                "ba6d5011-7968-41aa-83d1-79bbb60030ea",
+                "aaae34b5-589e-4585-bb47-3616572d0856"
+              ],
+              "evidence_ids": []
+            },
+            {
+              "rule": "reservation",
+              "message": "缺少活动当日的入园预约规则证据",
+              "verdict": "UNKNOWN",
+              "repairable": true,
+              "activity_ids": [
+                "ba6d5011-7968-41aa-83d1-79bbb60030ea",
+                "aaae34b5-589e-4585-bb47-3616572d0856"
+              ],
+              "evidence_ids": []
+            },
+            {
+              "rule": "schedule",
+              "message": "交通与缓冲时间不足或活动重叠",
+              "verdict": "FAIL",
+              "repairable": true,
+              "activity_ids": [
+                "522e5599-2498-4621-b639-99639af03284",
+                "aaae34b5-589e-4585-bb47-3616572d0856"
+              ],
+              "evidence_ids": []
+            }
+          ],
+          "verdict": "FAIL",
+          "checked_at": "2026-11-17T13:07:47.099817Z"
+        },
+        {
+          "issues": [
+            {
+              "rule": "opening_hours",
+              "message": "缺少活动当日的营业时间证据",
+              "verdict": "UNKNOWN",
+              "repairable": true,
+              "activity_ids": [
+                "522e5599-2498-4621-b639-99639af03284"
+              ],
+              "evidence_ids": []
+            },
+            {
+              "rule": "opening_hours",
+              "message": "缺少活动当日的营业时间证据",
+              "verdict": "UNKNOWN",
+              "repairable": true,
+              "activity_ids": [
+                "ba6d5011-7968-41aa-83d1-79bbb60030ea",
+                "aaae34b5-589e-4585-bb47-3616572d0856"
+              ],
+              "evidence_ids": []
+            },
+            {
+              "rule": "reservation",
+              "message": "缺少活动当日的入园预约规则证据",
+              "verdict": "UNKNOWN",
+              "repairable": true,
+              "activity_ids": [
+                "ba6d5011-7968-41aa-83d1-79bbb60030ea",
+                "aaae34b5-589e-4585-bb47-3616572d0856"
+              ],
+              "evidence_ids": []
+            },
+            {
+              "rule": "schedule",
+              "message": "交通与缓冲时间不足或活动重叠",
+              "verdict": "FAIL",
+              "repairable": true,
+              "activity_ids": [
+                "522e5599-2498-4621-b639-99639af03284",
+                "aaae34b5-589e-4585-bb47-3616572d0856"
+              ],
+              "evidence_ids": []
+            }
+          ],
+          "verdict": "FAIL",
+          "checked_at": "2026-11-17T13:08:34.129411Z"
+        }
+      ],
+      "delivery_level": "BLOCKED",
+      "outcome": {
+        "status": "PARTIAL",
+        "plan_id": "476a9c9b-fbfa-4b7b-ad13-a0c8c19cba80",
+        "summary": "已保留建议行程及验证结果；后续修订未完成。",
+        "questions": []
+      },
+      "elapsed_seconds": 217.5,
+      "operations": {
+        "search_poi": 4,
+        "select_candidates": 3,
+        "web_search": 2,
+        "web_extract": 3,
+        "verify_public_fact": 1,
+        "field_unknowns": 2,
+        "field_review": 2,
+        "route": 2
+      },
+      "field_reviews": [
+        {
+          "claims": 1,
+          "status": "CLAIMS_CHECKED",
+          "attempt": 1,
+          "model_note": "",
+          "stop_reason": null,
+          "failed_claims": 1,
+          "verified_claims": 0,
+          "model_note_is_evidence": false
+        },
+        {
+          "claims": 0,
+          "status": "NO_SUPPORTED_CLAIMS",
+          "attempt": 1,
+          "model_note": "",
+          "stop_reason": null,
+          "failed_claims": 0,
+          "verified_claims": 0,
+          "model_note_is_evidence": false
+        }
+      ],
+      "field_unknowns": [
+        {
+          "fields": [
+            {
+              "field": "opening_hours",
+              "reason": "提供的官方页面仅涉及疫情期间免费开放及预约安排，未包含景区日常开放时间或营业时间的明确声明。",
+              "place_id": "B023B13L9M"
+            },
+            {
+              "field": "reservation",
+              "reason": "页面仅针对动物园、三潭印月、雷峰塔、胡雪岩故居等具体景点分别列出预约方式，未对“杭州西湖风景名胜区”整体（非具体子景点）给出统一的预约规则原文；公园免费开放区是否需预约未在原文明示。",
+              "place_id": "B023B13L9M"
+            },
+            {
+              "field": "opening_hours",
+              "reason": "知味观吴山广场店的可信来源页面为夜市推荐及工业风地标介绍，未载明该餐厅的具体营业时间。",
+              "place_id": "B0MG7AH7PQ"
+            },
+            {
+              "field": "reservation",
+              "reason": "知味观吴山广场店的可信来源页面未提供任何预约规则声明。",
+              "place_id": "B0MG7AH7PQ"
+            }
+          ],
+          "model_note_is_evidence": false
+        },
+        {
+          "fields": [
+            {
+              "field": "opening_hours",
+              "reason": "唯一可信来源页面（https://wgly.hangzhou.gov.cn/art/2020/4/3/art_1693182_42480620.html）为2020年4月关于免费开放与预约方式的通知，正文未提供西湖风景名胜区整体（非具体子景点）的开放时间或营业时间声明，无法按原文认证2026-11-18当日开放时间。",
+              "place_id": "B023B13L9M"
+            },
+            {
+              "field": "reservation",
+              "reason": "可信来源页面为2020年4月疫情防控期间的预约制通知，所列预约规则针对的是动物园、三潭印月、雷峰塔等具体子景点（非西湖风景名胜区整体实体），且该规则时效对应2020年5月1日前免费开放期间，无法据此认定当前西湖风景名胜区景区的需/免预约规则。",
+              "place_id": "B023B13L9M"
+            },
+            {
+              "field": "opening_hours",
+              "reason": "知味观·烟火集(吴山广场店)对应的两个可信来源页面（夜市介绍、工业风地标介绍）正文均为旅游资讯内容，未提供该具体门店的营业时间声明；未读取到的页面正文不可作为营业时间证据。",
+              "place_id": "B0MG7AH7PQ"
+            },
+            {
+              "field": "reservation",
+              "reason": "可信来源页面正文未包含知味观·烟火集(吴山广场店)的预约/就餐规则声明。",
+              "place_id": "B0MG7AH7PQ"
+            }
+          ],
+          "model_note_is_evidence": false
+        }
+      ],
+      "claims": [
+        {
+          "status": "UNKNOWN",
+          "provider_code": "CLAIM_NOT_SUPPORTED",
+          "source_url": "https://wgly.hangzhou.gov.cn/art/2020/4/3/art_1693182_42480620.html",
+          "entity_id": "B023B13L9M",
+          "field": "reservation",
+          "reason": "MULTIPLE_ENTITIES_IN_CLAIM"
+        }
+      ],
+      "plan": {
+        "days": [
+          {
+            "date": "2026-11-18",
+            "routes": [
+              {
+                "id": "route-9df2dd188ba15511895a6e66",
+                "mode": "transit",
+                "costs": [],
+                "departure_at": null,
+                "evidence_ids": [
+                  "df6bc190-d1a2-44ed-bce2-06320153f125"
+                ],
+                "buffer_minutes": 15,
+                "to_activity_id": "522e5599-2498-4621-b639-99639af03284",
+                "distance_meters": 6500.0,
+                "duration_minutes": 74.83333333333333,
+                "from_activity_id": "ba6d5011-7968-41aa-83d1-79bbb60030ea"
+              },
+              {
+                "id": "route-1cb1afee04852552dab1c85c",
+                "mode": "transit",
+                "costs": [],
+                "departure_at": null,
+                "evidence_ids": [
+                  "4ebe3f6e-c68b-4b47-8f17-533b72b43d33"
+                ],
+                "buffer_minutes": 15,
+                "to_activity_id": "aaae34b5-589e-4585-bb47-3616572d0856",
+                "distance_meters": 6421.0,
+                "duration_minutes": 77.65,
+                "from_activity_id": "522e5599-2498-4621-b639-99639af03284"
+              }
+            ],
+            "activities": [
+              {
+                "id": "ba6d5011-7968-41aa-83d1-79bbb60030ea",
+                "end": "2026-11-18T11:00:00+08:00",
+                "kind": "activity",
+                "costs": [],
+                "start": "2026-11-18T09:00:00+08:00",
+                "title": "西湖风景名胜区上午游览",
+                "place_id": "B023B13L9M",
+                "description": "上午游览西湖风景名胜区，沿湖漫步，预留前往午餐地点的公共交通时间。",
+                "stay_nights": 1,
+                "evidence_ids": [
+                  "8ea6dcea-47f1-4125-8310-4aff3caf17db"
+                ]
+              },
+              {
+                "id": "522e5599-2498-4621-b639-99639af03284",
+                "end": "2026-11-18T13:29:50+08:00",
+                "kind": "meal",
+                "costs": [],
+                "start": "2026-11-18T12:29:50+08:00",
+                "title": "午餐：知味观·烟火集(吴山广场店)",
+                "place_id": "B0MG7AH7PQ",
+                "description": "在知味观·烟火集(吴山广场店)安排午餐，选择本地特色餐食。",
+                "stay_nights": 1,
+                "evidence_ids": [
+                  "8dca5942-f61b-4c3a-b9d5-7a26078e2be5"
+                ]
+              },
+              {
+                "id": "aaae34b5-589e-4585-bb47-3616572d0856",
+                "end": "2026-11-18T17:30:00+08:00",
+                "kind": "activity",
+                "costs": [],
+                "start": "2026-11-18T14:00:00+08:00",
+                "title": "西湖风景名胜区下午游览",
+                "place_id": "B023B13L9M",
+                "description": "下午继续游览西湖风景名胜区，在18:00前结束当日行程。",
+                "stay_nights": 1,
+                "evidence_ids": [
+                  "8ea6dcea-47f1-4125-8310-4aff3caf17db"
+                ]
+              }
+            ]
+          }
+        ],
+        "gaps": [
+          {
+            "id": "gap-3a63e919b7dc2d1d3a461eda",
+            "date": "2026-11-18",
+            "field": "cost",
+            "message": "西湖风景名胜区门票/内部收费景点费用未知，未计入成本。",
+            "origins": [
+              "西湖风景名胜区门票/内部收费景点费用未知，未计入成本。"
+            ],
+            "category": "activity",
+            "critical": false,
+            "entity_id": null,
+            "route_edge": null,
+            "resolved_by": []
+          },
+          {
+            "id": "gap-42f446f35c86b5ee4c718b92",
+            "date": "2026-11-18",
+            "field": "cost",
+            "message": "知味观·烟火集(吴山广场店)午餐人均费用未知，未计入成本。",
+            "origins": [
+              "知味观·烟火集(吴山广场店)午餐人均费用未知，未计入成本。"
+            ],
+            "category": "meal",
+            "critical": false,
+            "entity_id": "B0MG7AH7PQ",
+            "route_edge": null,
+            "resolved_by": []
+          }
+        ],
+        "title": "杭州一日游：西湖与知味观午餐",
+        "report_ids": [
+          "90c86527-43a2-4b59-ad99-976ddfa16ebc"
+        ],
+        "base_plan_id": null,
+        "requirements": {
+          "days": 1,
+          "pace": "balanced",
+          "meals": [
+            "lunch"
+          ],
+          "rooms": 1,
+          "budget": null,
+          "origin": null,
+          "end_date": "2026-11-18",
+          "timezone": "Asia/Shanghai",
+          "daily_end": "18:00",
+          "overnight": null,
+          "travelers": 1,
+          "start_date": "2026-11-18",
+          "daily_start": "09:00",
+          "destination": "杭州",
+          "preferences": [],
+          "transportation": "transit",
+          "hard_constraints": [],
+          "activity_required": true
+        },
+        "changed_dates": [
+          "2026-11-18"
+        ],
+        "missing_facts": [
+          "西湖风景名胜区门票/内部收费景点费用未知，未计入成本。",
+          "知味观·烟火集(吴山广场店)午餐人均费用未知，未计入成本。"
+        ]
+      },
+      "gap_resolution": {
+        "all_gaps": [
+          {
+            "id": "gap-fe9212345bd7ac40ea21f95f",
+            "date": "2026-11-18",
+            "field": "opening_hours",
+            "message": "西湖风景名胜区2026-11-18的开放状态及是否需预约/购票",
+            "origins": [
+              "西湖风景名胜区2026-11-18的开放状态及是否需预约/购票",
+              "知味观·烟火集(吴山广场店)的营业时间及用餐高峰情况",
+              "行程需要已核实的当日营业时间"
+            ],
+            "category": null,
+            "critical": true,
+            "entity_id": "B0MG7AH7PQ",
+            "route_edge": null,
+            "resolved_by": []
+          },
+          {
+            "id": "gap-b10321838bdc4a51ba45d30f",
+            "date": "2026-11-18",
+            "field": "opening_hours",
+            "message": "西湖风景名胜区2026-11-18的开放状态及是否需预约/购票",
+            "origins": [
+              "西湖风景名胜区2026-11-18的开放状态及是否需预约/购票",
+              "行程需要已核实的当日营业时间"
+            ],
+            "category": null,
+            "critical": true,
+            "entity_id": "B023B13L9M",
+            "route_edge": null,
+            "resolved_by": []
+          },
+          {
+            "id": "gap-2de333c035bc38c189bee740",
+            "date": "2026-11-18",
+            "field": "reservation",
+            "message": "西湖风景名胜区2026-11-18的开放状态及是否需预约/购票",
+            "origins": [
+              "西湖风景名胜区2026-11-18的开放状态及是否需预约/购票"
+            ],
+            "category": null,
+            "critical": false,
+            "entity_id": "B0MG7AH7PQ",
+            "route_edge": null,
+            "resolved_by": []
+          },
+          {
+            "id": "gap-17eb8c3f0806613423cbf66f",
+            "date": "2026-11-18",
+            "field": "reservation",
+            "message": "西湖风景名胜区2026-11-18的开放状态及是否需预约/购票",
+            "origins": [
+              "西湖风景名胜区2026-11-18的开放状态及是否需预约/购票",
+              "游览活动需要已核实的当日预约规则"
+            ],
+            "category": null,
+            "critical": true,
+            "entity_id": "B023B13L9M",
+            "route_edge": null,
+            "resolved_by": []
+          },
+          {
+            "id": "gap-3c6fdfa8516e38d382eb6ca9",
+            "date": "2026-11-18",
+            "field": "route",
+            "message": "西湖与吴山广场之间的公共交通路线及耗时",
+            "origins": [
+              "西湖与吴山广场之间的公共交通路线及耗时",
+              "相邻活动需要已核实的交通路线与耗时"
+            ],
+            "category": null,
+            "critical": true,
+            "entity_id": "B023B13L9M:B0MG7AH7PQ:transit",
+            "route_edge": "[\"ba6d5011-7968-41aa-83d1-79bbb60030ea\",\"522e5599-2498-4621-b639-99639af03284\"]",
+            "resolved_by": [
+              "df6bc190-d1a2-44ed-bce2-06320153f125"
+            ]
+          },
+          {
+            "id": "gap-fc1dc10f18758892d8666de0",
+            "date": "2026-11-18",
+            "field": "route",
+            "message": "西湖与吴山广场之间的公共交通路线及耗时",
+            "origins": [
+              "西湖与吴山广场之间的公共交通路线及耗时",
+              "相邻活动需要已核实的交通路线与耗时"
+            ],
+            "category": null,
+            "critical": true,
+            "entity_id": "B0MG7AH7PQ:B023B13L9M:transit",
+            "route_edge": "[\"522e5599-2498-4621-b639-99639af03284\",\"aaae34b5-589e-4585-bb47-3616572d0856\"]",
+            "resolved_by": [
+              "4ebe3f6e-c68b-4b47-8f17-533b72b43d33"
+            ]
+          },
+          {
+            "id": "gap-83379f86ed3784986f744e5c",
+            "date": "2026-11-18",
+            "field": "cost",
+            "message": "西湖风景名胜区门票/内部收费景点费用未知，未计入成本。",
+            "origins": [
+              "西湖风景名胜区门票/内部收费景点费用未知，未计入成本。"
+            ],
+            "category": "activity",
+            "critical": false,
+            "entity_id": "B023B13L9M",
+            "route_edge": null,
+            "resolved_by": []
+          },
+          {
+            "id": "gap-42f446f35c86b5ee4c718b92",
+            "date": "2026-11-18",
+            "field": "cost",
+            "message": "知味观·烟火集(吴山广场店)午餐人均费用未知，未计入成本。",
+            "origins": [
+              "知味观·烟火集(吴山广场店)午餐人均费用未知，未计入成本。"
+            ],
+            "category": "meal",
+            "critical": false,
+            "entity_id": "B0MG7AH7PQ",
+            "route_edge": null,
+            "resolved_by": []
+          }
+        ],
+        "resolved": [
+          {
+            "id": "gap-3c6fdfa8516e38d382eb6ca9",
+            "date": "2026-11-18",
+            "field": "route",
+            "message": "西湖与吴山广场之间的公共交通路线及耗时",
+            "origins": [
+              "西湖与吴山广场之间的公共交通路线及耗时",
+              "相邻活动需要已核实的交通路线与耗时"
+            ],
+            "category": null,
+            "critical": true,
+            "entity_id": "B023B13L9M:B0MG7AH7PQ:transit",
+            "route_edge": "[\"ba6d5011-7968-41aa-83d1-79bbb60030ea\",\"522e5599-2498-4621-b639-99639af03284\"]",
+            "resolved_by": [
+              "df6bc190-d1a2-44ed-bce2-06320153f125"
+            ]
+          },
+          {
+            "id": "gap-fc1dc10f18758892d8666de0",
+            "date": "2026-11-18",
+            "field": "route",
+            "message": "西湖与吴山广场之间的公共交通路线及耗时",
+            "origins": [
+              "西湖与吴山广场之间的公共交通路线及耗时",
+              "相邻活动需要已核实的交通路线与耗时"
+            ],
+            "category": null,
+            "critical": true,
+            "entity_id": "B0MG7AH7PQ:B023B13L9M:transit",
+            "route_edge": "[\"522e5599-2498-4621-b639-99639af03284\",\"aaae34b5-589e-4585-bb47-3616572d0856\"]",
+            "resolved_by": [
+              "4ebe3f6e-c68b-4b47-8f17-533b72b43d33"
+            ]
+          }
+        ],
+        "irrelevant": [],
+        "unresolved": [
+          {
+            "id": "gap-fe9212345bd7ac40ea21f95f",
+            "date": "2026-11-18",
+            "field": "opening_hours",
+            "message": "西湖风景名胜区2026-11-18的开放状态及是否需预约/购票",
+            "origins": [
+              "西湖风景名胜区2026-11-18的开放状态及是否需预约/购票",
+              "知味观·烟火集(吴山广场店)的营业时间及用餐高峰情况",
+              "行程需要已核实的当日营业时间"
+            ],
+            "category": null,
+            "critical": true,
+            "entity_id": "B0MG7AH7PQ",
+            "route_edge": null,
+            "resolved_by": []
+          },
+          {
+            "id": "gap-b10321838bdc4a51ba45d30f",
+            "date": "2026-11-18",
+            "field": "opening_hours",
+            "message": "西湖风景名胜区2026-11-18的开放状态及是否需预约/购票",
+            "origins": [
+              "西湖风景名胜区2026-11-18的开放状态及是否需预约/购票",
+              "行程需要已核实的当日营业时间"
+            ],
+            "category": null,
+            "critical": true,
+            "entity_id": "B023B13L9M",
+            "route_edge": null,
+            "resolved_by": []
+          },
+          {
+            "id": "gap-2de333c035bc38c189bee740",
+            "date": "2026-11-18",
+            "field": "reservation",
+            "message": "西湖风景名胜区2026-11-18的开放状态及是否需预约/购票",
+            "origins": [
+              "西湖风景名胜区2026-11-18的开放状态及是否需预约/购票"
+            ],
+            "category": null,
+            "critical": false,
+            "entity_id": "B0MG7AH7PQ",
+            "route_edge": null,
+            "resolved_by": []
+          },
+          {
+            "id": "gap-17eb8c3f0806613423cbf66f",
+            "date": "2026-11-18",
+            "field": "reservation",
+            "message": "西湖风景名胜区2026-11-18的开放状态及是否需预约/购票",
+            "origins": [
+              "西湖风景名胜区2026-11-18的开放状态及是否需预约/购票",
+              "游览活动需要已核实的当日预约规则"
+            ],
+            "category": null,
+            "critical": true,
+            "entity_id": "B023B13L9M",
+            "route_edge": null,
+            "resolved_by": []
+          },
+          {
+            "id": "gap-83379f86ed3784986f744e5c",
+            "date": "2026-11-18",
+            "field": "cost",
+            "message": "西湖风景名胜区门票/内部收费景点费用未知，未计入成本。",
+            "origins": [
+              "西湖风景名胜区门票/内部收费景点费用未知，未计入成本。"
+            ],
+            "category": "activity",
+            "critical": false,
+            "entity_id": "B023B13L9M",
+            "route_edge": null,
+            "resolved_by": []
+          },
+          {
+            "id": "gap-42f446f35c86b5ee4c718b92",
+            "date": "2026-11-18",
+            "field": "cost",
+            "message": "知味观·烟火集(吴山广场店)午餐人均费用未知，未计入成本。",
+            "origins": [
+              "知味观·烟火集(吴山广场店)午餐人均费用未知，未计入成本。"
+            ],
+            "category": "meal",
+            "critical": false,
+            "entity_id": "B0MG7AH7PQ",
+            "route_edge": null,
+            "resolved_by": []
+          }
+        ]
+      },
+      "research_reused": null,
+      "reuse_reports_only": null,
+      "failure": {
+        "code": "MODEL_REQUEST_BUDGET_INSUFFICIENT",
+        "stage": "PLANNING",
+        "message": "本次模型请求或阶段的 token 余量不足，已保留草案与验证结果。",
+        "diagnostics": {
+          "phase": "repair",
+          "exception_chain": [
+            {
+              "frames": [
+                {
+                  "file": "run_loop.py",
+                  "line": 980,
+                  "function": "preserve_tool_task_cancellation"
+                },
+                {
+                  "file": "run_loop.py",
+                  "line": 2864,
+                  "function": "run_single_turn"
+                },
+                {
+                  "file": "run_loop.py",
+                  "line": 3025,
+                  "function": "get_new_response"
+                },
+                {
+                  "file": "model_retry.py",
+                  "line": 612,
+                  "function": "get_response_with_retry"
+                },
+                {
+                  "file": "model_retry.py",
+                  "line": 296,
+                  "function": "_await_model_attempt"
+                },
+                {
+                  "file": "app/app/adapters/model_provider.py",
+                  "line": 177,
+                  "function": "get_response"
+                },
+                {
+                  "file": "app/app/adapters/model_provider.py",
+                  "line": 218,
+                  "function": "admit"
+                },
+                {
+                  "file": "app/app/application/model_budget.py",
+                  "line": 98,
+                  "function": "admit_request"
+                }
+              ],
+              "error_type": "ModelRequestBudgetExceeded"
+            }
+          ],
+          "remaining_tokens": 41465,
+          "estimated_input_tokens": 7940
+        },
+        "recoverable": true,
+        "elapsed_seconds": 217.5,
+        "partial_artifact_ids": [
+          "51e5715b-4df3-497e-8ad3-a2212dbaa0c7",
+          "0d363bf1-9428-43ad-806d-5184a5ab7b69",
+          "c78dc2c3-bd4d-4fae-871f-3c42fd36b1dd",
+          "586849be-1fce-4e34-9ba1-2d422f5fa380",
+          "90c86527-43a2-4b59-ad99-976ddfa16ebc",
+          "7e9c739a-6a90-46fa-835e-a9ac256f973a",
+          "324e6ba4-3dda-43f7-a87a-f520894c814c",
+          "476a9c9b-fbfa-4b7b-ad13-a0c8c19cba80",
+          "5a717be2-3c25-4a8e-a6fe-bbd787eb3486",
+          "32678bf5-e003-4045-968e-cc81ce38ccec",
+          "8a935d41-e577-450f-9453-97ae7b00acf9",
+          "cba3e479-fd45-44d7-a03a-62e66ce2be7d"
+        ]
+      }
+    },
+    {
+      "mode": "saved_source_field_probe",
+      "run_id": "1be10dc4-3fce-44de-96a8-ab3385938bf8",
+      "trip_id": "1eebfb94-c1f9-4fe1-95da-9a6768b2a1b2",
+      "status": "PARTIAL",
+      "stage": "REQUIREMENTS",
+      "requirements": {
+        "days": 1,
+        "pace": "balanced",
+        "meals": [
+          "lunch"
+        ],
+        "rooms": 1,
+        "budget": null,
+        "origin": null,
+        "end_date": "2026-11-18",
+        "timezone": "Asia/Shanghai",
+        "daily_end": "18:00",
+        "overnight": null,
+        "travelers": 1,
+        "start_date": "2026-11-18",
+        "daily_start": "09:00",
+        "destination": "杭州",
+        "preferences": [],
+        "transportation": "transit",
+        "hard_constraints": [],
+        "activity_required": true
+      },
+      "deadline_at": null,
+      "counters": {
+        "tavily_http": 1,
+        "model_input_tokens": 23826,
+        "model_output_tokens": 1490
+      },
+      "input_tokens": 23826,
+      "output_tokens": 1490,
+      "total_tokens": 25316,
+      "usage_by_phase": {
+        "verification": {
+          "input_tokens": 23826,
+          "total_tokens": 25316,
+          "cached_tokens": 1792,
+          "output_tokens": 1490,
+          "reasoning_tokens": 0
+        }
+      },
+      "validation": [
+        {
+          "issues": [
+            {
+              "rule": "opening_hours",
+              "message": "缺少活动当日的营业时间证据",
+              "verdict": "UNKNOWN",
+              "repairable": true,
+              "activity_ids": [
+                "5131e05c-6cb2-430e-be73-fd77e9bce537"
+              ],
+              "evidence_ids": []
+            },
+            {
+              "rule": "reservation",
+              "message": "缺少活动当日的入园预约规则证据",
+              "verdict": "UNKNOWN",
+              "repairable": true,
+              "activity_ids": [
+                "5131e05c-6cb2-430e-be73-fd77e9bce537"
+              ],
+              "evidence_ids": []
+            },
+            {
+              "rule": "opening_hours",
+              "message": "缺少活动当日的营业时间证据",
+              "verdict": "UNKNOWN",
+              "repairable": true,
+              "activity_ids": [
+                "15d696e4-1dfb-41e3-920b-f5b94343e1df"
+              ],
+              "evidence_ids": []
+            },
+            {
+              "rule": "route",
+              "message": "缺少有效路线证据",
+              "verdict": "UNKNOWN",
+              "repairable": true,
+              "activity_ids": [
+                "869042ac-ce96-4165-8e90-56a29c15d799",
+                "15d696e4-1dfb-41e3-920b-f5b94343e1df"
+              ],
+              "evidence_ids": []
+            },
+            {
+              "rule": "route",
+              "message": "缺少有效路线证据",
+              "verdict": "UNKNOWN",
+              "repairable": true,
+              "activity_ids": [
+                "15d696e4-1dfb-41e3-920b-f5b94343e1df",
+                "5131e05c-6cb2-430e-be73-fd77e9bce537"
+              ],
+              "evidence_ids": []
+            },
+            {
+              "rule": "opening_hours",
+              "message": "缺少活动当日的营业时间证据",
+              "verdict": "UNKNOWN",
+              "repairable": true,
+              "activity_ids": [
+                "869042ac-ce96-4165-8e90-56a29c15d799"
+              ],
+              "evidence_ids": []
+            },
+            {
+              "rule": "reservation",
+              "message": "缺少活动当日的入园预约规则证据",
+              "verdict": "UNKNOWN",
+              "repairable": true,
+              "activity_ids": [
+                "869042ac-ce96-4165-8e90-56a29c15d799"
+              ],
+              "evidence_ids": []
+            },
+            {
+              "rule": "schedule",
+              "message": "交通与缓冲时间不足或活动重叠",
+              "verdict": "FAIL",
+              "repairable": true,
+              "activity_ids": [
+                "15d696e4-1dfb-41e3-920b-f5b94343e1df",
+                "5131e05c-6cb2-430e-be73-fd77e9bce537"
+              ],
+              "evidence_ids": []
+            }
+          ],
+          "verdict": "FAIL",
+          "checked_at": "2026-11-17T12:53:52.548100Z"
+        }
+      ],
+      "delivery_level": "BLOCKED",
+      "outcome": {
+        "status": "PARTIAL",
+        "plan_id": "e07d6e15-928c-4cff-b0c4-9a09d2380232",
+        "summary": "已复核已有官方正文，保留真实未知；本次未重新生成行程。",
+        "questions": []
+      },
+      "elapsed_seconds": 19.0,
+      "operations": {
+        "select_candidates": 2,
+        "web_extract": 2,
+        "verify_public_fact": 4,
+        "field_review": 2
+      },
+      "field_reviews": [
+        {
+          "claims": 4,
+          "status": "CLAIMS_CHECKED",
+          "attempt": 1,
+          "model_note": "",
+          "stop_reason": null,
+          "failed_claims": 4,
+          "verified_claims": 0,
+          "model_note_is_evidence": false
+        },
+        {
+          "claims": 0,
+          "status": "NO_SUPPORTED_CLAIMS",
+          "attempt": 2,
+          "model_note": "",
+          "stop_reason": null,
+          "failed_claims": 0,
+          "verified_claims": 0,
+          "model_note_is_evidence": false
+        }
+      ],
+      "field_unknowns": [],
+      "claims": [
+        {
+          "status": "UNKNOWN",
+          "provider_code": "INVALID_CLAIM_INPUT",
+          "source_url": "https://westlake.hangzhou.gov.cn/col/col1639430/art/2026/art_02cd460e696847cfb8f3d9951424e77d.html?eqid=1",
+          "entity_id": "B023B02842",
+          "field": "opening_hours",
+          "reason": "INVALID_CLAIM_INPUT"
+        },
+        {
+          "status": "UNKNOWN",
+          "provider_code": "CLAIM_NOT_SUPPORTED",
+          "source_url": "https://westlake.hangzhou.gov.cn/col/col1639430/art/2026/art_02cd460e696847cfb8f3d9951424e77d.html?eqid=1",
+          "entity_id": "B023B02842",
+          "field": "reservation",
+          "reason": "ENTITY_OR_CONTEXT_MISMATCH"
+        },
+        {
+          "status": "UNKNOWN",
+          "provider_code": "INVALID_CLAIM_INPUT",
+          "source_url": "https://westlake.hangzhou.gov.cn/col/col1639430/art/2026/art_02cd460e696847cfb8f3d9951424e77d.html?eqid=1",
+          "entity_id": "B023B02842",
+          "field": "cost",
+          "reason": "INVALID_CLAIM_INPUT"
+        },
+        {
+          "status": "UNKNOWN",
+          "provider_code": "INVALID_CLAIM_INPUT",
+          "source_url": "https://www.hangzhou.gov.cn/art/2024/6/12/art_812270_59098410.html",
+          "entity_id": "B0FFGAQZD8",
+          "field": "opening_hours",
+          "reason": "INVALID_CLAIM_INPUT"
+        }
+      ],
+      "plan": {
+        "days": [
+          {
+            "date": "2026-11-18",
+            "routes": [
+              {
+                "id": "17619143-ea8a-40d6-bf95-d6682d788372",
+                "mode": "transit",
+                "costs": [],
+                "departure_at": "2026-11-18T11:30:00+08:00",
+                "evidence_ids": [
+                  "bfb1085d-94c5-4eac-ab33-04e2f538ff3d"
+                ],
+                "buffer_minutes": 15,
+                "to_activity_id": "15d696e4-1dfb-41e3-920b-f5b94343e1df",
+                "distance_meters": 8250.0,
+                "duration_minutes": 57.93333333333333,
+                "from_activity_id": "869042ac-ce96-4165-8e90-56a29c15d799"
+              },
+              {
+                "id": "b5362933-b519-4592-a5cd-a977d9613b13",
+                "mode": "transit",
+                "costs": [],
+                "departure_at": "2026-11-18T13:00:00+08:00",
+                "evidence_ids": [
+                  "d415025e-3622-4daa-8271-dc6ee199e1cb"
+                ],
+                "buffer_minutes": 15,
+                "to_activity_id": "5131e05c-6cb2-430e-be73-fd77e9bce537",
+                "distance_meters": 8470.0,
+                "duration_minutes": 75.66666666666667,
+                "from_activity_id": "15d696e4-1dfb-41e3-920b-f5b94343e1df"
+              }
+            ],
+            "activities": [
+              {
+                "id": "869042ac-ce96-4165-8e90-56a29c15d799",
+                "end": "2026-11-18T11:30:00+08:00",
+                "kind": "activity",
+                "costs": [],
+                "start": "2026-11-18T09:00:00+08:00",
+                "title": "游览杭州西湖风景名胜区",
+                "place_id": "B023B13L9M",
+                "description": "上午游览西湖风景名胜区，按公共交通出行安排，不拆分到达/参观/离开。",
+                "stay_nights": 1,
+                "evidence_ids": [
+                  "f9e87c39-9cc8-4dbd-80b4-edda9583fc71"
+                ]
+              },
+              {
+                "id": "15d696e4-1dfb-41e3-920b-f5b94343e1df",
+                "end": "2026-11-18T13:42:56+08:00",
+                "kind": "meal",
+                "costs": [],
+                "start": "2026-11-18T12:42:56+08:00",
+                "title": "午餐：中国杭帮菜博物馆(虎玉路店)",
+                "place_id": "B0FFGAQZD8",
+                "description": "午餐选择中国杭帮菜博物馆(虎玉路店)，满足一日游午餐需求。",
+                "stay_nights": 1,
+                "evidence_ids": [
+                  "5f71d769-c11e-4e16-8ccb-68859c71a1e5"
+                ]
+              },
+              {
+                "id": "5131e05c-6cb2-430e-be73-fd77e9bce537",
+                "end": "2026-11-18T17:00:00+08:00",
+                "kind": "activity",
+                "costs": [],
+                "start": "2026-11-18T14:00:00+08:00",
+                "title": "游览灵隐寺",
+                "place_id": "B023B02842",
+                "description": "下午游览灵隐寺，与西湖形成文化差异组合。",
+                "stay_nights": 1,
+                "evidence_ids": [
+                  "9d8bb8c9-981d-442d-9741-dd4e5834ed89"
+                ]
+              }
+            ]
+          }
+        ],
+        "gaps": [
+          {
+            "id": "gap-0002d9d4f6050c9998eff307",
+            "date": "2026-11-18",
+            "field": "cost",
+            "message": "西湖风景名胜区、灵隐寺门票/香花券及中国杭帮菜博物馆(虎玉路店)午餐的人均费用未提供证据，暂不填入费用项，需核验后补充。",
+            "origins": [
+              "西湖风景名胜区、灵隐寺门票/香花券及中国杭帮菜博物馆(虎玉路店)午餐的人均费用未提供证据，暂不填入费用项，需核验后补充。"
+            ],
+            "category": "activity",
+            "critical": false,
+            "entity_id": "B023B02842",
+            "route_edge": null,
+            "resolved_by": []
+          },
+          {
+            "id": "gap-bda5e9c0bab9ed96ccfc9df8",
+            "date": "2026-11-18",
+            "field": "cost",
+            "message": "西湖风景名胜区、灵隐寺门票/香花券及中国杭帮菜博物馆(虎玉路店)午餐的人均费用未提供证据，暂不填入费用项，需核验后补充。",
+            "origins": [
+              "西湖风景名胜区、灵隐寺门票/香花券及中国杭帮菜博物馆(虎玉路店)午餐的人均费用未提供证据，暂不填入费用项，需核验后补充。"
+            ],
+            "category": "meal",
+            "critical": false,
+            "entity_id": "B0FFGAQZD8",
+            "route_edge": null,
+            "resolved_by": []
+          },
+          {
+            "id": "gap-ca61c805b4dfb0389f4ca70a",
+            "date": "2026-11-18",
+            "field": "cost",
+            "message": "市内公共交通票价未提供证据，交通费用暂不列入。",
+            "origins": [
+              "市内公共交通票价未提供证据，交通费用暂不列入。"
+            ],
+            "category": "transport",
+            "critical": false,
+            "entity_id": null,
+            "route_edge": null,
+            "resolved_by": []
+          }
+        ],
+        "title": "杭州普通一日游（2026-11-18）",
+        "report_ids": [
+          "2e67e277-6bb1-4cd4-ba2b-699a23e06d7e",
+          "dd5372ee-1d9e-4403-a5be-a760f5498b92"
+        ],
+        "base_plan_id": null,
+        "requirements": {
+          "days": 1,
+          "pace": "balanced",
+          "meals": [
+            "lunch"
+          ],
+          "rooms": 1,
+          "budget": null,
+          "origin": null,
+          "end_date": "2026-11-18",
+          "timezone": "Asia/Shanghai",
+          "daily_end": "18:00",
+          "overnight": null,
+          "travelers": 1,
+          "start_date": "2026-11-18",
+          "daily_start": "09:00",
+          "destination": "杭州",
+          "preferences": [],
+          "transportation": "transit",
+          "hard_constraints": [],
+          "activity_required": true
+        },
+        "changed_dates": [
+          "2026-11-18"
+        ],
+        "missing_facts": [
+          "西湖风景名胜区、灵隐寺门票/香花券及中国杭帮菜博物馆(虎玉路店)午餐的人均费用未提供证据，暂不填入费用项，需核验后补充。",
+          "市内公共交通票价未提供证据，交通费用暂不列入。"
+        ]
+      },
+      "gap_resolution": {
+        "all_gaps": [
+          {
+            "id": "gap-6f3e3a2dceb7993983a00e94",
+            "date": "2026-11-18",
+            "field": "opening_hours",
+            "message": "西湖风景名胜区、灵隐寺及中国杭帮菜博物馆(虎玉路店)的开放/营业时间、票务或预约限制需在事实核验阶段确认。",
+            "origins": [
+              "西湖风景名胜区、灵隐寺及中国杭帮菜博物馆(虎玉路店)的开放/营业时间、票务或预约限制需在事实核验阶段确认。",
+              "行程需要已核实的当日营业时间"
+            ],
+            "category": null,
+            "critical": true,
+            "entity_id": "B023B02842",
+            "route_edge": null,
+            "resolved_by": []
+          },
+          {
+            "id": "gap-ca0085e06d968ec20e698ba9",
+            "date": "2026-11-18",
+            "field": "reservation",
+            "message": "西湖风景名胜区、灵隐寺及中国杭帮菜博物馆(虎玉路店)的开放/营业时间、票务或预约限制需在事实核验阶段确认。",
+            "origins": [
+              "西湖风景名胜区、灵隐寺及中国杭帮菜博物馆(虎玉路店)的开放/营业时间、票务或预约限制需在事实核验阶段确认。",
+              "游览活动需要已核实的当日预约规则"
+            ],
+            "category": null,
+            "critical": true,
+            "entity_id": "B023B02842",
+            "route_edge": null,
+            "resolved_by": []
+          },
+          {
+            "id": "gap-6dfbdf123b61e0b95ca2b502",
+            "date": "2026-11-18",
+            "field": "opening_hours",
+            "message": "西湖风景名胜区、灵隐寺及中国杭帮菜博物馆(虎玉路店)的开放/营业时间、票务或预约限制需在事实核验阶段确认。",
+            "origins": [
+              "西湖风景名胜区、灵隐寺及中国杭帮菜博物馆(虎玉路店)的开放/营业时间、票务或预约限制需在事实核验阶段确认。",
+              "行程需要已核实的当日营业时间"
+            ],
+            "category": null,
+            "critical": true,
+            "entity_id": "B0FFGAQZD8",
+            "route_edge": null,
+            "resolved_by": []
+          },
+          {
+            "id": "gap-5a406987e8f8b287e621b938",
+            "date": "2026-11-18",
+            "field": "reservation",
+            "message": "西湖风景名胜区、灵隐寺及中国杭帮菜博物馆(虎玉路店)的开放/营业时间、票务或预约限制需在事实核验阶段确认。",
+            "origins": [
+              "西湖风景名胜区、灵隐寺及中国杭帮菜博物馆(虎玉路店)的开放/营业时间、票务或预约限制需在事实核验阶段确认。"
+            ],
+            "category": null,
+            "critical": false,
+            "entity_id": "B0FFGAQZD8",
+            "route_edge": null,
+            "resolved_by": []
+          },
+          {
+            "id": "gap-8be42db43f7b0166dbf62f2a",
+            "date": "2026-11-18",
+            "field": "route",
+            "message": "候选地点之间的公共交通接驳线路与耗时需在后续阶段核验。",
+            "origins": [
+              "候选地点之间的公共交通接驳线路与耗时需在后续阶段核验。",
+              "相邻活动需要已核实的交通路线与耗时"
+            ],
+            "category": null,
+            "critical": true,
+            "entity_id": "B023B13L9M:B0FFGAQZD8:transit",
+            "route_edge": "[\"869042ac-ce96-4165-8e90-56a29c15d799\",\"15d696e4-1dfb-41e3-920b-f5b94343e1df\"]",
+            "resolved_by": []
+          },
+          {
+            "id": "gap-135721e6fbdd4138af13f52c",
+            "date": "2026-11-18",
+            "field": "route",
+            "message": "候选地点之间的公共交通接驳线路与耗时需在后续阶段核验。",
+            "origins": [
+              "候选地点之间的公共交通接驳线路与耗时需在后续阶段核验。",
+              "相邻活动需要已核实的交通路线与耗时"
+            ],
+            "category": null,
+            "critical": true,
+            "entity_id": "B0FFGAQZD8:B023B02842:transit",
+            "route_edge": "[\"15d696e4-1dfb-41e3-920b-f5b94343e1df\",\"5131e05c-6cb2-430e-be73-fd77e9bce537\"]",
+            "resolved_by": []
+          },
+          {
+            "id": "gap-0002d9d4f6050c9998eff307",
+            "date": "2026-11-18",
+            "field": "cost",
+            "message": "西湖风景名胜区、灵隐寺门票/香花券及中国杭帮菜博物馆(虎玉路店)午餐的人均费用未提供证据，暂不填入费用项，需核验后补充。",
+            "origins": [
+              "西湖风景名胜区、灵隐寺门票/香花券及中国杭帮菜博物馆(虎玉路店)午餐的人均费用未提供证据，暂不填入费用项，需核验后补充。"
+            ],
+            "category": "activity",
+            "critical": false,
+            "entity_id": "B023B02842",
+            "route_edge": null,
+            "resolved_by": []
+          },
+          {
+            "id": "gap-bda5e9c0bab9ed96ccfc9df8",
+            "date": "2026-11-18",
+            "field": "cost",
+            "message": "西湖风景名胜区、灵隐寺门票/香花券及中国杭帮菜博物馆(虎玉路店)午餐的人均费用未提供证据，暂不填入费用项，需核验后补充。",
+            "origins": [
+              "西湖风景名胜区、灵隐寺门票/香花券及中国杭帮菜博物馆(虎玉路店)午餐的人均费用未提供证据，暂不填入费用项，需核验后补充。"
+            ],
+            "category": "meal",
+            "critical": false,
+            "entity_id": "B0FFGAQZD8",
+            "route_edge": null,
+            "resolved_by": []
+          },
+          {
+            "id": "gap-b7befcd905598623716a2557",
+            "date": "2026-11-18",
+            "field": "cost",
+            "message": "市内公共交通票价未提供证据，交通费用暂不列入。",
+            "origins": [
+              "市内公共交通票价未提供证据，交通费用暂不列入。"
+            ],
+            "category": "transport",
+            "critical": false,
+            "entity_id": "B023B13L9M:B0FFGAQZD8:transit",
+            "route_edge": "[\"869042ac-ce96-4165-8e90-56a29c15d799\",\"15d696e4-1dfb-41e3-920b-f5b94343e1df\"]",
+            "resolved_by": []
+          },
+          {
+            "id": "gap-cca3dd00e6ca849125595db0",
+            "date": "2026-11-18",
+            "field": "cost",
+            "message": "市内公共交通票价未提供证据，交通费用暂不列入。",
+            "origins": [
+              "市内公共交通票价未提供证据，交通费用暂不列入。"
+            ],
+            "category": "transport",
+            "critical": false,
+            "entity_id": "B0FFGAQZD8:B023B02842:transit",
+            "route_edge": "[\"15d696e4-1dfb-41e3-920b-f5b94343e1df\",\"5131e05c-6cb2-430e-be73-fd77e9bce537\"]",
+            "resolved_by": []
+          },
+          {
+            "id": "gap-b10321838bdc4a51ba45d30f",
+            "date": "2026-11-18",
+            "field": "opening_hours",
+            "message": "行程需要已核实的当日营业时间",
+            "origins": [
+              "行程需要已核实的当日营业时间"
+            ],
+            "category": null,
+            "critical": true,
+            "entity_id": "B023B13L9M",
+            "route_edge": null,
+            "resolved_by": []
+          },
+          {
+            "id": "gap-17eb8c3f0806613423cbf66f",
+            "date": "2026-11-18",
+            "field": "reservation",
+            "message": "游览活动需要已核实的当日预约规则",
+            "origins": [
+              "游览活动需要已核实的当日预约规则"
+            ],
+            "category": null,
+            "critical": true,
+            "entity_id": "B023B13L9M",
+            "route_edge": null,
+            "resolved_by": []
+          }
+        ],
+        "resolved": [],
+        "irrelevant": [],
+        "unresolved": [
+          {
+            "id": "gap-6f3e3a2dceb7993983a00e94",
+            "date": "2026-11-18",
+            "field": "opening_hours",
+            "message": "西湖风景名胜区、灵隐寺及中国杭帮菜博物馆(虎玉路店)的开放/营业时间、票务或预约限制需在事实核验阶段确认。",
+            "origins": [
+              "西湖风景名胜区、灵隐寺及中国杭帮菜博物馆(虎玉路店)的开放/营业时间、票务或预约限制需在事实核验阶段确认。",
+              "行程需要已核实的当日营业时间"
+            ],
+            "category": null,
+            "critical": true,
+            "entity_id": "B023B02842",
+            "route_edge": null,
+            "resolved_by": []
+          },
+          {
+            "id": "gap-ca0085e06d968ec20e698ba9",
+            "date": "2026-11-18",
+            "field": "reservation",
+            "message": "西湖风景名胜区、灵隐寺及中国杭帮菜博物馆(虎玉路店)的开放/营业时间、票务或预约限制需在事实核验阶段确认。",
+            "origins": [
+              "西湖风景名胜区、灵隐寺及中国杭帮菜博物馆(虎玉路店)的开放/营业时间、票务或预约限制需在事实核验阶段确认。",
+              "游览活动需要已核实的当日预约规则"
+            ],
+            "category": null,
+            "critical": true,
+            "entity_id": "B023B02842",
+            "route_edge": null,
+            "resolved_by": []
+          },
+          {
+            "id": "gap-6dfbdf123b61e0b95ca2b502",
+            "date": "2026-11-18",
+            "field": "opening_hours",
+            "message": "西湖风景名胜区、灵隐寺及中国杭帮菜博物馆(虎玉路店)的开放/营业时间、票务或预约限制需在事实核验阶段确认。",
+            "origins": [
+              "西湖风景名胜区、灵隐寺及中国杭帮菜博物馆(虎玉路店)的开放/营业时间、票务或预约限制需在事实核验阶段确认。",
+              "行程需要已核实的当日营业时间"
+            ],
+            "category": null,
+            "critical": true,
+            "entity_id": "B0FFGAQZD8",
+            "route_edge": null,
+            "resolved_by": []
+          },
+          {
+            "id": "gap-5a406987e8f8b287e621b938",
+            "date": "2026-11-18",
+            "field": "reservation",
+            "message": "西湖风景名胜区、灵隐寺及中国杭帮菜博物馆(虎玉路店)的开放/营业时间、票务或预约限制需在事实核验阶段确认。",
+            "origins": [
+              "西湖风景名胜区、灵隐寺及中国杭帮菜博物馆(虎玉路店)的开放/营业时间、票务或预约限制需在事实核验阶段确认。"
+            ],
+            "category": null,
+            "critical": false,
+            "entity_id": "B0FFGAQZD8",
+            "route_edge": null,
+            "resolved_by": []
+          },
+          {
+            "id": "gap-8be42db43f7b0166dbf62f2a",
+            "date": "2026-11-18",
+            "field": "route",
+            "message": "候选地点之间的公共交通接驳线路与耗时需在后续阶段核验。",
+            "origins": [
+              "候选地点之间的公共交通接驳线路与耗时需在后续阶段核验。",
+              "相邻活动需要已核实的交通路线与耗时"
+            ],
+            "category": null,
+            "critical": true,
+            "entity_id": "B023B13L9M:B0FFGAQZD8:transit",
+            "route_edge": "[\"869042ac-ce96-4165-8e90-56a29c15d799\",\"15d696e4-1dfb-41e3-920b-f5b94343e1df\"]",
+            "resolved_by": []
+          },
+          {
+            "id": "gap-135721e6fbdd4138af13f52c",
+            "date": "2026-11-18",
+            "field": "route",
+            "message": "候选地点之间的公共交通接驳线路与耗时需在后续阶段核验。",
+            "origins": [
+              "候选地点之间的公共交通接驳线路与耗时需在后续阶段核验。",
+              "相邻活动需要已核实的交通路线与耗时"
+            ],
+            "category": null,
+            "critical": true,
+            "entity_id": "B0FFGAQZD8:B023B02842:transit",
+            "route_edge": "[\"15d696e4-1dfb-41e3-920b-f5b94343e1df\",\"5131e05c-6cb2-430e-be73-fd77e9bce537\"]",
+            "resolved_by": []
+          },
+          {
+            "id": "gap-0002d9d4f6050c9998eff307",
+            "date": "2026-11-18",
+            "field": "cost",
+            "message": "西湖风景名胜区、灵隐寺门票/香花券及中国杭帮菜博物馆(虎玉路店)午餐的人均费用未提供证据，暂不填入费用项，需核验后补充。",
+            "origins": [
+              "西湖风景名胜区、灵隐寺门票/香花券及中国杭帮菜博物馆(虎玉路店)午餐的人均费用未提供证据，暂不填入费用项，需核验后补充。"
+            ],
+            "category": "activity",
+            "critical": false,
+            "entity_id": "B023B02842",
+            "route_edge": null,
+            "resolved_by": []
+          },
+          {
+            "id": "gap-bda5e9c0bab9ed96ccfc9df8",
+            "date": "2026-11-18",
+            "field": "cost",
+            "message": "西湖风景名胜区、灵隐寺门票/香花券及中国杭帮菜博物馆(虎玉路店)午餐的人均费用未提供证据，暂不填入费用项，需核验后补充。",
+            "origins": [
+              "西湖风景名胜区、灵隐寺门票/香花券及中国杭帮菜博物馆(虎玉路店)午餐的人均费用未提供证据，暂不填入费用项，需核验后补充。"
+            ],
+            "category": "meal",
+            "critical": false,
+            "entity_id": "B0FFGAQZD8",
+            "route_edge": null,
+            "resolved_by": []
+          },
+          {
+            "id": "gap-b7befcd905598623716a2557",
+            "date": "2026-11-18",
+            "field": "cost",
+            "message": "市内公共交通票价未提供证据，交通费用暂不列入。",
+            "origins": [
+              "市内公共交通票价未提供证据，交通费用暂不列入。"
+            ],
+            "category": "transport",
+            "critical": false,
+            "entity_id": "B023B13L9M:B0FFGAQZD8:transit",
+            "route_edge": "[\"869042ac-ce96-4165-8e90-56a29c15d799\",\"15d696e4-1dfb-41e3-920b-f5b94343e1df\"]",
+            "resolved_by": []
+          },
+          {
+            "id": "gap-cca3dd00e6ca849125595db0",
+            "date": "2026-11-18",
+            "field": "cost",
+            "message": "市内公共交通票价未提供证据，交通费用暂不列入。",
+            "origins": [
+              "市内公共交通票价未提供证据，交通费用暂不列入。"
+            ],
+            "category": "transport",
+            "critical": false,
+            "entity_id": "B0FFGAQZD8:B023B02842:transit",
+            "route_edge": "[\"15d696e4-1dfb-41e3-920b-f5b94343e1df\",\"5131e05c-6cb2-430e-be73-fd77e9bce537\"]",
+            "resolved_by": []
+          },
+          {
+            "id": "gap-b10321838bdc4a51ba45d30f",
+            "date": "2026-11-18",
+            "field": "opening_hours",
+            "message": "行程需要已核实的当日营业时间",
+            "origins": [
+              "行程需要已核实的当日营业时间"
+            ],
+            "category": null,
+            "critical": true,
+            "entity_id": "B023B13L9M",
+            "route_edge": null,
+            "resolved_by": []
+          },
+          {
+            "id": "gap-17eb8c3f0806613423cbf66f",
+            "date": "2026-11-18",
+            "field": "reservation",
+            "message": "游览活动需要已核实的当日预约规则",
+            "origins": [
+              "游览活动需要已核实的当日预约规则"
+            ],
+            "category": null,
+            "critical": true,
+            "entity_id": "B023B13L9M",
+            "route_edge": null,
+            "resolved_by": []
+          }
+        ]
+      },
+      "research_reused": null,
+      "reuse_reports_only": null,
+      "failure": null
+    },
+    {
+      "mode": "time_repair_only",
+      "run_id": "57a1f701-c8f3-4e05-bdc5-b594d6638cfe",
+      "trip_id": "0eba1b3a-8f19-44ee-a36c-f09c84951351",
+      "status": "PARTIAL",
+      "stage": "REVISION",
+      "requirements": {
+        "days": 1,
+        "pace": "balanced",
+        "meals": [
+          "lunch"
+        ],
+        "rooms": 1,
+        "budget": null,
+        "origin": null,
+        "end_date": "2026-11-18",
+        "timezone": "Asia/Shanghai",
+        "daily_end": "18:00",
+        "overnight": null,
+        "travelers": 1,
+        "start_date": "2026-11-18",
+        "daily_start": "09:00",
+        "destination": "杭州",
+        "preferences": [],
+        "transportation": "transit",
+        "hard_constraints": [],
+        "activity_required": true
+      },
+      "deadline_at": null,
+      "counters": {
+        "planning": 1,
+        "workflow": 2,
+        "model_input_tokens": 5084,
+        "model_output_tokens": 1737
+      },
+      "input_tokens": 5084,
+      "output_tokens": 1737,
+      "total_tokens": 6821,
+      "usage_by_phase": {
+        "repair": {
+          "input_tokens": 5084,
+          "total_tokens": 6821,
+          "cached_tokens": 1792,
+          "output_tokens": 1737,
+          "reasoning_tokens": 0
+        }
+      },
+      "validation": [
+        {
+          "issues": [
+            {
+              "rule": "opening_hours",
+              "message": "缺少活动当日的营业时间证据",
+              "verdict": "UNKNOWN",
+              "repairable": true,
+              "activity_ids": [
+                "522e5599-2498-4621-b639-99639af03284"
+              ],
+              "evidence_ids": []
+            },
+            {
+              "rule": "opening_hours",
+              "message": "缺少活动当日的营业时间证据",
+              "verdict": "UNKNOWN",
+              "repairable": true,
+              "activity_ids": [
+                "ba6d5011-7968-41aa-83d1-79bbb60030ea",
+                "aaae34b5-589e-4585-bb47-3616572d0856"
+              ],
+              "evidence_ids": []
+            },
+            {
+              "rule": "reservation",
+              "message": "缺少活动当日的入园预约规则证据",
+              "verdict": "UNKNOWN",
+              "repairable": true,
+              "activity_ids": [
+                "ba6d5011-7968-41aa-83d1-79bbb60030ea",
+                "aaae34b5-589e-4585-bb47-3616572d0856"
+              ],
+              "evidence_ids": []
+            }
+          ],
+          "verdict": "UNKNOWN",
+          "checked_at": "2026-11-17T13:31:31.995727Z"
+        }
+      ],
+      "delivery_level": "SUGGESTED",
+      "outcome": {
+        "status": "PARTIAL",
+        "plan_id": "c3af17cf-2d56-4e6d-ba7f-9dc89f31dfe5",
+        "summary": "已生成建议行程；关键事实尚未确认，请逐项查看验证结果。",
+        "questions": []
+      },
+      "elapsed_seconds": 17.7,
+      "operations": {
+        "select_candidates": 1,
+        "weather": 1
+      },
+      "field_reviews": [],
+      "field_unknowns": [],
+      "claims": [],
+      "plan": {
+        "days": [
+          {
+            "date": "2026-11-18",
+            "routes": [
+              {
+                "id": "route-9df2dd188ba15511895a6e66",
+                "mode": "transit",
+                "costs": [],
+                "departure_at": "2026-11-18T11:10:00+08:00",
+                "evidence_ids": [
+                  "df6bc190-d1a2-44ed-bce2-06320153f125"
+                ],
+                "buffer_minutes": 15,
+                "to_activity_id": "522e5599-2498-4621-b639-99639af03284",
+                "distance_meters": 6500.0,
+                "duration_minutes": 74.83333333333333,
+                "from_activity_id": "ba6d5011-7968-41aa-83d1-79bbb60030ea"
+              },
+              {
+                "id": "route-1cb1afee04852552dab1c85c",
+                "mode": "transit",
+                "costs": [],
+                "departure_at": "2026-11-18T13:55:00+08:00",
+                "evidence_ids": [
+                  "4ebe3f6e-c68b-4b47-8f17-533b72b43d33"
+                ],
+                "buffer_minutes": 15,
+                "to_activity_id": "aaae34b5-589e-4585-bb47-3616572d0856",
+                "distance_meters": 6421.0,
+                "duration_minutes": 77.65,
+                "from_activity_id": "522e5599-2498-4621-b639-99639af03284"
+              }
+            ],
+            "activities": [
+              {
+                "id": "ba6d5011-7968-41aa-83d1-79bbb60030ea",
+                "end": "2026-11-18T11:10:00+08:00",
+                "kind": "activity",
+                "costs": [],
+                "start": "2026-11-18T09:00:00+08:00",
+                "title": "西湖风景名胜区上午游览",
+                "place_id": "B023B13L9M",
+                "description": "上午游览西湖风景名胜区，沿湖漫步；11:10结束并前往吴山广场午餐，留出公共交通与缓冲时间。",
+                "stay_nights": 1,
+                "evidence_ids": [
+                  "8ea6dcea-47f1-4125-8310-4aff3caf17db"
+                ]
+              },
+              {
+                "id": "522e5599-2498-4621-b639-99639af03284",
+                "end": "2026-11-18T13:40:00+08:00",
+                "kind": "meal",
+                "costs": [],
+                "start": "2026-11-18T12:40:00+08:00",
+                "title": "午餐：知味观·烟火集(吴山广场店)",
+                "place_id": "B0MG7AH7PQ",
+                "description": "在知味观·烟火集(吴山广场店)安排午餐，选择本地特色餐食；为返程西湖留出公共交通与缓冲时间。",
+                "stay_nights": 1,
+                "evidence_ids": [
+                  "8dca5942-f61b-4c3a-b9d5-7a26078e2be5"
+                ]
+              },
+              {
+                "id": "aaae34b5-589e-4585-bb47-3616572d0856",
+                "end": "2026-11-18T17:30:00+08:00",
+                "kind": "activity",
+                "costs": [],
+                "start": "2026-11-18T15:35:00+08:00",
+                "title": "西湖风景名胜区下午游览",
+                "place_id": "B023B13L9M",
+                "description": "下午继续游览西湖风景名胜区，在18:00前结束当日行程。",
+                "stay_nights": 1,
+                "evidence_ids": [
+                  "8ea6dcea-47f1-4125-8310-4aff3caf17db"
+                ]
+              }
+            ]
+          }
+        ],
+        "gaps": [
+          {
+            "id": "gap-3a63e919b7dc2d1d3a461eda",
+            "date": "2026-11-18",
+            "field": "cost",
+            "message": "西湖风景名胜区门票/内部收费景点费用未知，未计入成本。",
+            "origins": [
+              "西湖风景名胜区门票/内部收费景点费用未知，未计入成本。"
+            ],
+            "category": "activity",
+            "critical": false,
+            "entity_id": null,
+            "route_edge": null,
+            "resolved_by": []
+          },
+          {
+            "id": "gap-42f446f35c86b5ee4c718b92",
+            "date": "2026-11-18",
+            "field": "cost",
+            "message": "知味观·烟火集(吴山广场店)午餐人均费用未知，未计入成本。",
+            "origins": [
+              "知味观·烟火集(吴山广场店)午餐人均费用未知，未计入成本。"
+            ],
+            "category": "meal",
+            "critical": false,
+            "entity_id": "B0MG7AH7PQ",
+            "route_edge": null,
+            "resolved_by": []
+          },
+          {
+            "id": "gap-6cf442552ca9cdf9c5a4dfde",
+            "date": "2026-11-18",
+            "field": "opening_hours",
+            "message": "西湖风景名胜区2026-11-18的开放状态及是否需预约/购票",
+            "origins": [
+              "西湖风景名胜区2026-11-18的开放状态及是否需预约/购票",
+              "西湖风景名胜区2026-11-18的开放状态及是否需预约/购票未知。"
+            ],
+            "category": null,
+            "critical": true,
+            "entity_id": null,
+            "route_edge": null,
+            "resolved_by": []
+          },
+          {
+            "id": "gap-8f580a4495e0a8056f8750ce",
+            "date": "2026-11-18",
+            "field": "reservation",
+            "message": "西湖风景名胜区2026-11-18的开放状态及是否需预约/购票",
+            "origins": [
+              "西湖风景名胜区2026-11-18的开放状态及是否需预约/购票",
+              "西湖风景名胜区2026-11-18的开放状态及是否需预约/购票未知。"
+            ],
+            "category": null,
+            "critical": true,
+            "entity_id": null,
+            "route_edge": null,
+            "resolved_by": []
+          },
+          {
+            "id": "gap-fe9212345bd7ac40ea21f95f",
+            "date": "2026-11-18",
+            "field": "opening_hours",
+            "message": "知味观·烟火集(吴山广场店)的营业时间及用餐高峰情况",
+            "origins": [
+              "知味观·烟火集(吴山广场店)的营业时间及用餐高峰情况",
+              "知味观·烟火集(吴山广场店)的营业时间及用餐高峰情况未知。"
+            ],
+            "category": null,
+            "critical": true,
+            "entity_id": "B0MG7AH7PQ",
+            "route_edge": null,
+            "resolved_by": []
+          }
+        ],
+        "title": "杭州一日游：西湖与知味观午餐（交通衔接修复）",
+        "report_ids": [
+          "90c86527-43a2-4b59-ad99-976ddfa16ebc"
+        ],
+        "base_plan_id": null,
+        "requirements": {
+          "days": 1,
+          "pace": "balanced",
+          "meals": [
+            "lunch"
+          ],
+          "rooms": 1,
+          "budget": null,
+          "origin": null,
+          "end_date": "2026-11-18",
+          "timezone": "Asia/Shanghai",
+          "daily_end": "18:00",
+          "overnight": null,
+          "travelers": 1,
+          "start_date": "2026-11-18",
+          "daily_start": "09:00",
+          "destination": "杭州",
+          "preferences": [],
+          "transportation": "transit",
+          "hard_constraints": [],
+          "activity_required": true
+        },
+        "changed_dates": [
+          "2026-11-18"
+        ],
+        "missing_facts": [
+          "西湖风景名胜区门票/内部收费景点费用未知，未计入成本。",
+          "知味观·烟火集(吴山广场店)午餐人均费用未知，未计入成本。",
+          "西湖风景名胜区2026-11-18的开放状态及是否需预约/购票未知。",
+          "知味观·烟火集(吴山广场店)的营业时间及用餐高峰情况未知。"
+        ]
+      },
+      "gap_resolution": {
+        "all_gaps": [
+          {
+            "id": "gap-fe9212345bd7ac40ea21f95f",
+            "date": "2026-11-18",
+            "field": "opening_hours",
+            "message": "西湖风景名胜区2026-11-18的开放状态及是否需预约/购票",
+            "origins": [
+              "西湖风景名胜区2026-11-18的开放状态及是否需预约/购票",
+              "知味观·烟火集(吴山广场店)的营业时间及用餐高峰情况",
+              "西湖风景名胜区2026-11-18的开放状态及是否需预约/购票未知。",
+              "知味观·烟火集(吴山广场店)的营业时间及用餐高峰情况未知。",
+              "行程需要已核实的当日营业时间"
+            ],
+            "category": null,
+            "critical": true,
+            "entity_id": "B0MG7AH7PQ",
+            "route_edge": null,
+            "resolved_by": []
+          },
+          {
+            "id": "gap-b10321838bdc4a51ba45d30f",
+            "date": "2026-11-18",
+            "field": "opening_hours",
+            "message": "西湖风景名胜区2026-11-18的开放状态及是否需预约/购票",
+            "origins": [
+              "西湖风景名胜区2026-11-18的开放状态及是否需预约/购票",
+              "西湖风景名胜区2026-11-18的开放状态及是否需预约/购票未知。",
+              "行程需要已核实的当日营业时间"
+            ],
+            "category": null,
+            "critical": true,
+            "entity_id": "B023B13L9M",
+            "route_edge": null,
+            "resolved_by": []
+          },
+          {
+            "id": "gap-2de333c035bc38c189bee740",
+            "date": "2026-11-18",
+            "field": "reservation",
+            "message": "西湖风景名胜区2026-11-18的开放状态及是否需预约/购票",
+            "origins": [
+              "西湖风景名胜区2026-11-18的开放状态及是否需预约/购票",
+              "西湖风景名胜区2026-11-18的开放状态及是否需预约/购票未知。"
+            ],
+            "category": null,
+            "critical": false,
+            "entity_id": "B0MG7AH7PQ",
+            "route_edge": null,
+            "resolved_by": []
+          },
+          {
+            "id": "gap-17eb8c3f0806613423cbf66f",
+            "date": "2026-11-18",
+            "field": "reservation",
+            "message": "西湖风景名胜区2026-11-18的开放状态及是否需预约/购票",
+            "origins": [
+              "西湖风景名胜区2026-11-18的开放状态及是否需预约/购票",
+              "西湖风景名胜区2026-11-18的开放状态及是否需预约/购票未知。",
+              "游览活动需要已核实的当日预约规则"
+            ],
+            "category": null,
+            "critical": true,
+            "entity_id": "B023B13L9M",
+            "route_edge": null,
+            "resolved_by": []
+          },
+          {
+            "id": "gap-3c6fdfa8516e38d382eb6ca9",
+            "date": "2026-11-18",
+            "field": "route",
+            "message": "西湖与吴山广场之间的公共交通路线及耗时",
+            "origins": [
+              "西湖与吴山广场之间的公共交通路线及耗时",
+              "相邻活动需要已核实的交通路线与耗时"
+            ],
+            "category": null,
+            "critical": true,
+            "entity_id": "B023B13L9M:B0MG7AH7PQ:transit",
+            "route_edge": "[\"ba6d5011-7968-41aa-83d1-79bbb60030ea\",\"522e5599-2498-4621-b639-99639af03284\"]",
+            "resolved_by": [
+              "df6bc190-d1a2-44ed-bce2-06320153f125"
+            ]
+          },
+          {
+            "id": "gap-fc1dc10f18758892d8666de0",
+            "date": "2026-11-18",
+            "field": "route",
+            "message": "西湖与吴山广场之间的公共交通路线及耗时",
+            "origins": [
+              "西湖与吴山广场之间的公共交通路线及耗时",
+              "相邻活动需要已核实的交通路线与耗时"
+            ],
+            "category": null,
+            "critical": true,
+            "entity_id": "B0MG7AH7PQ:B023B13L9M:transit",
+            "route_edge": "[\"522e5599-2498-4621-b639-99639af03284\",\"aaae34b5-589e-4585-bb47-3616572d0856\"]",
+            "resolved_by": [
+              "4ebe3f6e-c68b-4b47-8f17-533b72b43d33"
+            ]
+          },
+          {
+            "id": "gap-83379f86ed3784986f744e5c",
+            "date": "2026-11-18",
+            "field": "cost",
+            "message": "西湖风景名胜区门票/内部收费景点费用未知，未计入成本。",
+            "origins": [
+              "西湖风景名胜区门票/内部收费景点费用未知，未计入成本。"
+            ],
+            "category": "activity",
+            "critical": false,
+            "entity_id": "B023B13L9M",
+            "route_edge": null,
+            "resolved_by": []
+          },
+          {
+            "id": "gap-42f446f35c86b5ee4c718b92",
+            "date": "2026-11-18",
+            "field": "cost",
+            "message": "知味观·烟火集(吴山广场店)午餐人均费用未知，未计入成本。",
+            "origins": [
+              "知味观·烟火集(吴山广场店)午餐人均费用未知，未计入成本。"
+            ],
+            "category": "meal",
+            "critical": false,
+            "entity_id": "B0MG7AH7PQ",
+            "route_edge": null,
+            "resolved_by": []
+          }
+        ],
+        "resolved": [
+          {
+            "id": "gap-3c6fdfa8516e38d382eb6ca9",
+            "date": "2026-11-18",
+            "field": "route",
+            "message": "西湖与吴山广场之间的公共交通路线及耗时",
+            "origins": [
+              "西湖与吴山广场之间的公共交通路线及耗时",
+              "相邻活动需要已核实的交通路线与耗时"
+            ],
+            "category": null,
+            "critical": true,
+            "entity_id": "B023B13L9M:B0MG7AH7PQ:transit",
+            "route_edge": "[\"ba6d5011-7968-41aa-83d1-79bbb60030ea\",\"522e5599-2498-4621-b639-99639af03284\"]",
+            "resolved_by": [
+              "df6bc190-d1a2-44ed-bce2-06320153f125"
+            ]
+          },
+          {
+            "id": "gap-fc1dc10f18758892d8666de0",
+            "date": "2026-11-18",
+            "field": "route",
+            "message": "西湖与吴山广场之间的公共交通路线及耗时",
+            "origins": [
+              "西湖与吴山广场之间的公共交通路线及耗时",
+              "相邻活动需要已核实的交通路线与耗时"
+            ],
+            "category": null,
+            "critical": true,
+            "entity_id": "B0MG7AH7PQ:B023B13L9M:transit",
+            "route_edge": "[\"522e5599-2498-4621-b639-99639af03284\",\"aaae34b5-589e-4585-bb47-3616572d0856\"]",
+            "resolved_by": [
+              "4ebe3f6e-c68b-4b47-8f17-533b72b43d33"
+            ]
+          }
+        ],
+        "irrelevant": [],
+        "unresolved": [
+          {
+            "id": "gap-fe9212345bd7ac40ea21f95f",
+            "date": "2026-11-18",
+            "field": "opening_hours",
+            "message": "西湖风景名胜区2026-11-18的开放状态及是否需预约/购票",
+            "origins": [
+              "西湖风景名胜区2026-11-18的开放状态及是否需预约/购票",
+              "知味观·烟火集(吴山广场店)的营业时间及用餐高峰情况",
+              "西湖风景名胜区2026-11-18的开放状态及是否需预约/购票未知。",
+              "知味观·烟火集(吴山广场店)的营业时间及用餐高峰情况未知。",
+              "行程需要已核实的当日营业时间"
+            ],
+            "category": null,
+            "critical": true,
+            "entity_id": "B0MG7AH7PQ",
+            "route_edge": null,
+            "resolved_by": []
+          },
+          {
+            "id": "gap-b10321838bdc4a51ba45d30f",
+            "date": "2026-11-18",
+            "field": "opening_hours",
+            "message": "西湖风景名胜区2026-11-18的开放状态及是否需预约/购票",
+            "origins": [
+              "西湖风景名胜区2026-11-18的开放状态及是否需预约/购票",
+              "西湖风景名胜区2026-11-18的开放状态及是否需预约/购票未知。",
+              "行程需要已核实的当日营业时间"
+            ],
+            "category": null,
+            "critical": true,
+            "entity_id": "B023B13L9M",
+            "route_edge": null,
+            "resolved_by": []
+          },
+          {
+            "id": "gap-2de333c035bc38c189bee740",
+            "date": "2026-11-18",
+            "field": "reservation",
+            "message": "西湖风景名胜区2026-11-18的开放状态及是否需预约/购票",
+            "origins": [
+              "西湖风景名胜区2026-11-18的开放状态及是否需预约/购票",
+              "西湖风景名胜区2026-11-18的开放状态及是否需预约/购票未知。"
+            ],
+            "category": null,
+            "critical": false,
+            "entity_id": "B0MG7AH7PQ",
+            "route_edge": null,
+            "resolved_by": []
+          },
+          {
+            "id": "gap-17eb8c3f0806613423cbf66f",
+            "date": "2026-11-18",
+            "field": "reservation",
+            "message": "西湖风景名胜区2026-11-18的开放状态及是否需预约/购票",
+            "origins": [
+              "西湖风景名胜区2026-11-18的开放状态及是否需预约/购票",
+              "西湖风景名胜区2026-11-18的开放状态及是否需预约/购票未知。",
+              "游览活动需要已核实的当日预约规则"
+            ],
+            "category": null,
+            "critical": true,
+            "entity_id": "B023B13L9M",
+            "route_edge": null,
+            "resolved_by": []
+          },
+          {
+            "id": "gap-83379f86ed3784986f744e5c",
+            "date": "2026-11-18",
+            "field": "cost",
+            "message": "西湖风景名胜区门票/内部收费景点费用未知，未计入成本。",
+            "origins": [
+              "西湖风景名胜区门票/内部收费景点费用未知，未计入成本。"
+            ],
+            "category": "activity",
+            "critical": false,
+            "entity_id": "B023B13L9M",
+            "route_edge": null,
+            "resolved_by": []
+          },
+          {
+            "id": "gap-42f446f35c86b5ee4c718b92",
+            "date": "2026-11-18",
+            "field": "cost",
+            "message": "知味观·烟火集(吴山广场店)午餐人均费用未知，未计入成本。",
+            "origins": [
+              "知味观·烟火集(吴山广场店)午餐人均费用未知，未计入成本。"
+            ],
+            "category": "meal",
+            "critical": false,
+            "entity_id": "B0MG7AH7PQ",
+            "route_edge": null,
+            "resolved_by": []
+          }
+        ]
+      },
+      "research_reused": true,
+      "reuse_reports_only": true,
+      "failure": null
+    },
+    {
+      "mode": "parent_field_probe",
+      "run_id": "6f45b780-bb1a-4b02-a30f-078671e987d8",
+      "trip_id": "0e658df1-716c-4764-9101-a287b51e3b34",
+      "input_tokens": 5666,
+      "output_tokens": 552,
+      "total_tokens": 6218,
+      "counters": {
+        "amap_http": 1,
+        "tavily_http": 1,
+        "model_input_tokens": 5666,
+        "model_output_tokens": 552
+      },
+      "place": {
+        "id": "B023B05MJE",
+        "name": "飞来峰",
+        "address": "灵隐街道灵隐路法云弄1号",
+        "longitude": 120.101101,
+        "latitude": 30.239119,
+        "category": "风景名胜;风景名胜;风景名胜",
+        "evidence_ids": [
+          "49a86fc2-3ed1-4039-a584-97507203acb2"
+        ]
+      },
+      "facts": [],
+      "status": "PARTIAL"
+    }
+  ],
+  "totals": {
+    "input_tokens": 173591,
+    "output_tokens": 49562,
+    "total_tokens": 223153
+  },
+  "exact_original_claim_replay": {
+    "mode": "EXACT_REAL_CLAIM_REPLAY_NO_MODEL",
+    "run_id": "585dd856-52ad-4cb4-953b-47938aa58655",
+    "status": "OK",
+    "model_tokens": 0,
+    "counters": {},
+    "facts": [
+      {
+        "id": "38aa3647-7e27-41c4-b006-f968265111f1",
+        "entity_id": "B023B05MJE",
+        "field": "opening_hours",
+        "value": "{\"scope\": \"published_schedule\", \"date\": null, \"weekdays\": [], \"open\": \"07:30\", \"close\": \"17:30\", \"closed\": false, \"always_open\": false, \"last_admission\": \"17:00\"}",
+        "status": "VERIFIED",
+        "source_url": "https://westlake.hangzhou.gov.cn/col/col1639430/art/2026/art_02cd460e696847cfb8f3d9951424e77d.html?eqid=1",
+        "observed_at": "2026-11-17T13:31:03.949837Z",
+        "expires_at": "2026-11-17T19:31:03.949837Z",
+        "schema_version": 2,
+        "payload": {
+          "scope": "published_schedule",
+          "date": null,
+          "weekdays": [],
+          "open": "07:30",
+          "close": "17:30",
+          "closed": false,
+          "always_open": false,
+          "last_admission": "17:00"
+        },
+        "applies_on": [
+          "2026-11-18"
+        ]
+      }
+    ],
+    "source_url": "https://westlake.hangzhou.gov.cn/col/col1639430/art/2026/art_02cd460e696847cfb8f3d9951424e77d.html?eqid=1",
+    "retrieval_method": "tavily_extract",
+    "context_section_offsets": [
+      {
+        "end": 293,
+        "start": 259,
+        "method": "COMPLETE_NUMBERED_PEER_SECTION",
+        "heading": "景区开放时间",
+        "quote_end": 291,
+        "quote_start": 259
+      },
+      {
+        "end": 2255,
+        "start": 2223,
+        "method": "COMPLETE_NUMBERED_PEER_SECTION",
+        "heading": "景区开放时间",
+        "quote_end": 2254,
+        "quote_start": 2223
+      }
+    ],
+    "document_effective_dates": [
+      {
+        "end": 1939,
+        "date": "2026-02-01",
+        "quote": "本须知经2026年1月更新，自2026年2月1日起实行",
+        "start": 1912
+      },
+      {
+        "end": 3868,
+        "date": "2026-02-01",
+        "quote": "本须知经2026年1月更新，自2026年2月1日起实行",
+        "start": 3841
+      }
+    ]
+  },
+  "verification": {
+    "backend_docker": "760 passed in 20.54s",
+    "backend_host": "754 passed, 6 skipped in 21.04s",
+    "frontend": "6 passed",
+    "authenticated_http": {
+      "http_status": 200,
+      "run_status": "PARTIAL",
+      "draft_available": true,
+      "delivery_level": "SUGGESTED",
+      "active_runs": 0,
+      "fact_review_reasoning": "none",
+      "repair_reasoning": "none",
+      "time_limits": {
+        "run_timeout_seconds": 0.0,
+        "research_timeout_seconds": 0.0,
+        "research_assessment_timeout_seconds": 0.0,
+        "planning_final_timeout_seconds": 0.0
+      }
+    }
+  },
+  "final_result": {
+    "ordinary_day_verdict": "UNKNOWN",
+    "delivery_level": "SUGGESTED",
+    "schedule_failures": 0,
+    "remaining_critical_fields": [
+      "杭州西湖风景名胜区 opening_hours",
+      "杭州西湖风景名胜区 reservation",
+      "知味观·烟火集(吴山广场店) opening_hours"
+    ],
+    "no_false_pass": true,
+    "all_runtime_time_limits": 0,
+    "fact_review_reasoning": "none",
+    "repair_reasoning": "none"
+  }
+}

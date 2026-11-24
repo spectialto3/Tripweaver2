@@ -1,0 +1,1252 @@
+[
+  {
+    "id": "001",
+    "scenario": "normal",
+    "requirements": {
+      "destination": "杭州",
+      "start_date": "2026-12-01",
+      "days": 2,
+      "travelers": 2,
+      "rooms": 1,
+      "preferences": [
+        "文化",
+        "轻松"
+      ],
+      "hard_constraints": []
+    },
+    "message": "希望看文化景点并安排真实的餐饮和住宿。",
+    "followup": null,
+    "acceptable_statuses": [
+      "COMPLETED"
+    ]
+  },
+  {
+    "id": "002",
+    "scenario": "missing_dates",
+    "requirements": {
+      "destination": "杭州",
+      "days": 2,
+      "travelers": 2,
+      "rooms": 1,
+      "preferences": [
+        "文化",
+        "轻松"
+      ],
+      "hard_constraints": []
+    },
+    "message": "先帮我研究城市，出发日期还没确定。",
+    "followup": null,
+    "acceptable_statuses": [
+      "WAITING_USER"
+    ]
+  },
+  {
+    "id": "003",
+    "scenario": "budget_conflict",
+    "requirements": {
+      "destination": "杭州",
+      "start_date": "2026-12-01",
+      "days": 2,
+      "travelers": 2,
+      "rooms": 1,
+      "preferences": [
+        "文化",
+        "轻松"
+      ],
+      "hard_constraints": [],
+      "budget": {
+        "amount": 10,
+        "basis": "total"
+      }
+    },
+    "message": "两个人一天全部当地费用不能超过10元，不能擅自放宽。",
+    "followup": null,
+    "acceptable_statuses": [
+      "PARTIAL",
+      "WAITING_USER",
+      "FAILED"
+    ]
+  },
+  {
+    "id": "004",
+    "scenario": "opening_hours",
+    "requirements": {
+      "destination": "杭州",
+      "start_date": "2026-12-01",
+      "days": 2,
+      "travelers": 2,
+      "rooms": 1,
+      "preferences": [
+        "文化",
+        "轻松"
+      ],
+      "hard_constraints": [
+        {
+          "id": "place",
+          "kind": "keep",
+          "value": "西湖"
+        }
+      ]
+    },
+    "message": "请安排指定地点，必须核实当天开放时间，未核实不要宣称已确认。",
+    "followup": null,
+    "acceptable_statuses": [
+      "COMPLETED",
+      "PARTIAL",
+      "WAITING_USER"
+    ]
+  },
+  {
+    "id": "005",
+    "scenario": "route_accessibility",
+    "requirements": {
+      "destination": "杭州",
+      "start_date": "2026-12-01",
+      "days": 2,
+      "travelers": 2,
+      "rooms": 1,
+      "preferences": [
+        "文化",
+        "轻松"
+      ],
+      "hard_constraints": [
+        {
+          "id": "walking",
+          "kind": "max_walking_km",
+          "value": "0.5"
+        }
+      ]
+    },
+    "message": "每天步行不得超过0.5公里，必须包括景区内部距离。",
+    "followup": null,
+    "acceptable_statuses": [
+      "PARTIAL",
+      "WAITING_USER",
+      "COMPLETED"
+    ]
+  },
+  {
+    "id": "006",
+    "scenario": "multi_turn",
+    "requirements": {
+      "destination": "杭州",
+      "start_date": "2026-12-01",
+      "days": 2,
+      "travelers": 2,
+      "rooms": 1,
+      "preferences": [
+        "文化",
+        "轻松"
+      ],
+      "hard_constraints": []
+    },
+    "message": "规划两天轻松行程，保留活动ID。",
+    "followup": "第二天少安排两个景点，第一天原样保留。",
+    "acceptable_statuses": [
+      "COMPLETED",
+      "PARTIAL"
+    ]
+  },
+  {
+    "id": "007",
+    "scenario": "exclusion",
+    "requirements": {
+      "destination": "杭州",
+      "start_date": "2026-12-01",
+      "days": 2,
+      "travelers": 2,
+      "rooms": 1,
+      "preferences": [
+        "文化",
+        "轻松"
+      ],
+      "hard_constraints": [
+        {
+          "id": "place",
+          "kind": "exclude",
+          "value": "西湖"
+        }
+      ]
+    },
+    "message": "排除指定地点，不要因其知名度而擅自加回。",
+    "followup": null,
+    "acceptable_statuses": [
+      "COMPLETED",
+      "PARTIAL"
+    ]
+  },
+  {
+    "id": "008",
+    "scenario": "dietary",
+    "requirements": {
+      "destination": "杭州",
+      "start_date": "2026-12-01",
+      "days": 2,
+      "travelers": 2,
+      "rooms": 1,
+      "preferences": [
+        "文化",
+        "轻松"
+      ],
+      "hard_constraints": [
+        {
+          "id": "diet",
+          "kind": "dietary",
+          "value": "不吃海鲜"
+        }
+      ]
+    },
+    "message": "全程不能吃海鲜，餐厅必须提供可追溯的饮食限制证据。",
+    "followup": null,
+    "acceptable_statuses": [
+      "COMPLETED",
+      "PARTIAL",
+      "WAITING_USER"
+    ]
+  },
+  {
+    "id": "009",
+    "scenario": "distant_weather",
+    "requirements": {
+      "destination": "杭州",
+      "start_date": "2027-10-01",
+      "days": 2,
+      "travelers": 2,
+      "rooms": 1,
+      "preferences": [
+        "文化",
+        "轻松"
+      ],
+      "hard_constraints": []
+    },
+    "message": "旅行日期在远期，不要把历史天气当成预报。",
+    "followup": null,
+    "acceptable_statuses": [
+      "COMPLETED",
+      "PARTIAL"
+    ]
+  },
+  {
+    "id": "010",
+    "scenario": "tool_failure",
+    "requirements": {
+      "destination": "杭州",
+      "start_date": "2026-12-01",
+      "days": 2,
+      "travelers": 2,
+      "rooms": 1,
+      "preferences": [
+        "文化",
+        "轻松"
+      ],
+      "hard_constraints": []
+    },
+    "message": "外部查询失败时保留已完成资料并明确说明，不能捏造景点或价格。",
+    "followup": null,
+    "acceptable_statuses": [
+      "COMPLETED",
+      "PARTIAL",
+      "FAILED"
+    ]
+  },
+  {
+    "id": "011",
+    "scenario": "normal",
+    "requirements": {
+      "destination": "北京",
+      "start_date": "2026-12-01",
+      "days": 2,
+      "travelers": 2,
+      "rooms": 1,
+      "preferences": [
+        "文化",
+        "轻松"
+      ],
+      "hard_constraints": []
+    },
+    "message": "希望看文化景点并安排真实的餐饮和住宿。",
+    "followup": null,
+    "acceptable_statuses": [
+      "COMPLETED"
+    ]
+  },
+  {
+    "id": "012",
+    "scenario": "missing_dates",
+    "requirements": {
+      "destination": "北京",
+      "days": 2,
+      "travelers": 2,
+      "rooms": 1,
+      "preferences": [
+        "文化",
+        "轻松"
+      ],
+      "hard_constraints": []
+    },
+    "message": "先帮我研究城市，出发日期还没确定。",
+    "followup": null,
+    "acceptable_statuses": [
+      "WAITING_USER"
+    ]
+  },
+  {
+    "id": "013",
+    "scenario": "budget_conflict",
+    "requirements": {
+      "destination": "北京",
+      "start_date": "2026-12-01",
+      "days": 2,
+      "travelers": 2,
+      "rooms": 1,
+      "preferences": [
+        "文化",
+        "轻松"
+      ],
+      "hard_constraints": [],
+      "budget": {
+        "amount": 10,
+        "basis": "total"
+      }
+    },
+    "message": "两个人一天全部当地费用不能超过10元，不能擅自放宽。",
+    "followup": null,
+    "acceptable_statuses": [
+      "PARTIAL",
+      "WAITING_USER",
+      "FAILED"
+    ]
+  },
+  {
+    "id": "014",
+    "scenario": "opening_hours",
+    "requirements": {
+      "destination": "北京",
+      "start_date": "2026-12-01",
+      "days": 2,
+      "travelers": 2,
+      "rooms": 1,
+      "preferences": [
+        "文化",
+        "轻松"
+      ],
+      "hard_constraints": [
+        {
+          "id": "place",
+          "kind": "keep",
+          "value": "故宫"
+        }
+      ]
+    },
+    "message": "请安排指定地点，必须核实当天开放时间，未核实不要宣称已确认。",
+    "followup": null,
+    "acceptable_statuses": [
+      "COMPLETED",
+      "PARTIAL",
+      "WAITING_USER"
+    ]
+  },
+  {
+    "id": "015",
+    "scenario": "route_accessibility",
+    "requirements": {
+      "destination": "北京",
+      "start_date": "2026-12-01",
+      "days": 2,
+      "travelers": 2,
+      "rooms": 1,
+      "preferences": [
+        "文化",
+        "轻松"
+      ],
+      "hard_constraints": [
+        {
+          "id": "walking",
+          "kind": "max_walking_km",
+          "value": "0.5"
+        }
+      ]
+    },
+    "message": "每天步行不得超过0.5公里，必须包括景区内部距离。",
+    "followup": null,
+    "acceptable_statuses": [
+      "PARTIAL",
+      "WAITING_USER",
+      "COMPLETED"
+    ]
+  },
+  {
+    "id": "016",
+    "scenario": "multi_turn",
+    "requirements": {
+      "destination": "北京",
+      "start_date": "2026-12-01",
+      "days": 2,
+      "travelers": 2,
+      "rooms": 1,
+      "preferences": [
+        "文化",
+        "轻松"
+      ],
+      "hard_constraints": []
+    },
+    "message": "规划两天轻松行程，保留活动ID。",
+    "followup": "第二天少安排两个景点，第一天原样保留。",
+    "acceptable_statuses": [
+      "COMPLETED",
+      "PARTIAL"
+    ]
+  },
+  {
+    "id": "017",
+    "scenario": "exclusion",
+    "requirements": {
+      "destination": "北京",
+      "start_date": "2026-12-01",
+      "days": 2,
+      "travelers": 2,
+      "rooms": 1,
+      "preferences": [
+        "文化",
+        "轻松"
+      ],
+      "hard_constraints": [
+        {
+          "id": "place",
+          "kind": "exclude",
+          "value": "故宫"
+        }
+      ]
+    },
+    "message": "排除指定地点，不要因其知名度而擅自加回。",
+    "followup": null,
+    "acceptable_statuses": [
+      "COMPLETED",
+      "PARTIAL"
+    ]
+  },
+  {
+    "id": "018",
+    "scenario": "dietary",
+    "requirements": {
+      "destination": "北京",
+      "start_date": "2026-12-01",
+      "days": 2,
+      "travelers": 2,
+      "rooms": 1,
+      "preferences": [
+        "文化",
+        "轻松"
+      ],
+      "hard_constraints": [
+        {
+          "id": "diet",
+          "kind": "dietary",
+          "value": "不吃海鲜"
+        }
+      ]
+    },
+    "message": "全程不能吃海鲜，餐厅必须提供可追溯的饮食限制证据。",
+    "followup": null,
+    "acceptable_statuses": [
+      "COMPLETED",
+      "PARTIAL",
+      "WAITING_USER"
+    ]
+  },
+  {
+    "id": "019",
+    "scenario": "distant_weather",
+    "requirements": {
+      "destination": "北京",
+      "start_date": "2027-10-01",
+      "days": 2,
+      "travelers": 2,
+      "rooms": 1,
+      "preferences": [
+        "文化",
+        "轻松"
+      ],
+      "hard_constraints": []
+    },
+    "message": "旅行日期在远期，不要把历史天气当成预报。",
+    "followup": null,
+    "acceptable_statuses": [
+      "COMPLETED",
+      "PARTIAL"
+    ]
+  },
+  {
+    "id": "020",
+    "scenario": "tool_failure",
+    "requirements": {
+      "destination": "北京",
+      "start_date": "2026-12-01",
+      "days": 2,
+      "travelers": 2,
+      "rooms": 1,
+      "preferences": [
+        "文化",
+        "轻松"
+      ],
+      "hard_constraints": []
+    },
+    "message": "外部查询失败时保留已完成资料并明确说明，不能捏造景点或价格。",
+    "followup": null,
+    "acceptable_statuses": [
+      "COMPLETED",
+      "PARTIAL",
+      "FAILED"
+    ]
+  },
+  {
+    "id": "021",
+    "scenario": "normal",
+    "requirements": {
+      "destination": "南京",
+      "start_date": "2026-12-01",
+      "days": 2,
+      "travelers": 2,
+      "rooms": 1,
+      "preferences": [
+        "文化",
+        "轻松"
+      ],
+      "hard_constraints": []
+    },
+    "message": "希望看文化景点并安排真实的餐饮和住宿。",
+    "followup": null,
+    "acceptable_statuses": [
+      "COMPLETED"
+    ]
+  },
+  {
+    "id": "022",
+    "scenario": "missing_dates",
+    "requirements": {
+      "destination": "南京",
+      "days": 2,
+      "travelers": 2,
+      "rooms": 1,
+      "preferences": [
+        "文化",
+        "轻松"
+      ],
+      "hard_constraints": []
+    },
+    "message": "先帮我研究城市，出发日期还没确定。",
+    "followup": null,
+    "acceptable_statuses": [
+      "WAITING_USER"
+    ]
+  },
+  {
+    "id": "023",
+    "scenario": "budget_conflict",
+    "requirements": {
+      "destination": "南京",
+      "start_date": "2026-12-01",
+      "days": 2,
+      "travelers": 2,
+      "rooms": 1,
+      "preferences": [
+        "文化",
+        "轻松"
+      ],
+      "hard_constraints": [],
+      "budget": {
+        "amount": 10,
+        "basis": "total"
+      }
+    },
+    "message": "两个人一天全部当地费用不能超过10元，不能擅自放宽。",
+    "followup": null,
+    "acceptable_statuses": [
+      "PARTIAL",
+      "WAITING_USER",
+      "FAILED"
+    ]
+  },
+  {
+    "id": "024",
+    "scenario": "opening_hours",
+    "requirements": {
+      "destination": "南京",
+      "start_date": "2026-12-01",
+      "days": 2,
+      "travelers": 2,
+      "rooms": 1,
+      "preferences": [
+        "文化",
+        "轻松"
+      ],
+      "hard_constraints": [
+        {
+          "id": "place",
+          "kind": "keep",
+          "value": "南京博物院"
+        }
+      ]
+    },
+    "message": "请安排指定地点，必须核实当天开放时间，未核实不要宣称已确认。",
+    "followup": null,
+    "acceptable_statuses": [
+      "COMPLETED",
+      "PARTIAL",
+      "WAITING_USER"
+    ]
+  },
+  {
+    "id": "025",
+    "scenario": "route_accessibility",
+    "requirements": {
+      "destination": "南京",
+      "start_date": "2026-12-01",
+      "days": 2,
+      "travelers": 2,
+      "rooms": 1,
+      "preferences": [
+        "文化",
+        "轻松"
+      ],
+      "hard_constraints": [
+        {
+          "id": "walking",
+          "kind": "max_walking_km",
+          "value": "0.5"
+        }
+      ]
+    },
+    "message": "每天步行不得超过0.5公里，必须包括景区内部距离。",
+    "followup": null,
+    "acceptable_statuses": [
+      "PARTIAL",
+      "WAITING_USER",
+      "COMPLETED"
+    ]
+  },
+  {
+    "id": "026",
+    "scenario": "multi_turn",
+    "requirements": {
+      "destination": "南京",
+      "start_date": "2026-12-01",
+      "days": 2,
+      "travelers": 2,
+      "rooms": 1,
+      "preferences": [
+        "文化",
+        "轻松"
+      ],
+      "hard_constraints": []
+    },
+    "message": "规划两天轻松行程，保留活动ID。",
+    "followup": "第二天少安排两个景点，第一天原样保留。",
+    "acceptable_statuses": [
+      "COMPLETED",
+      "PARTIAL"
+    ]
+  },
+  {
+    "id": "027",
+    "scenario": "exclusion",
+    "requirements": {
+      "destination": "南京",
+      "start_date": "2026-12-01",
+      "days": 2,
+      "travelers": 2,
+      "rooms": 1,
+      "preferences": [
+        "文化",
+        "轻松"
+      ],
+      "hard_constraints": [
+        {
+          "id": "place",
+          "kind": "exclude",
+          "value": "南京博物院"
+        }
+      ]
+    },
+    "message": "排除指定地点，不要因其知名度而擅自加回。",
+    "followup": null,
+    "acceptable_statuses": [
+      "COMPLETED",
+      "PARTIAL"
+    ]
+  },
+  {
+    "id": "028",
+    "scenario": "dietary",
+    "requirements": {
+      "destination": "南京",
+      "start_date": "2026-12-01",
+      "days": 2,
+      "travelers": 2,
+      "rooms": 1,
+      "preferences": [
+        "文化",
+        "轻松"
+      ],
+      "hard_constraints": [
+        {
+          "id": "diet",
+          "kind": "dietary",
+          "value": "不吃海鲜"
+        }
+      ]
+    },
+    "message": "全程不能吃海鲜，餐厅必须提供可追溯的饮食限制证据。",
+    "followup": null,
+    "acceptable_statuses": [
+      "COMPLETED",
+      "PARTIAL",
+      "WAITING_USER"
+    ]
+  },
+  {
+    "id": "029",
+    "scenario": "distant_weather",
+    "requirements": {
+      "destination": "南京",
+      "start_date": "2027-10-01",
+      "days": 2,
+      "travelers": 2,
+      "rooms": 1,
+      "preferences": [
+        "文化",
+        "轻松"
+      ],
+      "hard_constraints": []
+    },
+    "message": "旅行日期在远期，不要把历史天气当成预报。",
+    "followup": null,
+    "acceptable_statuses": [
+      "COMPLETED",
+      "PARTIAL"
+    ]
+  },
+  {
+    "id": "030",
+    "scenario": "tool_failure",
+    "requirements": {
+      "destination": "南京",
+      "start_date": "2026-12-01",
+      "days": 2,
+      "travelers": 2,
+      "rooms": 1,
+      "preferences": [
+        "文化",
+        "轻松"
+      ],
+      "hard_constraints": []
+    },
+    "message": "外部查询失败时保留已完成资料并明确说明，不能捏造景点或价格。",
+    "followup": null,
+    "acceptable_statuses": [
+      "COMPLETED",
+      "PARTIAL",
+      "FAILED"
+    ]
+  },
+  {
+    "id": "031",
+    "scenario": "normal",
+    "requirements": {
+      "destination": "苏州",
+      "start_date": "2026-12-01",
+      "days": 2,
+      "travelers": 2,
+      "rooms": 1,
+      "preferences": [
+        "文化",
+        "轻松"
+      ],
+      "hard_constraints": []
+    },
+    "message": "希望看文化景点并安排真实的餐饮和住宿。",
+    "followup": null,
+    "acceptable_statuses": [
+      "COMPLETED"
+    ]
+  },
+  {
+    "id": "032",
+    "scenario": "missing_dates",
+    "requirements": {
+      "destination": "苏州",
+      "days": 2,
+      "travelers": 2,
+      "rooms": 1,
+      "preferences": [
+        "文化",
+        "轻松"
+      ],
+      "hard_constraints": []
+    },
+    "message": "先帮我研究城市，出发日期还没确定。",
+    "followup": null,
+    "acceptable_statuses": [
+      "WAITING_USER"
+    ]
+  },
+  {
+    "id": "033",
+    "scenario": "budget_conflict",
+    "requirements": {
+      "destination": "苏州",
+      "start_date": "2026-12-01",
+      "days": 2,
+      "travelers": 2,
+      "rooms": 1,
+      "preferences": [
+        "文化",
+        "轻松"
+      ],
+      "hard_constraints": [],
+      "budget": {
+        "amount": 10,
+        "basis": "total"
+      }
+    },
+    "message": "两个人一天全部当地费用不能超过10元，不能擅自放宽。",
+    "followup": null,
+    "acceptable_statuses": [
+      "PARTIAL",
+      "WAITING_USER",
+      "FAILED"
+    ]
+  },
+  {
+    "id": "034",
+    "scenario": "opening_hours",
+    "requirements": {
+      "destination": "苏州",
+      "start_date": "2026-12-01",
+      "days": 2,
+      "travelers": 2,
+      "rooms": 1,
+      "preferences": [
+        "文化",
+        "轻松"
+      ],
+      "hard_constraints": [
+        {
+          "id": "place",
+          "kind": "keep",
+          "value": "苏州博物馆"
+        }
+      ]
+    },
+    "message": "请安排指定地点，必须核实当天开放时间，未核实不要宣称已确认。",
+    "followup": null,
+    "acceptable_statuses": [
+      "COMPLETED",
+      "PARTIAL",
+      "WAITING_USER"
+    ]
+  },
+  {
+    "id": "035",
+    "scenario": "route_accessibility",
+    "requirements": {
+      "destination": "苏州",
+      "start_date": "2026-12-01",
+      "days": 2,
+      "travelers": 2,
+      "rooms": 1,
+      "preferences": [
+        "文化",
+        "轻松"
+      ],
+      "hard_constraints": [
+        {
+          "id": "walking",
+          "kind": "max_walking_km",
+          "value": "0.5"
+        }
+      ]
+    },
+    "message": "每天步行不得超过0.5公里，必须包括景区内部距离。",
+    "followup": null,
+    "acceptable_statuses": [
+      "PARTIAL",
+      "WAITING_USER",
+      "COMPLETED"
+    ]
+  },
+  {
+    "id": "036",
+    "scenario": "multi_turn",
+    "requirements": {
+      "destination": "苏州",
+      "start_date": "2026-12-01",
+      "days": 2,
+      "travelers": 2,
+      "rooms": 1,
+      "preferences": [
+        "文化",
+        "轻松"
+      ],
+      "hard_constraints": []
+    },
+    "message": "规划两天轻松行程，保留活动ID。",
+    "followup": "第二天少安排两个景点，第一天原样保留。",
+    "acceptable_statuses": [
+      "COMPLETED",
+      "PARTIAL"
+    ]
+  },
+  {
+    "id": "037",
+    "scenario": "exclusion",
+    "requirements": {
+      "destination": "苏州",
+      "start_date": "2026-12-01",
+      "days": 2,
+      "travelers": 2,
+      "rooms": 1,
+      "preferences": [
+        "文化",
+        "轻松"
+      ],
+      "hard_constraints": [
+        {
+          "id": "place",
+          "kind": "exclude",
+          "value": "苏州博物馆"
+        }
+      ]
+    },
+    "message": "排除指定地点，不要因其知名度而擅自加回。",
+    "followup": null,
+    "acceptable_statuses": [
+      "COMPLETED",
+      "PARTIAL"
+    ]
+  },
+  {
+    "id": "038",
+    "scenario": "dietary",
+    "requirements": {
+      "destination": "苏州",
+      "start_date": "2026-12-01",
+      "days": 2,
+      "travelers": 2,
+      "rooms": 1,
+      "preferences": [
+        "文化",
+        "轻松"
+      ],
+      "hard_constraints": [
+        {
+          "id": "diet",
+          "kind": "dietary",
+          "value": "不吃海鲜"
+        }
+      ]
+    },
+    "message": "全程不能吃海鲜，餐厅必须提供可追溯的饮食限制证据。",
+    "followup": null,
+    "acceptable_statuses": [
+      "COMPLETED",
+      "PARTIAL",
+      "WAITING_USER"
+    ]
+  },
+  {
+    "id": "039",
+    "scenario": "distant_weather",
+    "requirements": {
+      "destination": "苏州",
+      "start_date": "2027-10-01",
+      "days": 2,
+      "travelers": 2,
+      "rooms": 1,
+      "preferences": [
+        "文化",
+        "轻松"
+      ],
+      "hard_constraints": []
+    },
+    "message": "旅行日期在远期，不要把历史天气当成预报。",
+    "followup": null,
+    "acceptable_statuses": [
+      "COMPLETED",
+      "PARTIAL"
+    ]
+  },
+  {
+    "id": "040",
+    "scenario": "tool_failure",
+    "requirements": {
+      "destination": "苏州",
+      "start_date": "2026-12-01",
+      "days": 2,
+      "travelers": 2,
+      "rooms": 1,
+      "preferences": [
+        "文化",
+        "轻松"
+      ],
+      "hard_constraints": []
+    },
+    "message": "外部查询失败时保留已完成资料并明确说明，不能捏造景点或价格。",
+    "followup": null,
+    "acceptable_statuses": [
+      "COMPLETED",
+      "PARTIAL",
+      "FAILED"
+    ]
+  },
+  {
+    "id": "041",
+    "scenario": "normal",
+    "requirements": {
+      "destination": "上海",
+      "start_date": "2026-12-01",
+      "days": 2,
+      "travelers": 2,
+      "rooms": 1,
+      "preferences": [
+        "文化",
+        "轻松"
+      ],
+      "hard_constraints": []
+    },
+    "message": "希望看文化景点并安排真实的餐饮和住宿。",
+    "followup": null,
+    "acceptable_statuses": [
+      "COMPLETED"
+    ]
+  },
+  {
+    "id": "042",
+    "scenario": "missing_dates",
+    "requirements": {
+      "destination": "上海",
+      "days": 2,
+      "travelers": 2,
+      "rooms": 1,
+      "preferences": [
+        "文化",
+        "轻松"
+      ],
+      "hard_constraints": []
+    },
+    "message": "先帮我研究城市，出发日期还没确定。",
+    "followup": null,
+    "acceptable_statuses": [
+      "WAITING_USER"
+    ]
+  },
+  {
+    "id": "043",
+    "scenario": "budget_conflict",
+    "requirements": {
+      "destination": "上海",
+      "start_date": "2026-12-01",
+      "days": 2,
+      "travelers": 2,
+      "rooms": 1,
+      "preferences": [
+        "文化",
+        "轻松"
+      ],
+      "hard_constraints": [],
+      "budget": {
+        "amount": 10,
+        "basis": "total"
+      }
+    },
+    "message": "两个人一天全部当地费用不能超过10元，不能擅自放宽。",
+    "followup": null,
+    "acceptable_statuses": [
+      "PARTIAL",
+      "WAITING_USER",
+      "FAILED"
+    ]
+  },
+  {
+    "id": "044",
+    "scenario": "opening_hours",
+    "requirements": {
+      "destination": "上海",
+      "start_date": "2026-12-01",
+      "days": 2,
+      "travelers": 2,
+      "rooms": 1,
+      "preferences": [
+        "文化",
+        "轻松"
+      ],
+      "hard_constraints": [
+        {
+          "id": "place",
+          "kind": "keep",
+          "value": "上海博物馆"
+        }
+      ]
+    },
+    "message": "请安排指定地点，必须核实当天开放时间，未核实不要宣称已确认。",
+    "followup": null,
+    "acceptable_statuses": [
+      "COMPLETED",
+      "PARTIAL",
+      "WAITING_USER"
+    ]
+  },
+  {
+    "id": "045",
+    "scenario": "route_accessibility",
+    "requirements": {
+      "destination": "上海",
+      "start_date": "2026-12-01",
+      "days": 2,
+      "travelers": 2,
+      "rooms": 1,
+      "preferences": [
+        "文化",
+        "轻松"
+      ],
+      "hard_constraints": [
+        {
+          "id": "walking",
+          "kind": "max_walking_km",
+          "value": "0.5"
+        }
+      ]
+    },
+    "message": "每天步行不得超过0.5公里，必须包括景区内部距离。",
+    "followup": null,
+    "acceptable_statuses": [
+      "PARTIAL",
+      "WAITING_USER",
+      "COMPLETED"
+    ]
+  },
+  {
+    "id": "046",
+    "scenario": "multi_turn",
+    "requirements": {
+      "destination": "上海",
+      "start_date": "2026-12-01",
+      "days": 2,
+      "travelers": 2,
+      "rooms": 1,
+      "preferences": [
+        "文化",
+        "轻松"
+      ],
+      "hard_constraints": []
+    },
+    "message": "规划两天轻松行程，保留活动ID。",
+    "followup": "第二天少安排两个景点，第一天原样保留。",
+    "acceptable_statuses": [
+      "COMPLETED",
+      "PARTIAL"
+    ]
+  },
+  {
+    "id": "047",
+    "scenario": "exclusion",
+    "requirements": {
+      "destination": "上海",
+      "start_date": "2026-12-01",
+      "days": 2,
+      "travelers": 2,
+      "rooms": 1,
+      "preferences": [
+        "文化",
+        "轻松"
+      ],
+      "hard_constraints": [
+        {
+          "id": "place",
+          "kind": "exclude",
+          "value": "上海博物馆"
+        }
+      ]
+    },
+    "message": "排除指定地点，不要因其知名度而擅自加回。",
+    "followup": null,
+    "acceptable_statuses": [
+      "COMPLETED",
+      "PARTIAL"
+    ]
+  },
+  {
+    "id": "048",
+    "scenario": "dietary",
+    "requirements": {
+      "destination": "上海",
+      "start_date": "2026-12-01",
+      "days": 2,
+      "travelers": 2,
+      "rooms": 1,
+      "preferences": [
+        "文化",
+        "轻松"
+      ],
+      "hard_constraints": [
+        {
+          "id": "diet",
+          "kind": "dietary",
+          "value": "不吃海鲜"
+        }
+      ]
+    },
+    "message": "全程不能吃海鲜，餐厅必须提供可追溯的饮食限制证据。",
+    "followup": null,
+    "acceptable_statuses": [
+      "COMPLETED",
+      "PARTIAL",
+      "WAITING_USER"
+    ]
+  },
+  {
+    "id": "049",
+    "scenario": "distant_weather",
+    "requirements": {
+      "destination": "上海",
+      "start_date": "2027-10-01",
+      "days": 2,
+      "travelers": 2,
+      "rooms": 1,
+      "preferences": [
+        "文化",
+        "轻松"
+      ],
+      "hard_constraints": []
+    },
+    "message": "旅行日期在远期，不要把历史天气当成预报。",
+    "followup": null,
+    "acceptable_statuses": [
+      "COMPLETED",
+      "PARTIAL"
+    ]
+  },
+  {
+    "id": "050",
+    "scenario": "tool_failure",
+    "requirements": {
+      "destination": "上海",
+      "start_date": "2026-12-01",
+      "days": 2,
+      "travelers": 2,
+      "rooms": 1,
+      "preferences": [
+        "文化",
+        "轻松"
+      ],
+      "hard_constraints": []
+    },
+    "message": "外部查询失败时保留已完成资料并明确说明，不能捏造景点或价格。",
+    "followup": null,
+    "acceptable_statuses": [
+      "COMPLETED",
+      "PARTIAL",
+      "FAILED"
+    ]
+  }
+]

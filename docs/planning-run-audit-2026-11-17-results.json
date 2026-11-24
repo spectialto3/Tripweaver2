@@ -1,0 +1,1751 @@
+{
+  "date": "2026-11-17",
+  "mode": "READ_ONLY_AUDIT_NO_MODEL_CALLS",
+  "run_id": "2a863a75-e77d-4dfe-9a62-4d06a3786cfa",
+  "trip_id": "4005f0e8-4cd6-4460-ab59-2f605ec4c44e",
+  "started_at": "2026-11-17 02:38:21.110973+00:00",
+  "requirements": {
+    "days": 1,
+    "pace": "balanced",
+    "meals": [
+      "lunch"
+    ],
+    "rooms": 1,
+    "budget": null,
+    "origin": null,
+    "end_date": "2026-11-17",
+    "timezone": "Asia/Shanghai",
+    "daily_end": "18:00",
+    "overnight": null,
+    "travelers": 1,
+    "start_date": "2026-11-17",
+    "daily_start": "09:00",
+    "destination": "杭州",
+    "preferences": [],
+    "transportation": "transit",
+    "hard_constraints": [],
+    "activity_required": true
+  },
+  "run_status": "PARTIAL",
+  "deadline_at": null,
+  "failure_code": "MODEL_TOKEN_BUDGET_EXCEEDED",
+  "elapsed_seconds": 363.1,
+  "counters": {
+    "planning": 2,
+    "research": 1,
+    "workflow": 2,
+    "amap_http": 11,
+    "poi_search": 11,
+    "tavily_http": 4,
+    "model_input_tokens": 82663,
+    "model_output_tokens": 28022,
+    "tool_argument_errors": 1
+  },
+  "effective_settings": {
+    "model_token_budget": 100000,
+    "poi_query_budget": 12,
+    "amap_http_budget": 40,
+    "amap_requests_per_second": 2.0,
+    "tavily_call_budget": 8,
+    "tavily_max_results": 5,
+    "tavily_max_content_chars": 12000,
+    "tavily_max_content_bytes": 48000,
+    "tavily_max_response_bytes": 512000,
+    "tavily_timeout_seconds": 12.0,
+    "tavily_search_depth": "basic",
+    "tavily_max_extract_urls": 3,
+    "run_timeout_seconds": 0.0,
+    "research_timeout_seconds": 0.0,
+    "research_assessment_timeout_seconds": 0.0,
+    "planning_final_timeout_seconds": 0.0,
+    "agent_model": "deepseek-v4-pro",
+    "auto_trust_government_sources": true,
+    "verified_source_domains": ""
+  },
+  "model_calls": [
+    {
+      "agent": "Research",
+      "input_tokens": 4649,
+      "output_tokens": 509,
+      "total_tokens": 5158,
+      "elapsed_seconds": 6.321
+    },
+    {
+      "agent": "Research",
+      "input_tokens": 8785,
+      "output_tokens": 389,
+      "total_tokens": 9174,
+      "elapsed_seconds": 4.626
+    },
+    {
+      "agent": "Research",
+      "input_tokens": 13152,
+      "output_tokens": 1676,
+      "total_tokens": 14828,
+      "elapsed_seconds": 21.566
+    },
+    {
+      "agent": "Research",
+      "input_tokens": 14910,
+      "output_tokens": 713,
+      "total_tokens": 15623,
+      "elapsed_seconds": 7.62
+    },
+    {
+      "agent": "Research",
+      "input_tokens": 16330,
+      "output_tokens": 697,
+      "total_tokens": 17027,
+      "elapsed_seconds": 8.095
+    },
+    {
+      "agent": "Research",
+      "input_tokens": 3115,
+      "output_tokens": 6739,
+      "total_tokens": 9854,
+      "elapsed_seconds": 84.154
+    },
+    {
+      "agent": "Planning",
+      "input_tokens": 6752,
+      "output_tokens": 9280,
+      "total_tokens": 16032,
+      "elapsed_seconds": 117.528
+    },
+    {
+      "agent": "Planning",
+      "input_tokens": 14970,
+      "output_tokens": 8019,
+      "total_tokens": 22989,
+      "elapsed_seconds": 102.257
+    }
+  ],
+  "model_call_seconds": 352.167,
+  "observation_operations": {
+    "search_poi": 11,
+    "select_candidates": 2,
+    "web_search": 4,
+    "weather": 1
+  },
+  "all_fact_fields": {
+    "poi": 55,
+    "weather": 1
+  },
+  "report_fact_fields": {
+    "poi": 6
+  },
+  "web_searches": [
+    {
+      "query": "雷峰塔景区 开放时间 门票",
+      "domains": [],
+      "results": [
+        {
+          "url": "https://baike.baidu.com/item/%E9%9B%B7%E5%B3%B0%E5%A1%94/427171",
+          "title": "雷峰塔"
+        },
+        {
+          "url": "https://vacation.eztravel.com.tw/sight/plc0000076794/lui-fung-tower-%E9%9B%B7%E5%B3%B0%E5%A1%94",
+          "title": "雷峰塔旅遊指南 | 熱門景點資訊、交通地圖 | ezTravel易遊網"
+        },
+        {
+          "url": "https://sight.qunar.com/2540220911",
+          "title": "雷峰塔开放时间与交通指南 - 去哪儿"
+        },
+        {
+          "url": "https://my.trip.com/guide/attraction/%E9%9B%B7%E5%B3%B0%E5%A1%94.html",
+          "title": "杭州雷峰塔｜门票、开放时间、交通、必看景点 | Trip.com"
+        }
+      ]
+    },
+    {
+      "query": "灵隐寺 开放时间 门票 预约",
+      "domains": [],
+      "results": [
+        {
+          "url": "https://zhuanlan.zhihu.com/p/1978839107795973400",
+          "title": "灵隐寺免费开放首日，3.15万人预约！游客清晨排长龙，市民收藏62张绝版门票"
+        },
+        {
+          "url": "https://www.sohu.com/a/1099530222_122879740",
+          "title": "秋游灵隐寺怎么玩不踩坑？门票预约路线一篇说透_飞来峰_建议_景区"
+        },
+        {
+          "url": "https://travelnews.qunar.com/ugc/hangzhou-lingyinsi-75yuan-morning",
+          "title": "灵隐寺门票75元，提前1天预约，清晨7点体验最佳 - 去哪儿"
+        },
+        {
+          "url": "https://hz.bendibao.com/tour/2024814/ly159300.shtm",
+          "title": "2026杭州灵隐寺游玩攻略(时间地点+门票政策)- 杭州本地宝"
+        }
+      ]
+    },
+    {
+      "query": "杭州西湖风景名胜区 开放 免费",
+      "domains": [],
+      "results": [
+        {
+          "url": "https://www.dlkhgl.com/phone/article/detail.aspx?id=8571",
+          "title": "花费“0元”来旅游|浙江免费5A级景区盘点"
+        },
+        {
+          "url": "https://travelnews.qunar.com/ugc/hangzhou-west-lake-free-leifeng-tower",
+          "title": "杭州西湖免费开放，值得一游吗？断桥残雪和雷峰塔。 - 去哪儿"
+        },
+        {
+          "url": "https://hangzhou.zjol.com.cn/jrsd/bwzg/202003/t20200315_11780877.shtml",
+          "title": "免费游览西湖景区收费景点需预约 平台今天18时上线-浙江在线杭州在线网站"
+        },
+        {
+          "url": "https://jianghu.taobao.com/detail/47729_85344542",
+          "title": "西湖要门票吗？杭州西湖景区免费开放但核心景点需预约入园 🌊 - 种草笔记 - 淘江湖"
+        },
+        {
+          "url": "https://you.ctrip.com/destinationsite/sight/hangzhou14/49894-traffic.html",
+          "title": "杭州西湖风景名胜区游玩攻略简介,杭州西湖风景名胜区门票/地址/图片/开放时间/照片/门票价格【携程攻略】"
+        }
+      ]
+    },
+    {
+      "query": "清河坊 河坊街 历史文化街区",
+      "domains": [],
+      "results": [
+        {
+          "url": "https://baike.baidu.com/item/%E6%B2%B3%E5%9D%8A%E8%A1%97/5006437",
+          "title": "河坊街"
+        },
+        {
+          "url": "https://zh.wikipedia.org/wiki/%E6%B2%B3%E5%9D%8A%E8%A1%97",
+          "title": "河坊街 - 维基百科，自由的百科全书"
+        },
+        {
+          "url": "https://my.trip.com/moments/detail/hangzhou-14-147791443?locale=zh-MY",
+          "title": "杭州河坊街（清河坊）完整逛玩攻略｜Trip.com 杭州"
+        }
+      ]
+    }
+  ],
+  "plan_id": "31c0d478-7530-4efb-9c3c-185080b33a98",
+  "stored_plan": {
+    "title": "杭州2026-11-17一日游（雨天）",
+    "requirements": {
+      "destination": "杭州",
+      "start_date": "2026-11-17",
+      "end_date": "2026-11-17",
+      "days": 1,
+      "travelers": 1,
+      "rooms": 1,
+      "origin": null,
+      "timezone": "Asia/Shanghai",
+      "budget": null,
+      "hard_constraints": [],
+      "preferences": [],
+      "transportation": "transit",
+      "daily_start": "09:00",
+      "daily_end": "18:00",
+      "meals": [
+        "lunch"
+      ],
+      "overnight": null,
+      "activity_required": true,
+      "pace": "balanced"
+    },
+    "report_ids": [
+      "806fe8c2-ed19-4148-a79b-a9bd99564816"
+    ],
+    "days": [
+      {
+        "date": "2026-11-17",
+        "activities": [
+          {
+            "id": "f4a5de6d-b943-4eb6-9514-2fb41a8b02b6",
+            "kind": "activity",
+            "place_id": "B023B13L9M",
+            "title": "游览杭州西湖风景名胜区",
+            "start": "2026-11-17T09:00:00+08:00",
+            "end": "2026-11-17T10:30:00+08:00",
+            "description": "雨天游览杭州西湖风景名胜区，建议携带雨具、穿防滑鞋；与下一活动之间预留交通和缓冲时间。",
+            "evidence_ids": [
+              "7ce8922d-7077-4760-bf75-b30816b87f36"
+            ],
+            "costs": [],
+            "stay_nights": 1
+          },
+          {
+            "id": "660e8642-b903-4b9d-b904-d0a63a232b39",
+            "kind": "activity",
+            "place_id": "B023B09LKR",
+            "title": "游览雷峰塔景区",
+            "start": "2026-11-17T11:15:00+08:00",
+            "end": "2026-11-17T12:45:00+08:00",
+            "description": "雨天游览雷峰塔景区，建议以塔内及有遮蔽区域为主；与下一活动之间预留交通和缓冲时间。",
+            "evidence_ids": [
+              "1c61e6ed-f3fb-4bc6-b296-2024239e52c3"
+            ],
+            "costs": [],
+            "stay_nights": 1
+          },
+          {
+            "id": "0935ee9c-48e1-43f3-8456-3a25fa35ce0f",
+            "kind": "meal",
+            "place_id": "B0FFILGZJR",
+            "title": "午餐：外婆家(湖滨店)",
+            "start": "2026-11-17T13:30:00+08:00",
+            "end": "2026-11-17T14:30:00+08:00",
+            "description": "午餐安排在外婆家(湖滨店)；该店2026-11-17营业时间与价格未核实，建议出行前确认。",
+            "evidence_ids": [
+              "bd4f5ca3-dbfa-417b-af2d-834b7b3404f9"
+            ],
+            "costs": [],
+            "stay_nights": 1
+          },
+          {
+            "id": "4c76a090-dab7-4103-9bc0-0a8581b94e75",
+            "kind": "activity",
+            "place_id": "B0FFF3DPR8",
+            "title": "逛河坊街景区",
+            "start": "2026-11-17T15:00:00+08:00",
+            "end": "2026-11-17T16:30:00+08:00",
+            "description": "雨天逛河坊街景区，优先选择特色商业街内有遮蔽的店铺和街区。",
+            "evidence_ids": [
+              "67695eb5-b7a7-405b-9541-82c9d7ae97f9"
+            ],
+            "costs": [],
+            "stay_nights": 1
+          }
+        ],
+        "routes": []
+      }
+    ],
+    "missing_facts": [
+      "候选活动开放时间、停止入场、闭馆信息未核实。",
+      "候选活动预约要求、预约渠道、预约窗口未核实。",
+      "候选活动门票及餐饮候选价格未核实。",
+      "相邻活动间transit路线、耗时、距离与交通费用未核实；因无calculate_route工具结果，不提供具体路线证据。"
+    ],
+    "changed_dates": [
+      "2026-11-17"
+    ],
+    "base_plan_id": null,
+    "gaps": [
+      {
+        "id": "gap_route_ACT-20261117-0001_to_ACT-20261117-0002",
+        "field": "route",
+        "entity_id": null,
+        "date": "2026-11-17",
+        "critical": true,
+        "message": "缺少杭州西湖风景名胜区到雷峰塔景区的transit路线、耗时、距离与费用证据；未调用calculate_route，需补查。",
+        "resolved_by": [],
+        "category": null
+      },
+      {
+        "id": "gap-5e97fd992d197151ccaa3c58",
+        "field": "cost",
+        "entity_id": null,
+        "date": "2026-11-17",
+        "critical": false,
+        "message": "缺少杭州西湖风景名胜区到雷峰塔景区的transit路线、耗时、距离与费用证据；未调用calculate_route，需补查。",
+        "resolved_by": [],
+        "category": "transport"
+      },
+      {
+        "id": "gap_route_ACT-20261117-0002_to_MEAL-20261117-0001",
+        "field": "route",
+        "entity_id": null,
+        "date": "2026-11-17",
+        "critical": true,
+        "message": "缺少雷峰塔景区到外婆家(湖滨店)的transit路线、耗时、距离与费用证据；未调用calculate_route，需补查。",
+        "resolved_by": [],
+        "category": null
+      },
+      {
+        "id": "gap-7734c50dec5206cae6d1e933",
+        "field": "cost",
+        "entity_id": null,
+        "date": "2026-11-17",
+        "critical": false,
+        "message": "缺少雷峰塔景区到外婆家(湖滨店)的transit路线、耗时、距离与费用证据；未调用calculate_route，需补查。",
+        "resolved_by": [],
+        "category": "transport"
+      },
+      {
+        "id": "gap_route_MEAL-20261117-0001_to_ACT-20261117-0003",
+        "field": "route",
+        "entity_id": null,
+        "date": "2026-11-17",
+        "critical": true,
+        "message": "缺少外婆家(湖滨店)到河坊街景区的transit路线、耗时、距离与费用证据；未调用calculate_route，需补查。",
+        "resolved_by": [],
+        "category": null
+      },
+      {
+        "id": "gap-2b9aabb0aa256f92d22a1c6a",
+        "field": "cost",
+        "entity_id": null,
+        "date": "2026-11-17",
+        "critical": false,
+        "message": "缺少外婆家(湖滨店)到河坊街景区的transit路线、耗时、距离与费用证据；未调用calculate_route，需补查。",
+        "resolved_by": [],
+        "category": "transport"
+      },
+      {
+        "id": "gap_op_B023B13L9M",
+        "field": "opening_hours",
+        "entity_id": "B023B13L9M",
+        "date": "2026-11-17",
+        "critical": true,
+        "message": "未核实杭州西湖风景名胜区2026-11-17开放时间、停止入场或闭馆信息。",
+        "resolved_by": [],
+        "category": null
+      },
+      {
+        "id": "gap_cost_B023B13L9M",
+        "field": "cost",
+        "entity_id": "B023B13L9M",
+        "date": "2026-11-17",
+        "critical": false,
+        "message": "未核实杭州西湖风景名胜区相关门票或费用区间。",
+        "resolved_by": [],
+        "category": "activity"
+      },
+      {
+        "id": "gap-54d5cfd58807e74e7e69d5d7",
+        "field": "opening_hours",
+        "entity_id": "B023B13L9M",
+        "date": "2026-11-17",
+        "critical": true,
+        "message": "未核实杭州西湖风景名胜区相关门票或费用区间。",
+        "resolved_by": [],
+        "category": null
+      },
+      {
+        "id": "gap_res_B023B13L9M",
+        "field": "reservation",
+        "entity_id": "B023B13L9M",
+        "date": "2026-11-17",
+        "critical": true,
+        "message": "未核实杭州西湖风景名胜区是否需要预约及预约规则。",
+        "resolved_by": [],
+        "category": null
+      },
+      {
+        "id": "gap_resch_B023B13L9M",
+        "field": "reservation_channel",
+        "entity_id": "B023B13L9M",
+        "date": "2026-11-17",
+        "critical": true,
+        "message": "未核实杭州西湖风景名胜区预约渠道。",
+        "resolved_by": [],
+        "category": null
+      },
+      {
+        "id": "gap-3bfd13a0ca676a8014c7c7e8",
+        "field": "reservation",
+        "entity_id": "B023B13L9M",
+        "date": "2026-11-17",
+        "critical": true,
+        "message": "未核实杭州西湖风景名胜区预约渠道。",
+        "resolved_by": [],
+        "category": null
+      },
+      {
+        "id": "gap_resw_B023B13L9M",
+        "field": "reservation_window",
+        "entity_id": "B023B13L9M",
+        "date": "2026-11-17",
+        "critical": true,
+        "message": "未核实杭州西湖风景名胜区预约窗口或适用日期。",
+        "resolved_by": [],
+        "category": null
+      },
+      {
+        "id": "gap-f01f30dcb0f638b15d1080fe",
+        "field": "reservation",
+        "entity_id": "B023B13L9M",
+        "date": "2026-11-17",
+        "critical": true,
+        "message": "未核实杭州西湖风景名胜区预约窗口或适用日期。",
+        "resolved_by": [],
+        "category": null
+      },
+      {
+        "id": "gap_op_B023B09LKR",
+        "field": "opening_hours",
+        "entity_id": "B023B09LKR",
+        "date": "2026-11-17",
+        "critical": true,
+        "message": "未核实雷峰塔景区2026-11-17开放时间、停止入场或闭馆信息。",
+        "resolved_by": [],
+        "category": null
+      },
+      {
+        "id": "gap_cost_B023B09LKR",
+        "field": "cost",
+        "entity_id": "B023B09LKR",
+        "date": "2026-11-17",
+        "critical": false,
+        "message": "未核实雷峰塔景区门票或费用区间。",
+        "resolved_by": [],
+        "category": "activity"
+      },
+      {
+        "id": "gap_res_B023B09LKR",
+        "field": "reservation",
+        "entity_id": "B023B09LKR",
+        "date": "2026-11-17",
+        "critical": true,
+        "message": "未核实雷峰塔景区是否需要预约及预约规则。",
+        "resolved_by": [],
+        "category": null
+      },
+      {
+        "id": "gap_resch_B023B09LKR",
+        "field": "reservation_channel",
+        "entity_id": "B023B09LKR",
+        "date": "2026-11-17",
+        "critical": true,
+        "message": "未核实雷峰塔景区预约渠道。",
+        "resolved_by": [],
+        "category": null
+      },
+      {
+        "id": "gap-871f67d57ad8d68d2e7f3fbb",
+        "field": "reservation",
+        "entity_id": "B023B09LKR",
+        "date": "2026-11-17",
+        "critical": true,
+        "message": "未核实雷峰塔景区预约渠道。",
+        "resolved_by": [],
+        "category": null
+      },
+      {
+        "id": "gap_resw_B023B09LKR",
+        "field": "reservation_window",
+        "entity_id": "B023B09LKR",
+        "date": "2026-11-17",
+        "critical": true,
+        "message": "未核实雷峰塔景区预约窗口或适用日期。",
+        "resolved_by": [],
+        "category": null
+      },
+      {
+        "id": "gap-8d05a005e673d385760012ad",
+        "field": "reservation",
+        "entity_id": "B023B09LKR",
+        "date": "2026-11-17",
+        "critical": true,
+        "message": "未核实雷峰塔景区预约窗口或适用日期。",
+        "resolved_by": [],
+        "category": null
+      },
+      {
+        "id": "gap_op_B0FFILGZJR",
+        "field": "opening_hours",
+        "entity_id": "B0FFILGZJR",
+        "date": "2026-11-17",
+        "critical": true,
+        "message": "未核实午餐餐饮候选外婆家(湖滨店)2026-11-17营业时间。",
+        "resolved_by": [],
+        "category": null
+      },
+      {
+        "id": "gap_cost_B0FFILGZJR",
+        "field": "cost",
+        "entity_id": "B0FFILGZJR",
+        "date": "2026-11-17",
+        "critical": false,
+        "message": "未核实午餐餐饮候选外婆家(湖滨店)价格区间。",
+        "resolved_by": [],
+        "category": "meal"
+      },
+      {
+        "id": "gap_op_B0FFF3DPR8",
+        "field": "opening_hours",
+        "entity_id": "B0FFF3DPR8",
+        "date": "2026-11-17",
+        "critical": true,
+        "message": "未核实河坊街景区关联活动点位2026-11-17开放时间、停止入场或闭馆信息。",
+        "resolved_by": [],
+        "category": null
+      },
+      {
+        "id": "gap_cost_B0FFF3DPR8",
+        "field": "cost",
+        "entity_id": "B0FFF3DPR8",
+        "date": "2026-11-17",
+        "critical": false,
+        "message": "未核实河坊街景区关联活动点位门票或费用区间。",
+        "resolved_by": [],
+        "category": "activity"
+      },
+      {
+        "id": "gap_res_B0FFF3DPR8",
+        "field": "reservation",
+        "entity_id": "B0FFF3DPR8",
+        "date": "2026-11-17",
+        "critical": true,
+        "message": "未核实河坊街景区关联活动点位是否需要预约及预约规则。",
+        "resolved_by": [],
+        "category": null
+      },
+      {
+        "id": "gap_resch_B0FFF3DPR8",
+        "field": "reservation_channel",
+        "entity_id": "B0FFF3DPR8",
+        "date": "2026-11-17",
+        "critical": true,
+        "message": "未核实河坊街景区关联活动点位预约渠道。",
+        "resolved_by": [],
+        "category": null
+      },
+      {
+        "id": "gap-628fc2549a04ccbc6be87100",
+        "field": "reservation",
+        "entity_id": "B0FFF3DPR8",
+        "date": "2026-11-17",
+        "critical": true,
+        "message": "未核实河坊街景区关联活动点位预约渠道。",
+        "resolved_by": [],
+        "category": null
+      },
+      {
+        "id": "gap_resw_B0FFF3DPR8",
+        "field": "reservation_window",
+        "entity_id": "B0FFF3DPR8",
+        "date": "2026-11-17",
+        "critical": true,
+        "message": "未核实河坊街景区关联活动点位预约窗口或适用日期。",
+        "resolved_by": [],
+        "category": null
+      },
+      {
+        "id": "gap-da4ee2fa82f73f3f5da001da",
+        "field": "reservation",
+        "entity_id": "B0FFF3DPR8",
+        "date": "2026-11-17",
+        "critical": true,
+        "message": "未核实河坊街景区关联活动点位预约窗口或适用日期。",
+        "resolved_by": [],
+        "category": null
+      },
+      {
+        "id": "gap-9911db59d562ce0f9fe6aec6",
+        "field": "opening_hours",
+        "entity_id": null,
+        "date": "2026-11-17",
+        "critical": true,
+        "message": "候选活动开放时间、停止入场、闭馆信息未核实。",
+        "resolved_by": [],
+        "category": null
+      },
+      {
+        "id": "gap-be318e0e12e050a9648513b0",
+        "field": "reservation",
+        "entity_id": null,
+        "date": "2026-11-17",
+        "critical": true,
+        "message": "候选活动预约要求、预约渠道、预约窗口未核实。",
+        "resolved_by": [],
+        "category": null
+      },
+      {
+        "id": "gap-04d5e7ce533c901b38af608b",
+        "field": "reservation_channel",
+        "entity_id": null,
+        "date": "2026-11-17",
+        "critical": true,
+        "message": "候选活动预约要求、预约渠道、预约窗口未核实。",
+        "resolved_by": [],
+        "category": null
+      },
+      {
+        "id": "gap-7b081557aa3e113f2ae7618a",
+        "field": "reservation_window",
+        "entity_id": null,
+        "date": "2026-11-17",
+        "critical": true,
+        "message": "候选活动预约要求、预约渠道、预约窗口未核实。",
+        "resolved_by": [],
+        "category": null
+      },
+      {
+        "id": "gap-c84312b6c19a04c687ee4c1d",
+        "field": "cost",
+        "entity_id": null,
+        "date": "2026-11-17",
+        "critical": false,
+        "message": "候选活动门票及餐饮候选价格未核实。",
+        "resolved_by": [],
+        "category": "activity"
+      },
+      {
+        "id": "gap-464a12815de8fd747f3c2b82",
+        "field": "cost",
+        "entity_id": null,
+        "date": "2026-11-17",
+        "critical": false,
+        "message": "相邻活动间transit路线、耗时、距离与交通费用未核实；因无calculate_route工具结果，不提供具体路线证据。",
+        "resolved_by": [],
+        "category": "transport"
+      },
+      {
+        "id": "gap-db8ea541c1427d62ea4a8500",
+        "field": "route",
+        "entity_id": null,
+        "date": "2026-11-17",
+        "critical": true,
+        "message": "相邻活动间transit路线、耗时、距离与交通费用未核实；因无calculate_route工具结果，不提供具体路线证据。",
+        "resolved_by": [],
+        "category": null
+      }
+    ]
+  },
+  "validation_record_count": 0,
+  "published_version_count": 0,
+  "original_prevalidation": {
+    "issues": [
+      {
+        "rule": "research_gap",
+        "message": "未核实杭州西湖风景名胜区2026-11-17开放时间、停止入场或闭馆信息。（字段 opening_hours · 地点 B023B13L9M · 日期 2026-11-17）",
+        "verdict": "UNKNOWN",
+        "repairable": true,
+        "activity_ids": [],
+        "evidence_ids": []
+      },
+      {
+        "rule": "research_gap",
+        "message": "未核实杭州西湖风景名胜区相关门票或费用区间。（字段 opening_hours · 地点 B023B13L9M · 日期 2026-11-17）",
+        "verdict": "UNKNOWN",
+        "repairable": true,
+        "activity_ids": [],
+        "evidence_ids": []
+      },
+      {
+        "rule": "research_gap",
+        "message": "未核实杭州西湖风景名胜区是否需要预约及预约规则。（字段 reservation · 地点 B023B13L9M · 日期 2026-11-17）",
+        "verdict": "UNKNOWN",
+        "repairable": true,
+        "activity_ids": [],
+        "evidence_ids": []
+      },
+      {
+        "rule": "research_gap",
+        "message": "未核实杭州西湖风景名胜区预约渠道。（字段 reservation_channel · 地点 B023B13L9M · 日期 2026-11-17）",
+        "verdict": "UNKNOWN",
+        "repairable": true,
+        "activity_ids": [],
+        "evidence_ids": []
+      },
+      {
+        "rule": "research_gap",
+        "message": "未核实杭州西湖风景名胜区预约渠道。（字段 reservation · 地点 B023B13L9M · 日期 2026-11-17）",
+        "verdict": "UNKNOWN",
+        "repairable": true,
+        "activity_ids": [],
+        "evidence_ids": []
+      },
+      {
+        "rule": "research_gap",
+        "message": "未核实杭州西湖风景名胜区预约窗口或适用日期。（字段 reservation_window · 地点 B023B13L9M · 日期 2026-11-17）",
+        "verdict": "UNKNOWN",
+        "repairable": true,
+        "activity_ids": [],
+        "evidence_ids": []
+      },
+      {
+        "rule": "research_gap",
+        "message": "未核实杭州西湖风景名胜区预约窗口或适用日期。（字段 reservation · 地点 B023B13L9M · 日期 2026-11-17）",
+        "verdict": "UNKNOWN",
+        "repairable": true,
+        "activity_ids": [],
+        "evidence_ids": []
+      },
+      {
+        "rule": "research_gap",
+        "message": "未核实雷峰塔景区2026-11-17开放时间、停止入场或闭馆信息。（字段 opening_hours · 地点 B023B09LKR · 日期 2026-11-17）",
+        "verdict": "UNKNOWN",
+        "repairable": true,
+        "activity_ids": [],
+        "evidence_ids": []
+      },
+      {
+        "rule": "research_gap",
+        "message": "未核实雷峰塔景区是否需要预约及预约规则。（字段 reservation · 地点 B023B09LKR · 日期 2026-11-17）",
+        "verdict": "UNKNOWN",
+        "repairable": true,
+        "activity_ids": [],
+        "evidence_ids": []
+      },
+      {
+        "rule": "research_gap",
+        "message": "未核实雷峰塔景区预约渠道。（字段 reservation_channel · 地点 B023B09LKR · 日期 2026-11-17）",
+        "verdict": "UNKNOWN",
+        "repairable": true,
+        "activity_ids": [],
+        "evidence_ids": []
+      },
+      {
+        "rule": "research_gap",
+        "message": "未核实雷峰塔景区预约渠道。（字段 reservation · 地点 B023B09LKR · 日期 2026-11-17）",
+        "verdict": "UNKNOWN",
+        "repairable": true,
+        "activity_ids": [],
+        "evidence_ids": []
+      },
+      {
+        "rule": "research_gap",
+        "message": "未核实雷峰塔景区预约窗口或适用日期。（字段 reservation_window · 地点 B023B09LKR · 日期 2026-11-17）",
+        "verdict": "UNKNOWN",
+        "repairable": true,
+        "activity_ids": [],
+        "evidence_ids": []
+      },
+      {
+        "rule": "research_gap",
+        "message": "未核实雷峰塔景区预约窗口或适用日期。（字段 reservation · 地点 B023B09LKR · 日期 2026-11-17）",
+        "verdict": "UNKNOWN",
+        "repairable": true,
+        "activity_ids": [],
+        "evidence_ids": []
+      },
+      {
+        "rule": "research_gap",
+        "message": "未核实清河坊关联活动点位2026-11-17开放时间、停止入场或闭馆信息。（字段 opening_hours · 地点 B0FFF3DPR8 · 日期 2026-11-17）",
+        "verdict": "UNKNOWN",
+        "repairable": true,
+        "activity_ids": [],
+        "evidence_ids": []
+      },
+      {
+        "rule": "research_gap",
+        "message": "未核实清河坊关联活动点位是否需要预约及预约规则。（字段 reservation · 地点 B0FFF3DPR8 · 日期 2026-11-17）",
+        "verdict": "UNKNOWN",
+        "repairable": true,
+        "activity_ids": [],
+        "evidence_ids": []
+      },
+      {
+        "rule": "research_gap",
+        "message": "未核实清河坊关联活动点位预约渠道。（字段 reservation_channel · 地点 B0FFF3DPR8 · 日期 2026-11-17）",
+        "verdict": "UNKNOWN",
+        "repairable": true,
+        "activity_ids": [],
+        "evidence_ids": []
+      },
+      {
+        "rule": "research_gap",
+        "message": "未核实清河坊关联活动点位预约渠道。（字段 reservation · 地点 B0FFF3DPR8 · 日期 2026-11-17）",
+        "verdict": "UNKNOWN",
+        "repairable": true,
+        "activity_ids": [],
+        "evidence_ids": []
+      },
+      {
+        "rule": "research_gap",
+        "message": "未核实清河坊关联活动点位预约窗口或适用日期。（字段 reservation_window · 地点 B0FFF3DPR8 · 日期 2026-11-17）",
+        "verdict": "UNKNOWN",
+        "repairable": true,
+        "activity_ids": [],
+        "evidence_ids": []
+      },
+      {
+        "rule": "research_gap",
+        "message": "未核实清河坊关联活动点位预约窗口或适用日期。（字段 reservation · 地点 B0FFF3DPR8 · 日期 2026-11-17）",
+        "verdict": "UNKNOWN",
+        "repairable": true,
+        "activity_ids": [],
+        "evidence_ids": []
+      },
+      {
+        "rule": "research_gap",
+        "message": "未核实备用午餐餐饮候选2026-11-17营业时间。（字段 opening_hours · 地点 B0FFILGZJR · 日期 2026-11-17）",
+        "verdict": "UNKNOWN",
+        "repairable": true,
+        "activity_ids": [],
+        "evidence_ids": []
+      },
+      {
+        "rule": "research_gap",
+        "message": "候选活动的开放时间、停止入场、闭馆信息未核实。（字段 opening_hours · 地点 本次所选地点 · 日期 2026-11-17）",
+        "verdict": "UNKNOWN",
+        "repairable": true,
+        "activity_ids": [],
+        "evidence_ids": []
+      },
+      {
+        "rule": "research_gap",
+        "message": "候选活动的预约要求、预约渠道、预约窗口未核实。（字段 reservation · 地点 本次所选地点 · 日期 2026-11-17）",
+        "verdict": "UNKNOWN",
+        "repairable": true,
+        "activity_ids": [],
+        "evidence_ids": []
+      },
+      {
+        "rule": "research_gap",
+        "message": "候选活动的预约要求、预约渠道、预约窗口未核实。（字段 reservation_channel · 地点 本次所选地点 · 日期 2026-11-17）",
+        "verdict": "UNKNOWN",
+        "repairable": true,
+        "activity_ids": [],
+        "evidence_ids": []
+      },
+      {
+        "rule": "research_gap",
+        "message": "候选活动的预约要求、预约渠道、预约窗口未核实。（字段 reservation_window · 地点 本次所选地点 · 日期 2026-11-17）",
+        "verdict": "UNKNOWN",
+        "repairable": true,
+        "activity_ids": [],
+        "evidence_ids": []
+      },
+      {
+        "rule": "research_gap",
+        "message": "未核实午餐餐饮候选外婆家(湖滨店)2026-11-17营业时间。（字段 opening_hours · 地点 B0FFILGZJR · 日期 2026-11-17）",
+        "verdict": "UNKNOWN",
+        "repairable": true,
+        "activity_ids": [],
+        "evidence_ids": []
+      },
+      {
+        "rule": "research_gap",
+        "message": "未核实河坊街景区关联活动点位2026-11-17开放时间、停止入场或闭馆信息。（字段 opening_hours · 地点 B0FFF3DPR8 · 日期 2026-11-17）",
+        "verdict": "UNKNOWN",
+        "repairable": true,
+        "activity_ids": [],
+        "evidence_ids": []
+      },
+      {
+        "rule": "research_gap",
+        "message": "未核实河坊街景区关联活动点位是否需要预约及预约规则。（字段 reservation · 地点 B0FFF3DPR8 · 日期 2026-11-17）",
+        "verdict": "UNKNOWN",
+        "repairable": true,
+        "activity_ids": [],
+        "evidence_ids": []
+      },
+      {
+        "rule": "research_gap",
+        "message": "未核实河坊街景区关联活动点位预约渠道。（字段 reservation_channel · 地点 B0FFF3DPR8 · 日期 2026-11-17）",
+        "verdict": "UNKNOWN",
+        "repairable": true,
+        "activity_ids": [],
+        "evidence_ids": []
+      },
+      {
+        "rule": "research_gap",
+        "message": "未核实河坊街景区关联活动点位预约渠道。（字段 reservation · 地点 B0FFF3DPR8 · 日期 2026-11-17）",
+        "verdict": "UNKNOWN",
+        "repairable": true,
+        "activity_ids": [],
+        "evidence_ids": []
+      },
+      {
+        "rule": "research_gap",
+        "message": "未核实河坊街景区关联活动点位预约窗口或适用日期。（字段 reservation_window · 地点 B0FFF3DPR8 · 日期 2026-11-17）",
+        "verdict": "UNKNOWN",
+        "repairable": true,
+        "activity_ids": [],
+        "evidence_ids": []
+      },
+      {
+        "rule": "research_gap",
+        "message": "未核实河坊街景区关联活动点位预约窗口或适用日期。（字段 reservation · 地点 B0FFF3DPR8 · 日期 2026-11-17）",
+        "verdict": "UNKNOWN",
+        "repairable": true,
+        "activity_ids": [],
+        "evidence_ids": []
+      },
+      {
+        "rule": "research_gap",
+        "message": "候选活动开放时间、停止入场、闭馆信息未核实。（字段 opening_hours · 地点 本次所选地点 · 日期 2026-11-17）",
+        "verdict": "UNKNOWN",
+        "repairable": true,
+        "activity_ids": [],
+        "evidence_ids": []
+      },
+      {
+        "rule": "research_gap",
+        "message": "候选活动预约要求、预约渠道、预约窗口未核实。（字段 reservation · 地点 本次所选地点 · 日期 2026-11-17）",
+        "verdict": "UNKNOWN",
+        "repairable": true,
+        "activity_ids": [],
+        "evidence_ids": []
+      },
+      {
+        "rule": "research_gap",
+        "message": "候选活动预约要求、预约渠道、预约窗口未核实。（字段 reservation_channel · 地点 本次所选地点 · 日期 2026-11-17）",
+        "verdict": "UNKNOWN",
+        "repairable": true,
+        "activity_ids": [],
+        "evidence_ids": []
+      },
+      {
+        "rule": "research_gap",
+        "message": "候选活动预约要求、预约渠道、预约窗口未核实。（字段 reservation_window · 地点 本次所选地点 · 日期 2026-11-17）",
+        "verdict": "UNKNOWN",
+        "repairable": true,
+        "activity_ids": [],
+        "evidence_ids": []
+      },
+      {
+        "rule": "research_gap",
+        "message": "行程需要已核实的当日营业时间（字段 opening_hours · 地点 B023B13L9M · 日期 2026-11-17）",
+        "verdict": "UNKNOWN",
+        "repairable": true,
+        "activity_ids": [],
+        "evidence_ids": []
+      },
+      {
+        "rule": "research_gap",
+        "message": "游览活动需要已核实的当日预约规则（字段 reservation · 地点 B023B13L9M · 日期 2026-11-17）",
+        "verdict": "UNKNOWN",
+        "repairable": true,
+        "activity_ids": [],
+        "evidence_ids": []
+      },
+      {
+        "rule": "research_gap",
+        "message": "行程需要已核实的当日营业时间（字段 opening_hours · 地点 B023B09LKR · 日期 2026-11-17）",
+        "verdict": "UNKNOWN",
+        "repairable": true,
+        "activity_ids": [],
+        "evidence_ids": []
+      },
+      {
+        "rule": "research_gap",
+        "message": "游览活动需要已核实的当日预约规则（字段 reservation · 地点 B023B09LKR · 日期 2026-11-17）",
+        "verdict": "UNKNOWN",
+        "repairable": true,
+        "activity_ids": [],
+        "evidence_ids": []
+      },
+      {
+        "rule": "research_gap",
+        "message": "行程需要已核实的当日营业时间（字段 opening_hours · 地点 B0FFILGZJR · 日期 2026-11-17）",
+        "verdict": "UNKNOWN",
+        "repairable": true,
+        "activity_ids": [],
+        "evidence_ids": []
+      },
+      {
+        "rule": "research_gap",
+        "message": "行程需要已核实的当日营业时间（字段 opening_hours · 地点 B0FFF3DPR8 · 日期 2026-11-17）",
+        "verdict": "UNKNOWN",
+        "repairable": true,
+        "activity_ids": [],
+        "evidence_ids": []
+      },
+      {
+        "rule": "research_gap",
+        "message": "游览活动需要已核实的当日预约规则（字段 reservation · 地点 B0FFF3DPR8 · 日期 2026-11-17）",
+        "verdict": "UNKNOWN",
+        "repairable": true,
+        "activity_ids": [],
+        "evidence_ids": []
+      },
+      {
+        "rule": "opening_hours",
+        "message": "缺少活动当日的营业时间证据",
+        "verdict": "UNKNOWN",
+        "repairable": true,
+        "activity_ids": [
+          "f4a5de6d-b943-4eb6-9514-2fb41a8b02b6"
+        ],
+        "evidence_ids": []
+      },
+      {
+        "rule": "reservation",
+        "message": "缺少活动当日的入园预约规则证据",
+        "verdict": "UNKNOWN",
+        "repairable": true,
+        "activity_ids": [
+          "f4a5de6d-b943-4eb6-9514-2fb41a8b02b6"
+        ],
+        "evidence_ids": []
+      },
+      {
+        "rule": "opening_hours",
+        "message": "缺少活动当日的营业时间证据",
+        "verdict": "UNKNOWN",
+        "repairable": true,
+        "activity_ids": [
+          "660e8642-b903-4b9d-b904-d0a63a232b39"
+        ],
+        "evidence_ids": []
+      },
+      {
+        "rule": "reservation",
+        "message": "缺少活动当日的入园预约规则证据",
+        "verdict": "UNKNOWN",
+        "repairable": true,
+        "activity_ids": [
+          "660e8642-b903-4b9d-b904-d0a63a232b39"
+        ],
+        "evidence_ids": []
+      },
+      {
+        "rule": "opening_hours",
+        "message": "缺少活动当日的营业时间证据",
+        "verdict": "UNKNOWN",
+        "repairable": true,
+        "activity_ids": [
+          "0935ee9c-48e1-43f3-8456-3a25fa35ce0f"
+        ],
+        "evidence_ids": []
+      },
+      {
+        "rule": "opening_hours",
+        "message": "缺少活动当日的营业时间证据",
+        "verdict": "UNKNOWN",
+        "repairable": true,
+        "activity_ids": [
+          "4c76a090-dab7-4103-9bc0-0a8581b94e75"
+        ],
+        "evidence_ids": []
+      },
+      {
+        "rule": "reservation",
+        "message": "缺少活动当日的入园预约规则证据",
+        "verdict": "UNKNOWN",
+        "repairable": true,
+        "activity_ids": [
+          "4c76a090-dab7-4103-9bc0-0a8581b94e75"
+        ],
+        "evidence_ids": []
+      },
+      {
+        "rule": "route",
+        "message": "相邻活动必须有唯一交通段",
+        "verdict": "UNKNOWN",
+        "repairable": true,
+        "activity_ids": [
+          "f4a5de6d-b943-4eb6-9514-2fb41a8b02b6",
+          "660e8642-b903-4b9d-b904-d0a63a232b39"
+        ],
+        "evidence_ids": []
+      },
+      {
+        "rule": "route",
+        "message": "相邻活动必须有唯一交通段",
+        "verdict": "UNKNOWN",
+        "repairable": true,
+        "activity_ids": [
+          "660e8642-b903-4b9d-b904-d0a63a232b39",
+          "0935ee9c-48e1-43f3-8456-3a25fa35ce0f"
+        ],
+        "evidence_ids": []
+      },
+      {
+        "rule": "route",
+        "message": "相邻活动必须有唯一交通段",
+        "verdict": "UNKNOWN",
+        "repairable": true,
+        "activity_ids": [
+          "0935ee9c-48e1-43f3-8456-3a25fa35ce0f",
+          "4c76a090-dab7-4103-9bc0-0a8581b94e75"
+        ],
+        "evidence_ids": []
+      }
+    ],
+    "verdict": "UNKNOWN",
+    "checked_at": "2026-11-17T02:42:41.852848Z"
+  },
+  "current_read_only_validation": {
+    "verdict": "UNKNOWN",
+    "issues": [
+      {
+        "rule": "research_gap",
+        "verdict": "UNKNOWN",
+        "message": "未核实杭州西湖风景名胜区2026-11-17开放时间、停止入场或闭馆信息。（字段 opening_hours · 地点 B023B13L9M · 日期 2026-11-17）",
+        "activity_ids": [],
+        "evidence_ids": [],
+        "repairable": true
+      },
+      {
+        "rule": "research_gap",
+        "verdict": "UNKNOWN",
+        "message": "未核实杭州西湖风景名胜区相关门票或费用区间。（字段 opening_hours · 地点 B023B13L9M · 日期 2026-11-17）",
+        "activity_ids": [],
+        "evidence_ids": [],
+        "repairable": true
+      },
+      {
+        "rule": "research_gap",
+        "verdict": "UNKNOWN",
+        "message": "未核实杭州西湖风景名胜区是否需要预约及预约规则。（字段 reservation · 地点 B023B13L9M · 日期 2026-11-17）",
+        "activity_ids": [],
+        "evidence_ids": [],
+        "repairable": true
+      },
+      {
+        "rule": "research_gap",
+        "verdict": "UNKNOWN",
+        "message": "未核实杭州西湖风景名胜区预约渠道。（字段 reservation_channel · 地点 B023B13L9M · 日期 2026-11-17）",
+        "activity_ids": [],
+        "evidence_ids": [],
+        "repairable": true
+      },
+      {
+        "rule": "research_gap",
+        "verdict": "UNKNOWN",
+        "message": "未核实杭州西湖风景名胜区预约渠道。（字段 reservation · 地点 B023B13L9M · 日期 2026-11-17）",
+        "activity_ids": [],
+        "evidence_ids": [],
+        "repairable": true
+      },
+      {
+        "rule": "research_gap",
+        "verdict": "UNKNOWN",
+        "message": "未核实杭州西湖风景名胜区预约窗口或适用日期。（字段 reservation_window · 地点 B023B13L9M · 日期 2026-11-17）",
+        "activity_ids": [],
+        "evidence_ids": [],
+        "repairable": true
+      },
+      {
+        "rule": "research_gap",
+        "verdict": "UNKNOWN",
+        "message": "未核实杭州西湖风景名胜区预约窗口或适用日期。（字段 reservation · 地点 B023B13L9M · 日期 2026-11-17）",
+        "activity_ids": [],
+        "evidence_ids": [],
+        "repairable": true
+      },
+      {
+        "rule": "research_gap",
+        "verdict": "UNKNOWN",
+        "message": "未核实雷峰塔景区2026-11-17开放时间、停止入场或闭馆信息。（字段 opening_hours · 地点 B023B09LKR · 日期 2026-11-17）",
+        "activity_ids": [],
+        "evidence_ids": [],
+        "repairable": true
+      },
+      {
+        "rule": "research_gap",
+        "verdict": "UNKNOWN",
+        "message": "未核实雷峰塔景区是否需要预约及预约规则。（字段 reservation · 地点 B023B09LKR · 日期 2026-11-17）",
+        "activity_ids": [],
+        "evidence_ids": [],
+        "repairable": true
+      },
+      {
+        "rule": "research_gap",
+        "verdict": "UNKNOWN",
+        "message": "未核实雷峰塔景区预约渠道。（字段 reservation_channel · 地点 B023B09LKR · 日期 2026-11-17）",
+        "activity_ids": [],
+        "evidence_ids": [],
+        "repairable": true
+      },
+      {
+        "rule": "research_gap",
+        "verdict": "UNKNOWN",
+        "message": "未核实雷峰塔景区预约渠道。（字段 reservation · 地点 B023B09LKR · 日期 2026-11-17）",
+        "activity_ids": [],
+        "evidence_ids": [],
+        "repairable": true
+      },
+      {
+        "rule": "research_gap",
+        "verdict": "UNKNOWN",
+        "message": "未核实雷峰塔景区预约窗口或适用日期。（字段 reservation_window · 地点 B023B09LKR · 日期 2026-11-17）",
+        "activity_ids": [],
+        "evidence_ids": [],
+        "repairable": true
+      },
+      {
+        "rule": "research_gap",
+        "verdict": "UNKNOWN",
+        "message": "未核实雷峰塔景区预约窗口或适用日期。（字段 reservation · 地点 B023B09LKR · 日期 2026-11-17）",
+        "activity_ids": [],
+        "evidence_ids": [],
+        "repairable": true
+      },
+      {
+        "rule": "research_gap",
+        "verdict": "UNKNOWN",
+        "message": "未核实清河坊关联活动点位2026-11-17开放时间、停止入场或闭馆信息。（字段 opening_hours · 地点 B0FFF3DPR8 · 日期 2026-11-17）",
+        "activity_ids": [],
+        "evidence_ids": [],
+        "repairable": true
+      },
+      {
+        "rule": "research_gap",
+        "verdict": "UNKNOWN",
+        "message": "未核实清河坊关联活动点位是否需要预约及预约规则。（字段 reservation · 地点 B0FFF3DPR8 · 日期 2026-11-17）",
+        "activity_ids": [],
+        "evidence_ids": [],
+        "repairable": true
+      },
+      {
+        "rule": "research_gap",
+        "verdict": "UNKNOWN",
+        "message": "未核实清河坊关联活动点位预约渠道。（字段 reservation_channel · 地点 B0FFF3DPR8 · 日期 2026-11-17）",
+        "activity_ids": [],
+        "evidence_ids": [],
+        "repairable": true
+      },
+      {
+        "rule": "research_gap",
+        "verdict": "UNKNOWN",
+        "message": "未核实清河坊关联活动点位预约渠道。（字段 reservation · 地点 B0FFF3DPR8 · 日期 2026-11-17）",
+        "activity_ids": [],
+        "evidence_ids": [],
+        "repairable": true
+      },
+      {
+        "rule": "research_gap",
+        "verdict": "UNKNOWN",
+        "message": "未核实清河坊关联活动点位预约窗口或适用日期。（字段 reservation_window · 地点 B0FFF3DPR8 · 日期 2026-11-17）",
+        "activity_ids": [],
+        "evidence_ids": [],
+        "repairable": true
+      },
+      {
+        "rule": "research_gap",
+        "verdict": "UNKNOWN",
+        "message": "未核实清河坊关联活动点位预约窗口或适用日期。（字段 reservation · 地点 B0FFF3DPR8 · 日期 2026-11-17）",
+        "activity_ids": [],
+        "evidence_ids": [],
+        "repairable": true
+      },
+      {
+        "rule": "research_gap",
+        "verdict": "UNKNOWN",
+        "message": "未核实备用午餐餐饮候选2026-11-17营业时间。（字段 opening_hours · 地点 B0FFILGZJR · 日期 2026-11-17）",
+        "activity_ids": [],
+        "evidence_ids": [],
+        "repairable": true
+      },
+      {
+        "rule": "research_gap",
+        "verdict": "UNKNOWN",
+        "message": "候选活动的开放时间、停止入场、闭馆信息未核实。（字段 opening_hours · 地点 本次所选地点 · 日期 2026-11-17）",
+        "activity_ids": [],
+        "evidence_ids": [],
+        "repairable": true
+      },
+      {
+        "rule": "research_gap",
+        "verdict": "UNKNOWN",
+        "message": "候选活动的预约要求、预约渠道、预约窗口未核实。（字段 reservation · 地点 本次所选地点 · 日期 2026-11-17）",
+        "activity_ids": [],
+        "evidence_ids": [],
+        "repairable": true
+      },
+      {
+        "rule": "research_gap",
+        "verdict": "UNKNOWN",
+        "message": "候选活动的预约要求、预约渠道、预约窗口未核实。（字段 reservation_channel · 地点 本次所选地点 · 日期 2026-11-17）",
+        "activity_ids": [],
+        "evidence_ids": [],
+        "repairable": true
+      },
+      {
+        "rule": "research_gap",
+        "verdict": "UNKNOWN",
+        "message": "候选活动的预约要求、预约渠道、预约窗口未核实。（字段 reservation_window · 地点 本次所选地点 · 日期 2026-11-17）",
+        "activity_ids": [],
+        "evidence_ids": [],
+        "repairable": true
+      },
+      {
+        "rule": "research_gap",
+        "verdict": "UNKNOWN",
+        "message": "未核实午餐餐饮候选外婆家(湖滨店)2026-11-17营业时间。（字段 opening_hours · 地点 B0FFILGZJR · 日期 2026-11-17）",
+        "activity_ids": [],
+        "evidence_ids": [],
+        "repairable": true
+      },
+      {
+        "rule": "research_gap",
+        "verdict": "UNKNOWN",
+        "message": "未核实河坊街景区关联活动点位2026-11-17开放时间、停止入场或闭馆信息。（字段 opening_hours · 地点 B0FFF3DPR8 · 日期 2026-11-17）",
+        "activity_ids": [],
+        "evidence_ids": [],
+        "repairable": true
+      },
+      {
+        "rule": "research_gap",
+        "verdict": "UNKNOWN",
+        "message": "未核实河坊街景区关联活动点位是否需要预约及预约规则。（字段 reservation · 地点 B0FFF3DPR8 · 日期 2026-11-17）",
+        "activity_ids": [],
+        "evidence_ids": [],
+        "repairable": true
+      },
+      {
+        "rule": "research_gap",
+        "verdict": "UNKNOWN",
+        "message": "未核实河坊街景区关联活动点位预约渠道。（字段 reservation_channel · 地点 B0FFF3DPR8 · 日期 2026-11-17）",
+        "activity_ids": [],
+        "evidence_ids": [],
+        "repairable": true
+      },
+      {
+        "rule": "research_gap",
+        "verdict": "UNKNOWN",
+        "message": "未核实河坊街景区关联活动点位预约渠道。（字段 reservation · 地点 B0FFF3DPR8 · 日期 2026-11-17）",
+        "activity_ids": [],
+        "evidence_ids": [],
+        "repairable": true
+      },
+      {
+        "rule": "research_gap",
+        "verdict": "UNKNOWN",
+        "message": "未核实河坊街景区关联活动点位预约窗口或适用日期。（字段 reservation_window · 地点 B0FFF3DPR8 · 日期 2026-11-17）",
+        "activity_ids": [],
+        "evidence_ids": [],
+        "repairable": true
+      },
+      {
+        "rule": "research_gap",
+        "verdict": "UNKNOWN",
+        "message": "未核实河坊街景区关联活动点位预约窗口或适用日期。（字段 reservation · 地点 B0FFF3DPR8 · 日期 2026-11-17）",
+        "activity_ids": [],
+        "evidence_ids": [],
+        "repairable": true
+      },
+      {
+        "rule": "research_gap",
+        "verdict": "UNKNOWN",
+        "message": "候选活动开放时间、停止入场、闭馆信息未核实。（字段 opening_hours · 地点 本次所选地点 · 日期 2026-11-17）",
+        "activity_ids": [],
+        "evidence_ids": [],
+        "repairable": true
+      },
+      {
+        "rule": "research_gap",
+        "verdict": "UNKNOWN",
+        "message": "候选活动预约要求、预约渠道、预约窗口未核实。（字段 reservation · 地点 本次所选地点 · 日期 2026-11-17）",
+        "activity_ids": [],
+        "evidence_ids": [],
+        "repairable": true
+      },
+      {
+        "rule": "research_gap",
+        "verdict": "UNKNOWN",
+        "message": "候选活动预约要求、预约渠道、预约窗口未核实。（字段 reservation_channel · 地点 本次所选地点 · 日期 2026-11-17）",
+        "activity_ids": [],
+        "evidence_ids": [],
+        "repairable": true
+      },
+      {
+        "rule": "research_gap",
+        "verdict": "UNKNOWN",
+        "message": "候选活动预约要求、预约渠道、预约窗口未核实。（字段 reservation_window · 地点 本次所选地点 · 日期 2026-11-17）",
+        "activity_ids": [],
+        "evidence_ids": [],
+        "repairable": true
+      },
+      {
+        "rule": "research_gap",
+        "verdict": "UNKNOWN",
+        "message": "行程需要已核实的当日营业时间（字段 opening_hours · 地点 B023B13L9M · 日期 2026-11-17）",
+        "activity_ids": [],
+        "evidence_ids": [],
+        "repairable": true
+      },
+      {
+        "rule": "research_gap",
+        "verdict": "UNKNOWN",
+        "message": "游览活动需要已核实的当日预约规则（字段 reservation · 地点 B023B13L9M · 日期 2026-11-17）",
+        "activity_ids": [],
+        "evidence_ids": [],
+        "repairable": true
+      },
+      {
+        "rule": "research_gap",
+        "verdict": "UNKNOWN",
+        "message": "行程需要已核实的当日营业时间（字段 opening_hours · 地点 B023B09LKR · 日期 2026-11-17）",
+        "activity_ids": [],
+        "evidence_ids": [],
+        "repairable": true
+      },
+      {
+        "rule": "research_gap",
+        "verdict": "UNKNOWN",
+        "message": "游览活动需要已核实的当日预约规则（字段 reservation · 地点 B023B09LKR · 日期 2026-11-17）",
+        "activity_ids": [],
+        "evidence_ids": [],
+        "repairable": true
+      },
+      {
+        "rule": "research_gap",
+        "verdict": "UNKNOWN",
+        "message": "行程需要已核实的当日营业时间（字段 opening_hours · 地点 B0FFILGZJR · 日期 2026-11-17）",
+        "activity_ids": [],
+        "evidence_ids": [],
+        "repairable": true
+      },
+      {
+        "rule": "research_gap",
+        "verdict": "UNKNOWN",
+        "message": "行程需要已核实的当日营业时间（字段 opening_hours · 地点 B0FFF3DPR8 · 日期 2026-11-17）",
+        "activity_ids": [],
+        "evidence_ids": [],
+        "repairable": true
+      },
+      {
+        "rule": "research_gap",
+        "verdict": "UNKNOWN",
+        "message": "游览活动需要已核实的当日预约规则（字段 reservation · 地点 B0FFF3DPR8 · 日期 2026-11-17）",
+        "activity_ids": [],
+        "evidence_ids": [],
+        "repairable": true
+      },
+      {
+        "rule": "opening_hours",
+        "verdict": "UNKNOWN",
+        "message": "缺少活动当日的营业时间证据",
+        "activity_ids": [
+          "f4a5de6d-b943-4eb6-9514-2fb41a8b02b6"
+        ],
+        "evidence_ids": [],
+        "repairable": true
+      },
+      {
+        "rule": "reservation",
+        "verdict": "UNKNOWN",
+        "message": "缺少活动当日的入园预约规则证据",
+        "activity_ids": [
+          "f4a5de6d-b943-4eb6-9514-2fb41a8b02b6"
+        ],
+        "evidence_ids": [],
+        "repairable": true
+      },
+      {
+        "rule": "opening_hours",
+        "verdict": "UNKNOWN",
+        "message": "缺少活动当日的营业时间证据",
+        "activity_ids": [
+          "660e8642-b903-4b9d-b904-d0a63a232b39"
+        ],
+        "evidence_ids": [],
+        "repairable": true
+      },
+      {
+        "rule": "reservation",
+        "verdict": "UNKNOWN",
+        "message": "缺少活动当日的入园预约规则证据",
+        "activity_ids": [
+          "660e8642-b903-4b9d-b904-d0a63a232b39"
+        ],
+        "evidence_ids": [],
+        "repairable": true
+      },
+      {
+        "rule": "opening_hours",
+        "verdict": "UNKNOWN",
+        "message": "缺少活动当日的营业时间证据",
+        "activity_ids": [
+          "0935ee9c-48e1-43f3-8456-3a25fa35ce0f"
+        ],
+        "evidence_ids": [],
+        "repairable": true
+      },
+      {
+        "rule": "opening_hours",
+        "verdict": "UNKNOWN",
+        "message": "缺少活动当日的营业时间证据",
+        "activity_ids": [
+          "4c76a090-dab7-4103-9bc0-0a8581b94e75"
+        ],
+        "evidence_ids": [],
+        "repairable": true
+      },
+      {
+        "rule": "reservation",
+        "verdict": "UNKNOWN",
+        "message": "缺少活动当日的入园预约规则证据",
+        "activity_ids": [
+          "4c76a090-dab7-4103-9bc0-0a8581b94e75"
+        ],
+        "evidence_ids": [],
+        "repairable": true
+      },
+      {
+        "rule": "route",
+        "verdict": "UNKNOWN",
+        "message": "相邻活动必须有唯一交通段",
+        "activity_ids": [
+          "f4a5de6d-b943-4eb6-9514-2fb41a8b02b6",
+          "660e8642-b903-4b9d-b904-d0a63a232b39"
+        ],
+        "evidence_ids": [],
+        "repairable": true
+      },
+      {
+        "rule": "route",
+        "verdict": "UNKNOWN",
+        "message": "相邻活动必须有唯一交通段",
+        "activity_ids": [
+          "660e8642-b903-4b9d-b904-d0a63a232b39",
+          "0935ee9c-48e1-43f3-8456-3a25fa35ce0f"
+        ],
+        "evidence_ids": [],
+        "repairable": true
+      },
+      {
+        "rule": "route",
+        "verdict": "UNKNOWN",
+        "message": "相邻活动必须有唯一交通段",
+        "activity_ids": [
+          "0935ee9c-48e1-43f3-8456-3a25fa35ce0f",
+          "4c76a090-dab7-4103-9bc0-0a8581b94e75"
+        ],
+        "evidence_ids": [],
+        "repairable": true
+      }
+    ],
+    "checked_at": "2026-11-17T03:06:09.988080Z"
+  },
+  "read_only_validation_rule_counts": {
+    "research_gap": 42,
+    "opening_hours": 4,
+    "reservation": 3,
+    "route": 3
+  },
+  "gap_counts": {
+    "all_gaps": 79,
+    "resolved": 0,
+    "unresolved": 61,
+    "irrelevant": 18
+  },
+  "gap_route_irrelevant": [
+    {
+      "id": "gap_route_ACT-20261117-0001_to_ACT-20261117-0002",
+      "field": "route",
+      "entity_id": null,
+      "date": "2026-11-17",
+      "critical": true,
+      "message": "缺少杭州西湖风景名胜区到雷峰塔景区的transit路线、耗时、距离与费用证据；未调用calculate_route，需补查。",
+      "resolved_by": [],
+      "category": null
+    },
+    {
+      "id": "gap_route_ACT-20261117-0002_to_MEAL-20261117-0001",
+      "field": "route",
+      "entity_id": null,
+      "date": "2026-11-17",
+      "critical": true,
+      "message": "缺少雷峰塔景区到外婆家(湖滨店)的transit路线、耗时、距离与费用证据；未调用calculate_route，需补查。",
+      "resolved_by": [],
+      "category": null
+    },
+    {
+      "id": "gap_route_MEAL-20261117-0001_to_ACT-20261117-0003",
+      "field": "route",
+      "entity_id": null,
+      "date": "2026-11-17",
+      "critical": true,
+      "message": "缺少外婆家(湖滨店)到河坊街景区的transit路线、耗时、距离与费用证据；未调用calculate_route，需补查。",
+      "resolved_by": [],
+      "category": null
+    },
+    {
+      "id": "gap-0fe34dbcd0f95c97d29ca2d8",
+      "field": "route",
+      "entity_id": null,
+      "date": "2026-11-17",
+      "critical": true,
+      "message": "相邻活动间transit路线、耗时、距离与交通费用未核实；因无calculate_route工具结果，不提供具体路线证据。",
+      "resolved_by": [],
+      "category": null
+    }
+  ],
+  "gap_parser_counterexample": {
+    "message": "未核实灵隐寺相关门票或费用区间。",
+    "parsed_fields": [
+      "opening_hours",
+      "cost"
+    ]
+  },
+  "quality": {
+    "note": "质量分为可解释的参考指标，不代表事实验证或硬约束通过；偏好文本匹配需人工审查。",
+    "score": 90,
+    "issues": [
+      {
+        "rule": "scenic_family",
+        "message": "多个活动属于同一景区，请核对是否为有意的深入游览",
+        "severity": "warning",
+        "activity_ids": []
+      }
+    ],
+    "metrics": {
+      "days": [
+        {
+          "date": "2026-11-17",
+          "travel_ratio": 0.0,
+          "activity_count": 3,
+          "travel_minutes": 0,
+          "distance_meters": 0,
+          "activity_minutes": 330
+        }
+      ],
+      "preference_text_matches": {}
+    },
+    "suggestions": [
+      "多个活动属于同一景区，请核对是否为有意的深入游览"
+    ]
+  },
+  "known_limits": [
+    "reasoning/cache token breakdown was not persisted",
+    "source snippets were not certified; no extract or verify observations",
+    "offline replay does not alter original task history"
+  ],
+  "candidate_and_gap_audit": {
+    "returned_poi_records": 55,
+    "available_candidates": 49,
+    "retained_candidates": 6,
+    "gap_unique_scopes_with_category": 31,
+    "duplicate_gap_ids": {
+      "gap_op_B0FFF3DPR8": 2,
+      "gap_cost_B0FFF3DPR8": 2,
+      "gap_res_B0FFF3DPR8": 2,
+      "gap_resch_B0FFF3DPR8": 2,
+      "gap-628fc2549a04ccbc6be87100": 2,
+      "gap_resw_B0FFF3DPR8": 2,
+      "gap-da4ee2fa82f73f3f5da001da": 2,
+      "gap_op_B0FFILGZJR": 2,
+      "gap_cost_B0FFILGZJR": 2
+    },
+    "selected_places": [
+      {
+        "id": "B023B13L9M",
+        "name": "杭州西湖风景名胜区",
+        "address": "西湖街道龙井路1号",
+        "longitude": 120.121358,
+        "latitude": 30.222692
+      },
+      {
+        "id": "B023B02842",
+        "name": "灵隐寺",
+        "address": "法云弄1号",
+        "longitude": 120.101406,
+        "latitude": 30.240826
+      },
+      {
+        "id": "B023B09LKR",
+        "name": "雷峰塔景区",
+        "address": "南山路15号",
+        "longitude": 120.148849,
+        "latitude": 30.230934
+      },
+      {
+        "id": "B0FFF3DPR8",
+        "name": "河坊街景区",
+        "address": "河坊街",
+        "longitude": 120.169895,
+        "latitude": 30.240584
+      },
+      {
+        "id": "B0LAORMGUE",
+        "name": "绿茶餐厅(三潭印月·西湖总店)",
+        "address": "西湖街道圣塘景区2号-1",
+        "longitude": 120.157824,
+        "latitude": 30.257779
+      },
+      {
+        "id": "B0FFILGZJR",
+        "name": "外婆家(湖滨店)",
+        "address": "平海路245号湖滨in77B区2楼(近音乐喷泉)",
+        "longitude": 120.16363,
+        "latitude": 30.254309
+      }
+    ],
+    "report_gap_count": 39,
+    "model_http_ratio": 0.9698898375103276
+  }
+}
