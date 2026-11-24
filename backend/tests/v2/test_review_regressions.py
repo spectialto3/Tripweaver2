@@ -260,11 +260,11 @@ async def test_actual_deadline_preserves_checkpoint(execution):
     assert c.repository.events(c.task_run_id)[-1]["payload"]["failure"]["code"] == "RUN_TIMEOUT"
 
 
-async def test_too_short_research_exits_without_starting(execution, monkeypatch):
+async def test_too_short_research_exits_without_starting(execution, monkeypatch, offline_sdk_model):
     from app.agents.v2.runtime import SDKRuntime, ResearchExit
     c, _ = execution
     c.save("weather", [], result("UNKNOWN"))
-    runtime = SDKRuntime(c, None)
+    runtime = SDKRuntime(c, None, offline_sdk_model)
     async def slow(ctx, raw):
         await asyncio.sleep(10)
     tool = SimpleNamespace(on_invoke_tool=slow)

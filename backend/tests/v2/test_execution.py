@@ -228,10 +228,10 @@ def test_event_replay(execution):
     assert c.repository.events(c.task_run_id, after) == [e for e in events if e["id"] > after]
 
 
-def test_sdk_schemas_and_tool_boundaries(execution):
+def test_sdk_schemas_and_tool_boundaries(execution, offline_sdk_model):
     from app.agents.v2.runtime import SDKRuntime
     c, _ = execution
-    runtime = SDKRuntime(c, None)
+    runtime = SDKRuntime(c, None, offline_sdk_model)
     assert {tool.name for tool in runtime.manager.tools} >= {"research_trip", "create_or_revise_plan", "inspect_trip"}
     assert not runtime.manager.handoffs
     assert runtime.manager.model_settings.parallel_tool_calls is False

@@ -74,3 +74,10 @@ def no_live_web_credentials(monkeypatch):
     # Real keys may exist in .env; offline tests must never spend search credits.
     from app.config import get_settings
     monkeypatch.setattr(get_settings(), "tavily_api_key", "")
+
+
+@pytest.fixture
+def offline_sdk_model(execution):
+    from tests.v2.test_sdk_integration import ScriptedModel
+
+    return ScriptedModel(*execution)

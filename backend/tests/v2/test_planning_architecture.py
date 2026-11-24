@@ -33,9 +33,9 @@ def test_provider_schema_does_not_mutate_or_weaken_domain_dates(sample):
         wire.validate_json(json.dumps(raw))
 
 
-def test_provider_supports_all_runtime_tool_schemas(execution):
+def test_provider_supports_all_runtime_tool_schemas(execution, offline_sdk_model):
     c, _ = execution
-    runtime = SDKRuntime(c, None, "test-model")
+    runtime = SDKRuntime(c, None, offline_sdk_model)
     schemas = [runtime.planning_tool.params_json_schema, runtime.research_tool.params_json_schema]
     for tool in runtime.manager.tools:
         if hasattr(tool, "params_json_schema"):
