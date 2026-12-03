@@ -123,6 +123,7 @@ async def test_fail_repair_waits_for_actual_resource_room(sample, monkeypatch):
 ])
 async def test_fact_repair_uses_reserved_verification_budget_and_actual_new_reports(
         sample, monkeypatch, new_report, verification_left, change, expect_replan):
+    monkeypatch.setattr(get_settings(), "model_token_budget", 100000)
     monkeypatch.setattr(get_settings(), "tavily_api_key", "offline-test-placeholder")
     monkeypatch.setattr(get_settings(), "auto_trust_government_sources", True)
     feedback = {"verdict": "UNKNOWN", "issues": [{"rule": "opening_hours", "verdict": "UNKNOWN", "message": "营业时间未确认"}]}

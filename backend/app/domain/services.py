@@ -12,6 +12,7 @@ from .coverage_policy import check_coverage
 from .evidence_requirements import EvidenceRequirements, FactCodec, opening_intervals
 from .expense_ledger import ExpenseLedger
 from .research import place_role
+from .transfer_time import timing_conflict
 
 
 class PlanDiffService:
@@ -44,8 +45,10 @@ class CostService:
 class ValidationEngine:
     def validate(self, plan: PlanDraft, requirements: TripRequirements,
                  reports: list[ResearchReport], trusted_facts: dict[str, Fact], base: PlanDraft | None = None,
-                 planning_reference_at: datetime | None = None) -> ValidationReport:
+                 planning_reference_at: datetime | None = None, user_id: str | None = None) -> ValidationReport:
         issues: list[ValidationIssue] = []
+        entry_kinds = {choice.place_id: choice.entry_kind for report in reports
+                       if report.candidate_selection for choice in report.candidate_selection.candidates}
         now = utcnow()
 
         def add(rule, verdict, message, ids=None, evidence=None):
@@ -132,18 +135,27 @@ class ValidationEngine:
                             add("last_admission", Verdict.UNKNOWN, "最后入场时间证据存在冲突", [activity.id], sorted(applicable_ids))
                         elif cutoffs and start.time() > next(iter(cutoffs)):
                             add("last_admission", Verdict.FAIL, "活动开始晚于已核实的最后入场时间", [activity.id], sorted(applicable_ids))
-                    else:
+                    elif entry_kinds.get(place.id) != "open_area":
                         add("opening_hours", Verdict.UNKNOWN, "缺少活动当日的营业时间证据", [activity.id])
                 if place and activity.kind == "activity":
                     rules = [f for f in trusted(list(trusted_facts), "reservation", place.id)
                              if FactCodec.supports_date(f, day.date)]
                     decoded = [FactCodec.decode(f) for f in rules]
-                    if not decoded:
+                    if not decoded and entry_kinds.get(place.id) != "open_area":
                         add("reservation", Verdict.UNKNOWN, "缺少活动当日的入园预约规则证据", [activity.id])
-                    elif len({rule["required"] for rule in decoded}) > 1:
+                    elif decoded and len({rule["required"] for rule in decoded}) > 1:
                         add("reservation", Verdict.UNKNOWN, "预约规则证据存在冲突", [activity.id], [f.id for f in rules])
-                    elif decoded[-1]["required"] and not decoded[-1]["channels"]:
+                    elif decoded and decoded[-1]["required"] and not decoded[-1]["channels"]:
                         add("reservation_channel", Verdict.UNKNOWN, "需预约的活动缺少已核实预约渠道", [activity.id], [f.id for f in rules])
+                    if decoded and all(rule["required"] for rule in decoded):
+                        confirmations = [f for f in trusted(list(trusted_facts), entity=place.id)
+                                         if f.field in ("booking_confirmed", "user_booking") and FactCodec.supports_date(f, day.date)]
+                        confirmed = any((raw := FactCodec.decode(f)).get("confirmed") is True
+                                        and user_id is not None and raw.get("user_id") == user_id for f in confirmations)
+                        if not confirmed:
+                            add("reservation_action", Verdict.UNKNOWN,
+                                "预约规则已知，但本人当日预约尚未确认；需完成预约，未约到时采用备选或调整安排",
+                                [activity.id], [f.id for f in rules])
                 for key in activity.evidence_ids:
                     if key not in trusted_facts:
                         add("evidence", Verdict.UNKNOWN, "引用不存在的证据", [activity.id], [key])
@@ -164,8 +176,8 @@ class ValidationEngine:
                             add("route", Verdict.FAIL, "交通耗时或距离低于工具结果", [left.id, right.id])
                     except (ValueError, KeyError, TypeError):
                         add("route", Verdict.UNKNOWN, "路线证据无法解析", [left.id, right.id])
-                if left.end.tzinfo and right.start.tzinfo and left.end + timedelta(minutes=route.duration_minutes + max(15, route.buffer_minutes)) > right.start:
-                    add("schedule", Verdict.FAIL, "交通与缓冲时间不足或活动重叠", [left.id, right.id])
+                if issue := timing_conflict(left, right, route, requirements.timezone):
+                    add("schedule", Verdict.FAIL, issue, [left.id, right.id])
                 count_walking(day.date, route, route_facts)
         # Overnight transitions are global constraints, including during local revision.
         for previous, following in zip(plan.days, plan.days[1:]):
@@ -188,8 +200,8 @@ class ValidationEngine:
                         add("cross_day_route", Verdict.FAIL, "跨日路线低估耗时或距离", [left.id, right.id])
                 except (ValueError, KeyError, TypeError):
                     add("cross_day_route", Verdict.UNKNOWN, "跨日路线证据无效", [left.id, right.id])
-            if left.end.tzinfo and right.start.tzinfo and left.end + timedelta(minutes=leg.duration_minutes + max(15, leg.buffer_minutes)) > right.start:
-                add("cross_day_schedule", Verdict.FAIL, "跨日活动无法衔接", [left.id, right.id])
+            if issue := timing_conflict(left, right, leg, requirements.timezone):
+                add("cross_day_schedule", Verdict.FAIL, issue, [left.id, right.id])
             # Cross-day transfer walking belongs to the departure day.
             count_walking(previous.date, leg, evidence)
         activity_ids = {a.id for a in all_activities}

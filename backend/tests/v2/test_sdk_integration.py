@@ -207,7 +207,7 @@ async def test_manager_plain_text_remains_a_diagnostic_and_keeps_saved_plan(exec
 
     class PlainTextFinish(ScriptedModel):
         def manager_response(self, input, step, tool):
-            if step == 2:
+            if step >= 2:
                 return self.message("规划已完成。")
             return super().manager_response(input, step, tool)
 
@@ -220,6 +220,57 @@ async def test_manager_plain_text_remains_a_diagnostic_and_keeps_saved_plan(exec
     assert finished["failure"] is not None
     assert any(e["type"] == "manager_closure_rejected" for e in events)
     assert all(e["type"] != "model_output_error" for e in events)
+
+
+async def test_manager_auto_corrects_text_then_finishes_without_repeating_specialists(execution):
+    c, plan = execution
+    c.gaode = Gaode()
+
+    class CorrectedText(ScriptedModel):
+        async def get_response(self, system_instructions, input, *args, **kwargs):
+            if "唯一的 Manager" in system_instructions:
+                settings = kwargs.get("model_settings") or args[0]
+                assert settings.tool_choice == "auto"
+                assert settings.reasoning.effort == "high"
+            return await super().get_response(system_instructions, input, *args, **kwargs)
+
+        def manager_response(self, input, step, tool):
+            if step == 2:
+                return self.message('{"status":"PLAN_READY","summary":"普通JSON不应被接受"}')
+            if step == 3:
+                data = json.loads(input[0]["content"])
+                assert data["manager_tool_feedback"]["code"] == "FINISH_TOOL_REQUIRED"
+                assert data["trip_state"]["best_deliverable"]
+                return self.finish(tool, "PLAN_READY", "通过工具正式交付。")
+            return super().manager_response(input, step, tool)
+
+    set_tracing_disabled(True)
+    model = CorrectedText(c, plan)
+    await TripExecutionController(c, SDKRuntime(c, None, model)).execute()
+    run = c.repository.run(c.task_run_id)
+    assert run["status"] == "COMPLETED"
+    assert run["outcome"]["summary"] == "通过工具正式交付。"
+    assert model.manager_calls == ["research_trip", "create_or_revise_plan", "finish_trip"]
+    assert model.calls["manager"] == 4
+    assert len(c.repository.artifacts(c.trip_id, "plan")) == 1
+
+
+async def test_manager_text_correction_cannot_reset_total_turn_limit(execution):
+    from agents.exceptions import ModelBehaviorError
+    from app.application.planning_workflow import prepare_run_context
+    c, plan = execution
+
+    class OnlyText(ScriptedModel):
+        def manager_response(self, input, step, tool):
+            return self.message("还没调用工具。")
+
+    model = OnlyText(c, plan)
+    runtime = SDKRuntime(c, None, model)
+    runtime.manager_max_turns = 2
+    with pytest.raises(ModelBehaviorError, match="finish_trip"):
+        await runtime.run_manager(TripExecutionController(c, runtime), prepare_run_context(c))
+    assert model.calls["manager"] == 2
+    assert not c.repository.artifacts(c.trip_id, "plan")
 
 
 async def test_final_decision_rejects_unknown_place_then_accepts_corrected_choice(execution):

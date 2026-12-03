@@ -67,6 +67,8 @@ async def test_unlimited_research_and_normal_planning_have_no_hidden_timer(unlim
 
 async def test_token_based_assessment_is_not_limited_to_twenty_five_seconds(unlimited, monkeypatch):
     c, plan = unlimited
+    monkeypatch.setattr(get_settings(), "model_phase_borrowing", False)
+    monkeypatch.setattr(get_settings(), "model_discovery_budget", 18000)
     c.repository.record_model_usage(c.task_run_id, c.lease, 17000, 0, 100000, phase="discovery")
     delays = record_timeouts(monkeypatch)
 
@@ -83,6 +85,8 @@ async def test_token_based_assessment_is_not_limited_to_twenty_five_seconds(unli
 
 async def test_token_based_final_delivery_is_not_limited_to_thirty_seconds(unlimited, monkeypatch):
     c, plan = unlimited
+    monkeypatch.setattr(get_settings(), "model_phase_borrowing", False)
+    monkeypatch.setattr(get_settings(), "model_planning_budget", 27000)
     c.repository.record_model_usage(c.task_run_id, c.lease, 26000, 0, 100000, phase="planning")
     model = LoopingPlanner(c, plan)
     delays = record_timeouts(monkeypatch)

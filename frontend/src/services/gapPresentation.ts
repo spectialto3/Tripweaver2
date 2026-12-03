@@ -32,7 +32,7 @@ export function routineGapReminder(gaps: EvidenceGap[]) {
 
 export function candidateListText(places: { name: string }[], status?: string) {
   if (status === 'NOT_NEEDED') return '不需要'
-  return places.map(place => place.name).join('、') || (status === 'ENOUGH' ? '无已选候选' : '待补充')
+  return places.map(place => place.name).join('、') || (status === 'ENOUGH' || status === 'SUFFICIENT' ? '无已选候选' : '待补充')
 }
 
 /** A warning preserves the submitted requirement; the backend asks for confirmation. */

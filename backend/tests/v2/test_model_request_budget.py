@@ -19,6 +19,11 @@ from tests.v2.test_sdk_integration import ScriptedModel
 
 def configure(monkeypatch, **changes):
     values = {"model_token_budget": 100000, "model_final_reserve": 10000,
+              "model_additional_day_budget": 0, "model_constraint_budget": 0,
+              "model_phase_borrowing": False, "model_manager_reserve": 0,
+              "model_planning_final_output_tokens": 10000, "model_repair_output_tokens": 5000,
+              "model_planning_output_tokens": 10000, "model_assessment_output_tokens": 5000,
+              "model_tool_output_tokens": 3000,
               "model_discovery_budget": 18000, "model_assessment_budget": 10000,
               "model_verification_budget": 25000, "model_planning_budget": 27000,
               "model_repair_budget": 10000, **changes}
@@ -46,7 +51,7 @@ def test_repair_or_quality_fallback_cannot_bypass_its_phase_allowance(execution,
     for override in ("repair", "quality"):
         c.model_phase_override = override
         assert request_phase(c, PLANNING) == override
-        assert request_phase(c, runtime.final_planner.instructions) == override
+        assert request_phase(c, runtime.final_planner.instructions) == override + "_final"
         assert request_phase(c, runtime.verifier.instructions) == "verification"
     c.repository.record_model_usage(c.task_run_id, c.lease, 10000, 0, 100000, phase="repair")
     c.model_phase_override = "repair"
@@ -63,7 +68,7 @@ def test_stage_usage_and_global_reserve_are_independent(execution, monkeypatch):
         admit_request(c, {"input": "候选索引" * 1000}, phase="discovery")
     admitted = admit_request(c, {"input": "已选候选"}, phase="assessment", requested_output=5000)
     assert admitted.phase == "assessment" and admitted.max_output_tokens == 5000
-    assert admitted.remaining_tokens == 83000 and admitted.reserved_tokens == 10000
+    assert admitted.remaining_tokens == 83000 and admitted.reserved_tokens == 30000
 
 
 def test_final_manager_review_is_not_blocked_by_research_assessment_cap(execution, monkeypatch):
@@ -74,7 +79,7 @@ def test_final_manager_review_is_not_blocked_by_research_assessment_cap(executio
     admitted = admit_request(c, "审查修订后的实际行程" * 400, phase="manager", requested_output=1500)
     assert admitted.max_output_tokens == 1500
     assert admitted.remaining_tokens == 66157
-    assert admitted.reserved_tokens == 0
+    assert admitted.reserved_tokens == 10000
 
 
 def test_verification_input_rebuilds_saved_state_instead_of_history(execution):
@@ -99,16 +104,22 @@ def test_verification_input_rebuilds_saved_state_instead_of_history(execution):
 
 def test_final_delivery_and_validation_repair_do_not_inherit_tool_reasoning(execution, monkeypatch):
     configure(monkeypatch)
-    monkeypatch.setattr(get_settings(), "model_tool_reasoning_effort", "high")
+    monkeypatch.setattr(get_settings(), "model_tool_reasoning_effort", "max")
+    monkeypatch.setattr(get_settings(), "model_assessment_reasoning_effort", "high")
+    monkeypatch.setattr(get_settings(), "model_planning_final_reasoning_effort", "high")
+    monkeypatch.setattr(get_settings(), "model_fact_review_reasoning_effort", "low")
+    monkeypatch.setattr(get_settings(), "model_repair_reasoning_effort", "high")
+    monkeypatch.setattr(get_settings(), "model_repair_output_tokens", 12000)
+    monkeypatch.setattr(get_settings(), "model_repair_budget", 20000)
     c, plan = execution
     runtime = SDKRuntime(c, None, ScriptedModel(c, plan))
-    assert runtime.assessor.model_settings.reasoning.effort == "none"
-    assert runtime.final_planner.model_settings.reasoning.effort == "none"
-    assert runtime.fact_reviewer.model_settings.reasoning.effort == "none"
+    assert runtime.assessor.model_settings.reasoning.effort == "high"
+    assert runtime.final_planner.model_settings.reasoning.effort == "high"
+    assert runtime.fact_reviewer.model_settings.reasoning.effort == "low"
     c.model_phase_override = "repair"
     provider = ProviderModel(ScriptedModel(c, plan), context=c)
     args, kwargs = provider.admit([PLANNING, "具体失败交通边", runtime.final_planner.model_settings, [], None], {})
-    assert args[2].max_tokens <= 5000 and args[2].reasoning.effort == "none"
+    assert args[2].max_tokens == 12000 and args[2].reasoning.effort == "high"
 
 
 async def test_fact_review_executes_and_persists_tool_before_sdk_turn_limit(execution):

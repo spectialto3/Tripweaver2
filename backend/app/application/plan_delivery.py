@@ -69,6 +69,8 @@ def _itinerary_preview(plan: PlanDraft) -> list[dict]:
             "title": activity.title[:100],
             "start": local_time(activity.start),
             "end": local_time(activity.end),
+            "alternative_place_id": activity.alternative_place_id,
+            "alternative_reason": activity.alternative_reason,
         } for activity in day.activities[:5]]
         routes = [{
             "from": route.from_activity_id,

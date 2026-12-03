@@ -74,7 +74,7 @@ async def test_assessment_sends_independent_reasoning_setting_on_the_wire(execut
     monkeypatch.setattr(get_settings(), "model_tool_reasoning_effort", "high")
     class Assessor(ScriptedModel):
         async def get_response(self, system_instructions, input, model_settings, *args, **kwargs):
-            assert model_settings.reasoning.effort == "none"
+            assert model_settings.reasoning.effort == get_settings().model_assessment_reasoning_effort
             return ModelResponse(output=[self.message(decision(c).model_dump_json())],
                                  usage=Usage(requests=1, input_tokens=10, output_tokens=10), response_id=None)
     runtime = SDKRuntime(c, None, Assessor(c, plan))
@@ -89,7 +89,7 @@ async def test_final_delivery_sends_independent_reasoning_setting_on_the_wire(ex
     class FinalProbe(LoopingPlanner):
         async def get_response(self, system_instructions, input, model_settings, *args, **kwargs):
             if "当前为最终交付阶段" in system_instructions:
-                assert model_settings.reasoning.effort == "none"
+                assert model_settings.reasoning.effort == get_settings().model_planning_final_reasoning_effort
             return await super().get_response(system_instructions, input, model_settings, *args, **kwargs)
     model = FinalProbe(c, plan)
     runtime = SDKRuntime(c, None, model)

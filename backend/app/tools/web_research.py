@@ -104,6 +104,9 @@ async def extract_source(c, url):
     cached = cached_source(c, canonical)
     if cached:
         return cached
+    failed = failed_source(c, canonical)
+    if failed:
+        return failed
     result = await web_adapter(c).extract(canonical)
     if result.status != "OK":
         record_extraction_failure(c, canonical, result)
@@ -143,6 +146,22 @@ def cached_source(c, canonical):
                 continue
             if receipt.status == "OK" and receipt.expires_at > utcnow():
                 return {"status": "OK", **data, "cache_hit": True}
+    return None
+
+
+def failed_source(c, canonical):
+    """Do not pay to re-read a failed URL in the same run.
+
+    This is a run-scoped negative cache, not evidence and not a permanent ban.
+    A new run may retry; a successful fresh cached body always takes priority.
+    """
+    for row in reversed(c.projection.observations()):
+        payload = row["payload"]
+        if (row.get("run_id") == c.task_run_id and payload.get("operation") == "web_extract"
+                and (payload.get("data") or {}).get("url") == canonical and payload.get("status") != "OK"):
+            return {"status": "UNKNOWN", "url": canonical, "cache_hit": True,
+                    "provider_code": "SOURCE_READ_ALREADY_FAILED", "previous_provider_code": payload.get("provider_code"),
+                    "error": "本次已读取该URL但未取得正文；请换可信页面，不要重复请求。"}
     return None
 
 
@@ -198,14 +217,17 @@ async def read_source_pages_impl(c, source_urls, place_id=None, *, complete_only
     if complete_only:
         cached = {url: page if page and not page.get("content_truncated", False) else None for url, page in cached.items()}
     pages = [page_view(c, page, place_id) for page in cached.values() if page]
-    pending = [url for url in urls if not cached[url]]
+    failed = [failure for url in urls if not cached[url] and (failure := failed_source(c, url))]
+    failed_urls = {failure["url"] for failure in failed}
+    pending = [url for url in urls if not cached[url] and url not in failed_urls]
     if not pending:
-        return bound_model_result({"status": "OK", "pages": pages, "error": None, "evidence_status": "UNKNOWN", "budgets": c.budget_state()})
+        return bound_model_result({"status": "OK" if pages else "UNKNOWN", "pages": pages, "failed_pages": failed,
+            "error": None, "evidence_status": "UNKNOWN", "budgets": c.budget_state()})
     result = await web_adapter(c).extract(pending)
     if result.status != "OK":
         for url in pending:
             record_extraction_failure(c, url, result)
-        return bound_model_result({"status": "OK" if pages else "UNKNOWN", "pages": pages, "error": result.error,
+        return bound_model_result({"status": "OK" if pages else "UNKNOWN", "pages": pages, "failed_pages": failed, "error": result.error,
                 "provider_code": result.provider_code, "evidence_status": "UNKNOWN"})
     received = set()
     for row in (result.data or {}).get("results", []):
@@ -221,5 +243,5 @@ async def read_source_pages_impl(c, source_urls, place_id=None, *, complete_only
         pages.append(page_view(c, data, place_id))
     for url in set(pending) - received:
         record_extraction_failure(c, url, result, "服务未返回该页面正文，请改用其他可信URL")
-    return bound_model_result({"status": "OK" if pages else "UNKNOWN", "pages": pages, "error": result.error,
+    return bound_model_result({"status": "OK" if pages else "UNKNOWN", "pages": pages, "failed_pages": failed, "error": result.error,
             "evidence_status": "UNKNOWN", "budgets": c.budget_state()})

@@ -1,5 +1,6 @@
 """Provider wire compatibility without weakening domain validation."""
 from copy import copy, deepcopy
+import json
 import re
 from urllib.parse import urlsplit
 
@@ -13,6 +14,7 @@ from pydantic import TypeAdapter, ValidationError
 
 from ..config import get_settings
 from ..application.model_budget import admit_request, request_phase, phase_remaining, token_estimate, IncompleteModelOutput, ModelRequestBudgetExceeded
+from ..application.budget_policy import effective_token_budget
 
 
 class UsageAwareResponses:
@@ -32,7 +34,7 @@ class UsageAwareResponses:
             usage = getattr(response, "usage", None)
             if usage is not None:
                 c.repository.record_model_usage(c.task_run_id, c.lease, usage.input_tokens, usage.output_tokens,
-                    get_settings().model_token_budget, phase=phase,
+                    effective_token_budget(c), phase=phase,
                     cached_tokens=getattr(getattr(usage, "input_tokens_details", None), "cached_tokens", 0) or 0,
                     reasoning_tokens=getattr(getattr(usage, "output_tokens_details", None), "reasoning_tokens", 0) or 0,
                     enforce_limit=False)
@@ -66,15 +68,35 @@ class UsageAwareClient:
 class ModelConfigurationError(RuntimeError):
     code = "MODEL_REQUEST_INCOMPATIBLE"
 
-    def __init__(self, error):
+    def __init__(self, error, request_settings=None):
         super().__init__("模型拒绝请求格式，请检查模型能力与结构化输出配置")
         body = error.body if isinstance(error.body, dict) else {}
         body = body.get("error", body)
+        body = body if isinstance(body, dict) else {}
         self.diagnostic = {"http_status": error.status_code}
         for key in ("code", "param", "type"):
             value = body.get(key)
             if isinstance(value, str) and re.fullmatch(r"[a-zA-Z0-9_.\[\]-]{1,100}", value):
                 self.diagnostic[key] = value
+        # Provider messages may echo prompts or credentials. Classify locally
+        # instead of persisting the response body or an arbitrary message.
+        message = str(body.get("message", "")).lower()
+        parameters = ("tool_choice", "reasoning.effort", "reasoning", "parallel_tool_calls",
+                      "max_output_tokens", "temperature", "text.format", "response_format", "tools", "model")
+        mentioned = [name for name in parameters if name in message]
+        if mentioned:
+            self.diagnostic["mentioned_parameters"] = mentioned
+        if "required" in message and "tool" in message and any(term in message for term in ("thinking", "reasoning")):
+            reason = "REQUIRED_TOOL_WITH_REASONING"
+        elif "schema" in message:
+            reason = "SCHEMA_REJECTED"
+        elif any(term in message for term in ("unsupported", "not support", "not supported", "unknown parameter")):
+            reason = "UNSUPPORTED_PARAMETER_OR_CAPABILITY"
+        else:
+            reason = "UNCLASSIFIED_BAD_REQUEST"
+        self.diagnostic["reason"] = reason
+        if request_settings:
+            self.diagnostic["request_settings"] = request_settings
 
 
 class ModelBalanceError(RuntimeError):
@@ -194,7 +216,7 @@ class ProviderModel(Model):
         try:
             return await self.inner.get_response(*args, **kwargs)
         except BadRequestError as error:
-            raise ModelConfigurationError(error) from error
+            raise self.configuration_error(error, args, kwargs) from error
         except APIStatusError as error:
             if error.status_code == 402:
                 raise ModelBalanceError() from error
@@ -207,11 +229,35 @@ class ProviderModel(Model):
             async for event in self.inner.stream_response(*args, **kwargs):
                 yield event
         except BadRequestError as error:
-            raise ModelConfigurationError(error) from error
+            raise self.configuration_error(error, args, kwargs) from error
         except APIStatusError as error:
             if error.status_code == 402:
                 raise ModelBalanceError() from error
             raise
+
+    def configuration_error(self, error, args, kwargs):
+        """Record configuration only: no prompts, tool arguments, URLs or keys."""
+        def value(index, name, default=None):
+            return args[index] if len(args) > index else kwargs.get(name, default)
+        settings = value(2, "model_settings")
+        schema = value(4, "output_schema")
+        from ..persistence.repository import digest
+        details = {"tool_choice": getattr(settings, "tool_choice", None) if getattr(settings, "tool_choice", None) in (None, "auto", "required", "none") else "named",
+                   "reasoning_effort": getattr(getattr(settings, "reasoning", None), "effort", None),
+                   "max_output_tokens": getattr(settings, "max_tokens", None),
+                   "parallel_tool_calls": getattr(settings, "parallel_tool_calls", None),
+                   "structured_output": bool(schema and not schema.is_plain_text()),
+                   "tool_schema_hash": digest([{ "name": t.name, "schema": getattr(t, "params_json_schema", {})}
+                                               for t in value(3, "tools", [])])}
+        model_name = getattr(self.inner, "model", None)
+        if isinstance(model_name, str) and re.fullmatch(r"[a-zA-Z0-9_.:-]{1,100}", model_name):
+            details["model"] = model_name
+        result = ModelConfigurationError(error, details)
+        if self.context is not None:
+            c = self.context
+            c.repository.telemetry(c.task_run_id, c.lease, "model_request_error", {
+                "phase": getattr(c, "model_phase", None), **result.diagnostic})
+        return result
 
     def admit(self, args, kwargs):
         if self.context is None:
@@ -226,20 +272,55 @@ class ProviderModel(Model):
                               "parameters": getattr(t, "params_json_schema", {})} for t in tools],
                    "output_schema": schema.json_schema() if schema else None}
         settings = copy(value(2, "model_settings"))
-        if phase in ("repair", "quality"):
+        if phase in ("repair", "quality", "repair_final", "quality_final"):
             from openai.types.shared import Reasoning
             settings.reasoning = Reasoning(effort=get_settings().model_repair_reasoning_effort)
-            settings.max_tokens = min(settings.max_tokens or 5000, 5000)
+            settings.max_tokens = get_settings().model_repair_output_tokens
+        if phase in ("planning", "repair", "quality"):
+            # Size the protected final request from the actual current payload.
+            final_request = getattr(self.context, "planning_final_request", None)
+            self.context.planning_delivery_input_tokens = token_estimate(
+                final_request() if final_request else {**request, "tools": []})
+        closing = getattr(self.context, "manager_closing_input", None) if phase == "manager" else None
+        if closing:
+            closure = self.manager_closing_request(request, settings, closing())
+            self.context.manager_closing_reserve = token_estimate(closure[0]) + closure[1].max_tokens + 512
         try:
+            from ..application.model_budget import manager_closure_only
+            if closing and (manager_closure_only(self.context) or getattr(self.context, "manager_closing_only", False)):
+                raise ModelRequestBudgetExceeded(phase)
             admitted = admit_request(self.context, request, phase=phase, requested_output=settings.max_tokens)
+            if (phase in ("discovery", "planning", "repair", "quality") and settings.reasoning
+                    and settings.reasoning.effort in ("high", "max") and admitted.max_output_tokens < 4000):
+                # Yield to the existing assessment/final-delivery path rather
+                # than pay for a tiny request consumed entirely by reasoning.
+                raise ModelRequestBudgetExceeded(phase, estimated_input=admitted.estimated_input,
+                                                remaining=admitted.remaining_tokens)
+            if closing and settings.reasoning and settings.reasoning.effort in ("high", "max") and admitted.max_output_tokens < 4000:
+                raise ModelRequestBudgetExceeded(phase, estimated_input=admitted.estimated_input,
+                                                remaining=admitted.remaining_tokens)
         except ModelRequestBudgetExceeded as error:
-            c = self.context
-            c.repository.telemetry(c.task_run_id, c.lease, "model_admission_refused", {
-                "phase": phase, "estimated_input_tokens": error.estimated_input,
-                "remaining_tokens": error.remaining, "phase_remaining_tokens": phase_remaining(c, phase),
-                "estimated_components": {key: token_estimate(value) for key, value in request.items()},
-                "estimate_kind": "CONSERVATIVE_CHARACTER_ESTIMATE"})
-            raise
+            if closing:
+                # Resource admission narrows the available tools; Manager still
+                # chooses the outcome and writes the closure itself.
+                request, settings = closure
+                phase = "manager_closure"
+                self.context.manager_closing_only = True
+                try:
+                    admitted = admit_request(self.context, request, phase=phase, requested_output=settings.max_tokens)
+                except ModelRequestBudgetExceeded as closing_error:
+                    self.record_refusal(closing_error, request, phase)
+                    raise
+                for index, name, new_value in ((0, "system_instructions", request["instructions"]),
+                                               (1, "input", request["input"]),
+                                               (3, "tools", [tool for tool in tools if tool.name == "finish_trip"])):
+                    if len(args) > index:
+                        args[index] = new_value
+                    else:
+                        kwargs[name] = new_value
+            else:
+                self.record_refusal(error, request, phase)
+                raise
         settings.max_tokens = admitted.max_output_tokens
         if len(args) > 2:
             args[2] = settings
@@ -250,8 +331,47 @@ class ProviderModel(Model):
         c.repository.telemetry(c.task_run_id, c.lease, "model_admission", {
             "phase": phase, "estimated_input_tokens": admitted.estimated_input,
             "max_output_tokens": admitted.max_output_tokens, "remaining_tokens": admitted.remaining_tokens,
-            "reserved_tokens": admitted.reserved_tokens, "estimate_kind": "CONSERVATIVE_CHARACTER_ESTIMATE"})
+            "reserved_tokens": admitted.reserved_tokens, "borrowed_tokens": admitted.borrowed_tokens,
+            "estimate_kind": "CONSERVATIVE_CHARACTER_ESTIMATE"})
         return args, kwargs
+
+    def record_refusal(self, error, request, phase):
+        c = self.context
+        c.repository.telemetry(c.task_run_id, c.lease, "model_admission_refused", {
+            "phase": phase, "estimated_input_tokens": error.estimated_input,
+            "remaining_tokens": error.remaining, "phase_remaining_tokens": phase_remaining(c, phase),
+            "estimated_components": {key: token_estimate(value) for key, value in request.items()},
+            "estimate_kind": "CONSERVATIVE_CHARACTER_ESTIMATE"})
+
+    @staticmethod
+    def manager_closing_request(request, settings, state):
+        from openai.types.shared import Reasoning
+        config = get_settings()
+        settings = copy(settings)
+        settings.tool_choice = "auto"
+        settings.reasoning = Reasoning(effort=config.model_manager_closing_reasoning_effort)
+        settings.max_tokens = config.model_manager_closing_output_tokens
+        # The input is a deliberate fresh snapshot. Keep only format-error
+        # feedback from the latest tool exchange, never the full draft history.
+        feedback = []
+        for row in request["input"] if isinstance(request["input"], list) else []:
+            if not isinstance(row, dict) or row.get("type") != "function_call_output":
+                continue
+            try:
+                item = json.loads(row.get("output", ""))
+            except (TypeError, ValueError):
+                continue
+            if isinstance(item, dict) and (item.get("status") == "FINISH_REJECTED"
+                    or item.get("provider_code") == "INVALID_TOOL_ARGUMENTS"):
+                feedback.append(item)
+        if feedback:
+            state = {**state, "latest_tool_feedback": feedback[-2:]}
+        value = {"instructions": request["instructions"] +
+                 "\n当前进入收尾预留，只能调用 finish_trip。根据已保存的实际状态选择结果，不再研究、编排或重复检查。",
+                 "input": [{"role": "user", "content": json.dumps(state, ensure_ascii=False, default=str)}],
+                 "tools": [item for item in request["tools"] if item["name"] == "finish_trip"],
+                 "output_schema": None}
+        return value, settings
 
     def get_retry_advice(self, request):
         return self.inner.get_retry_advice(request)

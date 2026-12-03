@@ -8,7 +8,6 @@ import argparse
 import asyncio
 import json
 from pathlib import Path
-import time
 
 from app.contracts.trips import ACTIVE, CreateTrip, TripMessage, TripRequirements
 from app.db.database import engine
@@ -31,13 +30,18 @@ async def evaluate(args):
     repo = Repository(engine)
     results = []
     async def wait(run_id):
-        until = time.monotonic() + 240
-        while time.monotonic() < until:
-            run = repo.run(run_id)
-            if run["status"] not in ACTIVE:
-                return run
+        run = repo.run(run_id)
+        while run["status"] in ACTIVE:
             await asyncio.sleep(1)
-        return repo.run(run_id)
+            run = repo.run(run_id)
+        return run
+
+    def delivered(run):
+        if run["status"] != "COMPLETED" or not run["artifact_id"]:
+            return None
+        artifact = repo.artifact(run["artifact_id"], run["trip_id"], "plan")
+        return artifact["payload"] if artifact["run_id"] == run["id"] else None
+
     for case in cases:
         if case["scenario"] == "tool_failure":
             results.append({"case_id": case["id"], "scenario": case["scenario"], "status": "NOT_EVALUATED",
@@ -49,18 +53,19 @@ async def evaluate(args):
         await enqueue(run["id"])
         result = await wait(run["id"])
         initial_status = result["status"]
-        base = repo.versions(trip["id"])[-1]["payload"] if initial_status == "COMPLETED" else None
+        base = delivered(result)
         if case.get("followup") and initial_status == "COMPLETED":
             next_run = repo.message(trip["id"], args.user_id, TripMessage(content=case["followup"]))
             await enqueue(next_run["id"])
             result = await wait(next_run["id"])
-        versions = [v for v in repo.versions(trip["id"]) if v["run_id"] == result["id"]]
+        level = (result.get("workflow_state") or {}).get("delivery_level")
         reports = [a["payload"] for a in repo.artifacts(trip["id"], "research") if a["run_id"] == result["id"]]
-        quality = audit_result(result["status"], result["requirements"], versions[-1]["payload"] if versions else None,
+        quality = audit_result(result["status"], result["requirements"], delivered(result),
                                reports, [o["payload"] for o in repo.observations(trip["id"])],
                                base=base, preserve_dates=[str(req.start_date)] if case.get("followup") else [])
         results.append({"case_id": case["id"], "scenario": case["scenario"], "trip_id": trip["id"],
                         "run_id": result["id"], "initial_status": initial_status, "status": result["status"],
+                        "delivery_level": level, "schedule_delivered": delivered(result) is not None,
                         "accepted": result["status"] in case["acceptable_statuses"] and quality["passed"],
                         "quality": quality, "counters": result["counters"], "error": result["error"]})
         Path(args.output).write_text(json.dumps(results, ensure_ascii=False, indent=2), encoding="utf-8")

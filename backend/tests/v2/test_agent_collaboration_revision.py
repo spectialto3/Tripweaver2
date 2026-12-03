@@ -10,6 +10,7 @@ from agents import Runner
 from app.agents.v2.context_views import snapshot_filter
 from app.agents.v2.runtime import SDKRuntime, ResearchHooks, VerificationCollectionEnded
 from app.application.execution import TripExecutionController
+from app.application.discovery_context import index_places
 from app.application.plan_assembler import assemble_plan
 from app.application.route_acquisition import RouteComparison, compare_candidate_routes
 from app.application.verification_targets import unresolved_targets
@@ -95,7 +96,7 @@ async def test_forced_assessment_keeps_delegation_and_all_unselected_coordinates
     await runtime.assess()
     data = json.loads(run.call_args.args[1])
     assert data["task"]["questions"] == ["只补西湖附近午餐"]
-    index = data["research_state"]["available_index"]
+    index = index_places(data["research_state"]["available_index"])
     assert {p["id"] for p in index} >= {p.id for p in extra}
     assert all("longitude" in p and "latitude" in p for p in index)
 
@@ -231,4 +232,6 @@ def test_fact_only_refinement_does_not_require_another_planning_budget(execution
     monkeypatch.setattr(get_settings(), "tavily_api_key", "offline-placeholder")
     c.repository.record_model_usage(c.task_run_id, c.lease, get_settings().model_repair_budget, 0, 100000, phase="repair")
     assert controller.refinement_rejection("research", ["只核实 p0 的费用"], purpose="verify") is None
+    assert controller.refinement_rejection("planning", ["重新编排"]) is None
+    monkeypatch.setattr(get_settings(), "model_phase_borrowing", False)
     assert "额度不足" in controller.refinement_rejection("planning", ["重新编排"])

@@ -155,3 +155,19 @@ def test_published_result_retains_version_when_listed_as_a_saved_draft(client, e
     rows = client.get(f"/api/v2/trips/{c.trip_id}/drafts").json()
     assert rows[0]["artifact_id"] == artifact["id"]
     assert rows[0]["version"] == 1 and rows[0]["verdict"] == "PASS"
+
+def test_rejected_rework_is_previewable_and_keeps_preferred_draft(client, execution):
+    from app.contracts.agent_io import PlanningDecision
+    c, plan = execution
+    original = c.repository.save_artifact(c.task_run_id, c.lease, "plan", "initial", plan.model_dump(mode="json"))
+    c.repository.update_workflow(c.task_run_id, c.lease, best_deliverable={"artifact_id": original["id"]})
+    attempt = {"decision": PlanningDecision(title="返工", days=plan.days).model_dump(mode="json"),
+               "issues": [{"code": "UNKNOWN_PRIMARY_PLACE", "message": "地点不在候选池"}]}
+    rejected = c.repository.save_artifact(c.task_run_id, c.lease, "planning_attempt", "invalid", attempt)
+    path = f"/api/v2/trips/{c.trip_id}/drafts"
+    newest, best = client.get(path).json()
+    assert best["preferred"] and not newest["preferred"]
+    detail = client.get(f"{path}/{rejected['id']}").json()
+    assert detail["plan"] is None and detail["kind"] == "planning_attempt"
+    assert detail["issues"] == attempt["issues"]
+    assert detail["preview_days"][0]["activities"][0]["title"] == plan.days[0].activities[0].title

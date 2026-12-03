@@ -5,7 +5,6 @@ import asyncio
 from datetime import timedelta
 from itertools import combinations
 import math
-from zoneinfo import ZoneInfo
 from datetime import date
 from typing import Literal
 
@@ -14,6 +13,7 @@ from ..domain.coverage_policy import CoveragePolicy
 from ..domain.evidence_requirements import FactCodec
 from ..domain.research import place_role
 from ..domain.geography import distance_meters
+from ..domain.transfer_time import transfer_minutes
 from ..persistence.repository import BudgetExceeded, Conflict, digest
 
 
@@ -60,12 +60,12 @@ async def compare_candidate_routes(context, requests, allowed_ids):
 
     async def compare(request):
         entity = f"{request.from_place_id}:{request.to_place_id}:{request.mode}"
-        proof = _route_proof(c, entity, request.on)
+        proof = find_route_proof(c, entity, request.on)
         reason = "NOT_CONFIRMED"
         key = f"{entity}:{request.on}"
         if proof is None and key in reserved:
             async with locks.setdefault(entity, asyncio.Lock()):
-                if _route_proof(c, entity, request.on) is None:
+                if find_route_proof(c, entity, request.on) is None:
                     async with slots:
                         try:
                             await route_impl(c, request.from_place_id, request.to_place_id, request.mode)
@@ -73,14 +73,15 @@ async def compare_candidate_routes(context, requests, allowed_ids):
                             raise
                         except Exception:
                             reason = "PROVIDER_UNAVAILABLE"
-            proof = _route_proof(c, entity, request.on)
+            proof = find_route_proof(c, entity, request.on)
         elif proof is None:
             reason = "ALREADY_ATTEMPTED" if key in attempted else "RESERVED_FOR_DELIVERY"
         row = {"from": request.from_place_id, "to": request.to_place_id,
                "mode": request.mode, "date": str(request.on)}
         if proof:
             fact, value = proof
-            row.update(status="VERIFIED", minutes=round(value["duration_minutes"], 1), evidence_id=fact.id)
+            row.update(status="VERIFIED", minutes=math.ceil(value["duration_minutes"]),
+                       min_gap_minutes=transfer_minutes(value["duration_minutes"]), evidence_id=fact.id)
         else:
             row.update(status="UNKNOWN", reason=reason)
         return row
@@ -88,7 +89,7 @@ async def compare_candidate_routes(context, requests, allowed_ids):
     for request in requests:
         entity = f"{request.from_place_id}:{request.to_place_id}:{request.mode}"
         key = f"{entity}:{request.on}"
-        if (not _route_proof(c, entity, request.on) and key not in attempted
+        if (not find_route_proof(c, entity, request.on) and key not in attempted
                 and len(reserved) < lookups and c.gaode is not None
                 and c.budget_state()["model_remaining_tokens"] > 0):
             reserved.append(key)
@@ -127,9 +128,12 @@ def required_edges(plan):
     return result
 
 
-def _route_proof(c, entity, on):
+def find_route_proof(c, entity, on, evidence_ids=None):
+    """Read a real route proof, optionally restricted to Planning's references."""
     supported = []
     for fact in c.evidence().values():
+        if evidence_ids is not None and fact.id not in evidence_ids:
+            continue
         if fact.field != "route" or fact.entity_id != entity or not fact.fresh(utcnow()):
             continue
         try:
@@ -165,58 +169,6 @@ def _can_query_walking(c, transit_receipt, policy):
     return math.isfinite(distance) and 0 <= distance <= 1500
 
 
-def _editable_activities(c, plan):
-    """A local revision must not silently move an unrelated activity."""
-    state = c.repository.workflow_state(c.task_run_id)
-    intent = state.get("revision_intent") or {}
-    focused = set(intent.get("target_activity_ids", []))
-    if focused and intent.get("target_start_time"):
-        return set()
-    changed = {str(day) for day in plan.changed_dates}
-    return {a.id for day in plan.days for a in day.activities
-            if str(day.date) in changed and (not focused or a.id in focused)}
-
-
-def _fit_connections(c, plan):
-    """Shift only authorized activities; never shorten visits or invent speed."""
-    editable = _editable_activities(c, plan)
-    zone = ZoneInfo(plan.requirements.timezone)
-    end = CoveragePolicy.from_requirements(plan.requirements).daily_end
-    by_id = {a.id: (day, a) for day in plan.days for a in day.activities}
-    edges = {(r.from_activity_id, r.to_activity_id): r for day in plan.days for r in day.routes}
-    shifted = {}
-    for day, left, right in required_edges(plan):
-        route = edges.get((left.id, right.id))
-        if not route or not left.end.tzinfo or not right.start.tzinfo or right.id not in editable:
-            continue
-        required_start = left.end + timedelta(minutes=route.duration_minutes + max(15, route.buffer_minutes))
-        if right.start >= required_start:
-            continue
-        target_day = by_id[right.id][0]
-        duration = right.end - right.start
-        proposed_end = required_start + duration
-        # A global repair may not roll a visit into tomorrow or outside the
-        # user's confirmed daily window. The independent validator reports it.
-        if (required_start.astimezone(zone).date() != target_day.date
-                or proposed_end.astimezone(zone).date() != target_day.date
-                or proposed_end.astimezone(zone).time() > end):
-            continue
-        right.start, right.end = required_start, proposed_end
-        shifted[right.id] = proposed_end
-    # A supplied departure is only a reference time, not a verified timetable.
-    # Moving its origin activity must not leave a departure before that visit
-    # ends. Clear the stale reference only on dates this repair may change.
-    changed = set(plan.changed_dates)
-    for day in plan.days:
-        if day.date not in changed:
-            continue
-        for route in day.routes:
-            end = shifted.get(route.from_activity_id)
-            if (end and route.departure_at and route.departure_at.tzinfo
-                    and route.departure_at < end):
-                route.departure_at = None
-
-
 async def enrich_plan_routes(c, plan: PlanDraft) -> PlanDraft:
     """Return a copy with real required routes, or explicit unresolved edges.
 
@@ -232,6 +184,7 @@ async def enrich_plan_routes(c, plan: PlanDraft) -> PlanDraft:
     slots = asyncio.Semaphore(3)
     query_locks = {}
     failures = []
+    mode_corrections = []
     acquired = 0
     required = required_edges(plan)
     intent = c.repository.workflow_state(c.task_run_id).get("revision_intent") or {}
@@ -247,11 +200,25 @@ async def enrich_plan_routes(c, plan: PlanDraft) -> PlanDraft:
             failures.append({"from": left.place_id, "to": right.place_id, "code": "DUPLICATE_ROUTE_LEGS"})
             return
         leg = existing[0] if existing else None
-        mode = leg.mode if leg and policy.allows_mode(leg.mode) else plan.requirements.transportation
+        if leg and not policy.allows_mode(leg.mode):
+            # Keep the invalid declaration for independent validation. Acquiring
+            # a different legal mode must not hide a violation from Manager.
+            failures.append({"from": left.place_id, "to": right.place_id, "code": "DISALLOWED_ROUTE_MODE"})
+            return
+        mode = leg.mode if leg else plan.requirements.transportation
+        if (leg and mode != plan.requirements.transportation
+                and not find_route_proof(c, f"{left.place_id}:{right.place_id}:{mode}", day.date, leg.evidence_ids)
+                and not (scoped_revision and day.date not in changed_dates)):
+            # A speculative walking leg cannot override the confirmed travel
+            # policy. Planning can select walking by citing a comparison proof.
+            mode_corrections.append({"from": left.place_id, "to": right.place_id,
+                                     "requested_mode": mode, "queried_mode": plan.requirements.transportation,
+                                     "code": "UNSUPPORTED_ROUTE_MODE"})
+            mode = plan.requirements.transportation
         entity = f"{left.place_id}:{right.place_id}:{mode}"
         key = (left.place_id, right.place_id, mode)
         async with query_locks.setdefault(key, asyncio.Lock()):
-            proof = _route_proof(c, entity, day.date)
+            proof = find_route_proof(c, entity, day.date)
             if scoped_revision and day.date not in changed_dates:
                 # Refreshing even an evidence ID changes this day. A local
                 # revision must preserve undeclared dates byte for byte.
@@ -276,16 +243,16 @@ async def enrich_plan_routes(c, plan: PlanDraft) -> PlanDraft:
                 try:
                     async with slots:
                         output = await route_impl(c, left.place_id, right.place_id, mode)
-                    proof = _route_proof(c, entity, day.date)
+                    proof = find_route_proof(c, entity, day.date)
                     if proof is None and mode == "transit" and _can_query_walking(c, output, policy):
                         walking_key = (left.place_id, right.place_id, "walking")
                         walking_entity = f"{left.place_id}:{right.place_id}:walking"
                         async with query_locks.setdefault(walking_key, asyncio.Lock()):
-                            proof = _route_proof(c, walking_entity, day.date)
+                            proof = find_route_proof(c, walking_entity, day.date)
                             if proof is None:
                                 async with slots:
                                     output = await route_impl(c, left.place_id, right.place_id, "walking")
-                                proof = _route_proof(c, walking_entity, day.date)
+                                proof = find_route_proof(c, walking_entity, day.date)
                         if proof is not None:
                             mode = "walking"
                     if proof is None:
@@ -318,7 +285,10 @@ async def enrich_plan_routes(c, plan: PlanDraft) -> PlanDraft:
             acquired += 1
 
     await asyncio.gather(*(edge(day, left, right) for day, left, right in required))
-    _fit_connections(c, plan)
+    # Route acquisition supplies facts only. Planning owns all activity times;
+    # moving one visit here can push lunch outside its window and leave later
+    # visits behind. Independent validation returns those conflicts to Manager.
     c.repository.telemetry(c.task_run_id, c.lease, "route_acquisition", {
-        "required_edges": len(required), "confirmed_edges": acquired, "unresolved_edges": failures})
+        "required_edges": len(required), "confirmed_edges": acquired, "unresolved_edges": failures,
+        "mode_corrections": mode_corrections})
     return plan

@@ -12,7 +12,7 @@ from ..contracts.trips import ValidationIssue, ValidationReport, Verdict
 
 
 SUGGESTION_EVIDENCE_RULES = frozenset({
-    "opening_hours", "reservation", "reservation_channel",
+    "opening_hours", "reservation", "reservation_channel", "reservation_action",
 })
 
 SUGGESTION_GAP_MESSAGES = frozenset({

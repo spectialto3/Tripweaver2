@@ -139,6 +139,12 @@ test('saved results remain visible regardless of verdict and retain an explicitl
   assert.equal(selectResult(drafts, 'old-published', true), 'new-failed')
   assert.equal(selectResult(drafts, 'deleted', false), 'new-failed')
   assert.equal(selectResult([], 'deleted', false), '')
+  const rework = { ...drafts[0], kind: 'planning_attempt', run_id: 'same' }
+  const best = { ...drafts[1], preferred: true, run_id: 'same' }
+  assert.equal(selectResult([rework, best], '', true), best.artifact_id)
+  assert.equal(selectResult([rework, best], rework.artifact_id, false), rework.artifact_id)
+  assert.equal(selectResult([{ ...rework, run_id: 'next' }, best], '', true), rework.artifact_id)
+  assert.equal(resultStatus(rework).label, '草案需修正')
   assert.equal(resultStatus(drafts[0]).label, '校验未通过')
   assert.equal(resultStatus(drafts[1]).label, '有待确认项')
   assert.equal(resultStatus({ verdict: null, version: null }).label, '尚未校验')

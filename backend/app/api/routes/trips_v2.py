@@ -92,6 +92,8 @@ def plan_version(trip_id: str, version: int, user: User = Depends(get_current_us
     found = next((v for v in repo.versions(trip_id) if v["version"] == version), None)
     if found is None:
         raise NotFound("版本不存在")
+    from ...application.visit_conditions import annotate_saved_plan
+    found = {**found, "payload": annotate_saved_plan(repo, trip_id, found["payload"])}
     return found
 
 
@@ -127,7 +129,8 @@ def get_run(run_id: str, user: User = Depends(get_current_user), repo: Repositor
         if drafts:
             run["artifact_id"] = drafts[-1]["id"]
     if run["artifact_id"]:
-        run["draft"] = repo.artifact(run["artifact_id"], run["trip_id"], "plan")["payload"]
+        from ...application.visit_conditions import annotate_saved_plan
+        run["draft"] = annotate_saved_plan(repo, run["trip_id"], repo.artifact(run["artifact_id"], run["trip_id"], "plan")["payload"])
     from ...persistence.models import ValidationRecord, TaskEvent
     with repo.transaction() as s:
         validations = select(ValidationRecord).where(ValidationRecord.run_id == run_id)
@@ -165,7 +168,7 @@ def get_run(run_id: str, user: User = Depends(get_current_user), repo: Repositor
         required = CoveragePolicy.from_requirements(TripRequirements.model_validate(run["requirements"])).required_categories
         coverage = {item["category"]: item["status"] for item in (run["research"].get("candidate_selection") or {}).get("coverage", [])}
         run["research"]["group_statuses"] = {
-            role: "NOT_NEEDED" if role not in required else (coverage.get(role) if coverage.get(role) in {"ENOUGH", "NEEDS_MORE"} else "NEEDS_MORE")
+            role: "NOT_NEEDED" if role not in required else (coverage.get(role) if coverage.get(role) in {"SUFFICIENT", "ENOUGH", "NEEDS_MORE"} else "NEEDS_MORE")
             for role in groups}
     run["delivery_level"] = (run.get("workflow_state") or {}).get("delivery_level")
     run["quality"] = (run.get("workflow_state") or {}).get("quality")

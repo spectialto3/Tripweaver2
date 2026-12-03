@@ -33,7 +33,8 @@ def build_discovery_context(context, *, max_unselected=None):
         identity = _identity(place, pool["roles"])
         if place.id in choices:
             choice = choices[place.id]
-            selected.append({**identity, "reason": choice["reason"], "usage": choice.get("usage", "visitable_stop")})
+            selected.append({**identity, "reason": choice["reason"], "usage": choice.get("usage", "visitable_stop"),
+                             "entry_kind": choice.get("entry_kind", "unknown")})
         else:
             unselected.append(identity)
     visible = unselected if max_unselected is None else unselected[:max(0, max_unselected)]

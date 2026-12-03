@@ -17,6 +17,13 @@
             <div class="activity-content"><span class="kind">{{ kinds[activity.kind] || '行程安排' }}</span>
               <h4>{{ activity.title }}</h4><p v-if="activity.description">{{ activity.description }}</p>
               <p v-if="activity.costs.length" class="muted">已列费用：{{ listedCostLabel(activity.costs) }}</p>
+              <ul v-if="conditions(activity.place_id, day.date).length" class="entry-conditions">
+                <li v-for="item in conditions(activity.place_id, day.date)" :key="item.field" :class="{ pending: item.status === 'UNKNOWN', action: item.status === 'ACTION_REQUIRED' }">
+                  {{ item.status === 'UNKNOWN' ? '未查清：' : '' }}{{ item.message }}
+                  <a v-for="url in item.source_urls" :key="url" :href="url" target="_blank" rel="noopener noreferrer">来源</a>
+                </li>
+              </ul>
+              <p v-if="activity.alternative_place_id" class="muted">备选：{{ activity.alternative_name || '候选地点' }} · {{ activity.alternative_reason }}。切换前需重新确认路线与时段。</p>
             </div>
           </div>
           <p v-for="leg in day.routes.filter(route => route.from_activity_id === activity.id)" :key="leg.id" class="route">
@@ -62,10 +69,16 @@ const qualityNotes = computed(() => [...new Set([
 ])])
 const time = (value: string) => new Date(value).toLocaleTimeString('zh-CN', { timeZone: props.plan.requirements.timezone || 'Asia/Shanghai', hour: '2-digit', minute: '2-digit' })
 const distance = (meters: number) => (meters / 1000).toFixed(1)
+const conditions = (placeId: string, date: string) => (props.plan.visit_conditions || []).find(row => row.place_id === placeId && row.date === date)?.items || []
 const activityTitle = (id: string) => props.plan.days.flatMap(day => day.activities).find(activity => activity.id === id)?.title || '下一地点'
 </script>
 
 <style scoped>
+.entry-conditions { padding-left:18px; font-size:13px; color:var(--brand-muted); }
+.entry-conditions li { margin:5px 0; }
+.entry-conditions .action { color:#8a5c00; }
+.entry-conditions .pending { color:#806c53; }
+.entry-conditions a { margin-left:8px; }
 .overview {
   display:flex;
   flex-wrap:wrap;

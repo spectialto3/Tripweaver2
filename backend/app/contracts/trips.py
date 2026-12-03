@@ -194,6 +194,8 @@ class CandidateChoice(Contract):
     place_id: str
     reason: str = Field(min_length=1, max_length=500)
     usage: Literal["visitable_stop", "region_anchor"] = "visitable_stop"
+    # Research triage, not verified proof of free entry or no reservation.
+    entry_kind: Literal["controlled_entry", "open_area", "unknown"] = "unknown"
 
 
 class CandidateCoverage(Contract):
@@ -279,6 +281,8 @@ class Activity(Contract):
     evidence_ids: list[str]
     costs: list[CostItem] = Field(default_factory=list)
     stay_nights: int = Field(default=1, ge=1, le=30)
+    alternative_place_id: str | None = Field(default=None, description="仅 kind=activity 可引用另一游览候选作为备选；其他 kind 或无备选时必须为 null。")
+    alternative_reason: str | None = Field(default=None, max_length=500, description="有游览备选时填写切换条件；其他情况为 null。")
 
 
 class RouteLeg(Contract):

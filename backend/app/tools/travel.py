@@ -54,17 +54,23 @@ class RunContext:
         return self._projection
 
     def budget_state(self):
-        from ..application.model_budget import phase_remaining
+        from ..application.model_budget import phase_remaining, phase_target_remaining, remaining_tokens
+        from ..application.budget_policy import policy_for
         run = self.repository.run(self.task_run_id)
         counters = run["counters"]
         settings = get_settings()
+        policy = policy_for(self)
         return {"run_remaining_seconds": visible_seconds(self.remaining_seconds),
                 "run_time_limit_enabled": run["deadline_at"] is not None,
                 "stage_remaining_seconds": round(max(0, self.research_deadline - time.monotonic()), 1) if self.research_deadline else None,
                 "research_phase": self.research_phase,
                 "search_remaining": max(0, settings.poi_query_budget - counters.get("poi_search", 0)),
                 "http_remaining": max(0, settings.amap_http_budget - counters.get("amap_http", 0)),
-                "model_remaining_tokens": max(0, settings.model_token_budget - counters.get("model_input_tokens", 0) - counters.get("model_output_tokens", 0)),
+                "model_token_limit": policy.total_limit,
+                "model_remaining_tokens": remaining_tokens(self),
+                "phase_targets": policy.phase_targets,
+                "phase_borrowing": policy.borrowing,
+                "collection_target_remaining_tokens": phase_target_remaining(self, "discovery"),
                 "collection_remaining_tokens": phase_remaining(self, "discovery"),
                 "research_remaining_tokens": phase_remaining(self, "verification"),
                 "web_remaining": max(0, settings.tavily_call_budget - counters.get("tavily_http", 0))}

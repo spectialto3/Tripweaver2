@@ -7,6 +7,7 @@ from ...contracts.trips import uid
 from ...config import get_settings
 from ...persistence.repository import BudgetExceeded
 from ...application.model_budget import request_phase
+from ...application.budget_policy import effective_token_budget
 
 
 class LocalRunHooks(RunHooks):
@@ -57,7 +58,7 @@ class LocalRunHooks(RunHooks):
         self.context.active_model_phase = getattr(self.context, "agent_phases", {}).get(id(agent))
         self.context.model_phase = request_phase(self.context, system_prompt)
         counters = self.context.repository.run(self.context.task_run_id)["counters"]
-        if counters.get("model_input_tokens", 0) + counters.get("model_output_tokens", 0) >= get_settings().model_token_budget:
+        if counters.get("model_input_tokens", 0) + counters.get("model_output_tokens", 0) >= effective_token_budget(self.context):
             raise BudgetExceeded("模型 token 预算已耗尽")
         key = ("model", agent.name, "response", "")
         span_id = self.start("model", agent, "response")
@@ -74,7 +75,7 @@ class LocalRunHooks(RunHooks):
         if response.usage.requests:
             c = self.context
             c.repository.record_model_usage(c.task_run_id, c.lease, response.usage.input_tokens, response.usage.output_tokens,
-                                            get_settings().model_token_budget, phase=getattr(c, "model_phase", "repair"),
+                                            effective_token_budget(c), phase=getattr(c, "model_phase", "repair"),
                                             cached_tokens=getattr(response.usage.input_tokens_details, "cached_tokens", 0),
                                             reasoning_tokens=getattr(response.usage.output_tokens_details, "reasoning_tokens", 0),
                                             enforce_limit=False)

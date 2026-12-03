@@ -12,12 +12,14 @@ from ..domain.services import PlanDiffService, ValidationEngine
 from ..persistence.models import Artifact, PlanVersion, Trip, ValidationRecord
 from ..persistence.repository import BudgetExceeded, Conflict, NotFound, aware
 from .diagnostics import exception_diagnostics
+from .budget_policy import effective_token_budget
 from .model_budget import (
     IncompleteModelOutput, ModelRequestBudgetExceeded, admit_request, phase_remaining, remaining_tokens, token_estimate,
 )
 from .plan_delivery import PlanDelivery
 from .planning_workflow import prepare_run_context
 from .planning_materials import current_report_ids
+from .manager_context import compact_day, draft_revision, draft_view, report_view, state_revision
 from . import refinement
 
 logger = logging.getLogger(__name__)
@@ -60,7 +62,8 @@ class TripExecutionController:
         base = PlanDraft.model_validate(c.repository.artifact(trip["current_plan_id"], c.trip_id, "plan")["payload"]) if trip["current_plan_id"] else None
         run = c.repository.run(c.task_run_id)
         report = ValidationEngine().validate(plan, c.requirements, reports, c.evidence(), base,
-                                             planning_reference_at=aware(run["started_at"]) if run["started_at"] else None)
+                                             planning_reference_at=aware(run["started_at"]) if run["started_at"] else None,
+                                             user_id=c.user_id)
         return plan, report
 
     def register_draft(self, artifact_id, *, discard_best=False):
@@ -87,23 +90,51 @@ class TripExecutionController:
     def manager_state(self):
         c = self.context
         state = c.repository.workflow_state(c.task_run_id)
-        reports = []
-        for key in current_report_ids(c):
-            report = c.repository.artifact(key, c.trip_id, "research")["payload"]
-            choices = {choice["place_id"]: choice for choice in (report.get("candidate_selection") or {}).get("candidates", [])}
-            reports.append({"report_id": key, "summary": report["summary"][:350],
-                            "candidates": [{**{k: place[k] for k in ("id", "name", "category", "longitude", "latitude")},
-                                            "usage": choices.get(place["id"], {}).get("usage", "visitable_stop"),
-                                            "reason": choices.get(place["id"], {}).get("reason", "")[:240]}
-                                           for place in report["places"]]})
-        return {"reports": reports, "report_history_ids": state.get("report_ids", []), "budgets": c.budget_state(),
-                "latest_plan": self.delivery.present(state.get("latest_plan")),
-                "best_deliverable": self.delivery.present(state.get("best_deliverable")),
-                "refinement": state.get("refinement", {}),
+        reports = [report_view(c.repository.artifact(key, c.trip_id, "research")) for key in current_report_ids(c)]
+        inspections = state.get("manager_inspections", {})
+        from .visit_conditions import context_conditions, verification_pending
+        latest_id = (state.get("latest_plan") or {}).get("artifact_id")
+        latest_plan = PlanDraft.model_validate(c.repository.artifact(latest_id, c.trip_id, "plan")["payload"]) if latest_id else None
+        access = [row for key in current_report_ids(c)
+                  for row in context_conditions(c, c.repository.artifact(key, c.trip_id, "research")["payload"], plan=latest_plan)]
+        pending_access = verification_pending(c, access)
+        drafts = {}
+        for key in ("latest_plan", "best_deliverable"):
+            saved = state.get(key)
+            if saved is None:
+                drafts[key] = None
+            elif key == "best_deliverable" and (drafts.get("latest_plan") or {}).get("artifact_id") == saved["artifact_id"]:
+                drafts[key] = {"artifact_id": saved["artifact_id"], "revision": drafts["latest_plan"]["revision"],
+                               "same_as": "latest_plan"}
+            else:
+                plan = c.repository.artifact(saved["artifact_id"], c.trip_id, "plan")["payload"]
+                drafts[key] = draft_view(saved, plan, inspections.get(saved["artifact_id"]))
+        view = {"reports": reports, "report_history_ids": state.get("report_ids", []), "budgets": c.budget_state(),
+                "visit_conditions": access, "visit_verification_targets": pending_access,
+                **drafts, "refinement": state.get("refinement", {}),
                 "research_recovery": state.get("research_recovery"),
                 "needs_web_verification": needs_web_verification(
-                    c.requirements, c.repository.run(c.task_run_id)["input"], state.get("latest_plan")),
+                    c.requirements, c.repository.run(c.task_run_id)["input"], state.get("latest_plan")) or bool(pending_access),
                 "research_allowed": not state.get("reuse_reports_only", False)}
+        view["revision"] = state_revision(view)
+        reviewed = state.get("manager_trip_inspection", {})
+        view["inspection_progress"] = {
+            "current_revision_reviewed": reviewed.get("revision") == view["revision"],
+            "unchanged_trip_reads": reviewed.get("unchanged_reads", 0) if reviewed.get("revision") == view["revision"] else 0,
+        }
+        return view
+
+    def inspect_trip(self):
+        """A refreshed snapshot already contains the state; return its reference."""
+        c = self.context
+        view = self.manager_state()
+        prior = c.repository.workflow_state(c.task_run_id).get("manager_trip_inspection", {})
+        unchanged = prior.get("revision") == view["revision"]
+        c.repository.update_workflow(c.task_run_id, c.lease, manager_trip_inspection={
+            "revision": view["revision"], "unchanged_reads": prior.get("unchanged_reads", 0) + 1 if unchanged else 0})
+        return {"status": "UNCHANGED" if unchanged else "OK", "revision": view["revision"],
+                "state_reference": "trip_state",
+                "message": "当前状态已在 trip_state 中；没有新资料时，请依据已读检查决定下一步。"}
 
     def inspect_plan(self, artifact_id, day_offset=0, issue_offset=0):
         c = self.context
@@ -113,24 +144,47 @@ class TripExecutionController:
         if snapshot is None or day_offset < 0 or issue_offset < 0:
             return {"status": "REJECTED", "reason": "只能读取当前或保留草案，分页偏移不能为负。"}
         plan = c.repository.artifact(artifact_id, c.trip_id, "plan")["payload"]
+        revision = draft_revision(snapshot, plan)
+        inspections = state.get("manager_inspections", {})
+        inspection = inspections.get(artifact_id, {})
+        if inspection.get("revision") != revision:
+            inspection = {"revision": revision, "pages": {}, "days": {}, "unchanged_reads": 0}
+        page_key = f"{day_offset}:{issue_offset}"
         issues = snapshot["validation"]["issues"] + snapshot["quality"].get("issues", [])
-        return {"artifact_id": artifact_id, "days": plan["days"][day_offset:day_offset + 5],
-                "issues": issues[issue_offset:issue_offset + 20],
+        page = {"day_offset": day_offset, "issue_offset": issue_offset,
                 "next_day_offset": day_offset + 5 if day_offset + 5 < len(plan["days"]) else None,
                 "next_issue_offset": issue_offset + 20 if issue_offset + 20 < len(issues) else None}
+        already_read = page_key in inspection["pages"]
+        if already_read:
+            inspection["unchanged_reads"] += 1
+        else:
+            inspection["pages"] = {**inspection["pages"], page_key: page}
+            inspection["days"] = {**inspection["days"], **{
+                day["date"]: compact_day(day) for day in plan["days"][day_offset:day_offset + 5]}}
+        # Retain only available drafts; historical artifacts remain in storage.
+        ids = {row["artifact_id"] for row in allowed if row}
+        c.repository.update_workflow(c.task_run_id, c.lease, manager_inspections={
+            **{key: value for key, value in inspections.items() if key in ids}, artifact_id: inspection})
+        reference = "trip_state.latest_plan" if (state.get("latest_plan") or {}).get("artifact_id") == artifact_id else "trip_state.best_deliverable"
+        if already_read:
+            return {"status": "UNCHANGED", "artifact_id": artifact_id, "revision": revision,
+                    "state_reference": reference, **page,
+                    "message": "该页已读取且草案与检查未变化；已读日程和检查要点保留在状态中。"}
+        return {"status": "OK", "artifact_id": artifact_id, "revision": revision,
+                "days": plan["days"][day_offset:day_offset + 5],
+                "issues": issues[issue_offset:issue_offset + 20], **page}
 
     def record_refinement(self, action, instructions, artifact_id):
         refinement.complete(self.context, action, instructions, artifact_id)
 
-    def refinement_rejection(self, action, instructions, *, purpose="discover", planning_input=None):
+    def refinement_rejection(self, action, instructions, *, purpose="discover", planning_input=None, final_only=False):
         """Admit a proposal from Manager. Only Manager chooses which tool to call."""
         c = self.context
         state = c.repository.workflow_state(c.task_run_id)
         if action == "research" and state.get("reuse_reports_only"):
             return "用户限定沿用已有资料，本轮不能重新研究。"
         latest = state.get("latest_plan")
-        if action == "research" and purpose == "verify" and not needs_web_verification(
-                c.requirements, c.repository.run(c.task_run_id)["input"], latest):
+        if action == "research" and purpose == "verify" and not self.manager_state()["needs_web_verification"]:
             return "本次没有须网页核验的用户要求或证据冲突。常规营业、预约和价格未知作为出发前提醒。"
         if not latest:
             return None  # Initial exploration and first draft use the normal tool budgets.
@@ -159,12 +213,13 @@ class TripExecutionController:
                         for key in current_report_ids(c)],
             "instructions": instructions,
         }
-        closing_cost = token_estimate(self.manager_state()) + 2500
+        from .model_budget import protected_tokens, output_tokens_for
+        closing_cost = protected_tokens(c, "planning_final")
         planned_cost = 0
         if action == "planning" or purpose == "discover":
             try:
-                admitted = admit_request(c, plan_input, phase="repair",
-                                         requested_output=min(5000, settings.model_planning_output_tokens))
+                admitted = admit_request(c, plan_input, phase="repair_final" if final_only else "repair",
+                                         requested_output=output_tokens_for("repair"))
             except ModelRequestBudgetExceeded:
                 return "规划返工额度不足，请交付已保存的最好版本。"
             planned_cost = admitted.estimated_input + admitted.max_output_tokens
@@ -315,7 +370,7 @@ class TripExecutionController:
                 code, error = "RUN_TIMEOUT", "任务达到运行时间上限，已停止本次执行；已保存的阶段资料可继续查看。"
             elif isinstance(exc, BudgetExceeded):
                 counters = run["counters"]
-                if counters.get("model_input_tokens", 0) + counters.get("model_output_tokens", 0) >= get_settings().model_token_budget:
+                if counters.get("model_input_tokens", 0) + counters.get("model_output_tokens", 0) >= effective_token_budget(c):
                     code, error = "MODEL_TOKEN_BUDGET_EXCEEDED", "模型累计 token 预算已耗尽，已保存阶段资料；请查看具体缺口后继续调整。"
                 elif isinstance(exc, ModelRequestBudgetExceeded):
                     code, error = "MODEL_REQUEST_BUDGET_INSUFFICIENT", "本次模型请求或阶段的 token 余量不足，已保留草案与验证结果。"

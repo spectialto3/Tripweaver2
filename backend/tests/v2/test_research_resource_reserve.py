@@ -22,6 +22,7 @@ async def test_collection_soft_limit_yields_to_real_sdk_assessment_without_abort
     c, plan = execution
     monkeypatch.setattr(get_settings(), "model_token_budget", 100000)
     monkeypatch.setattr(get_settings(), "model_discovery_budget", 20000)
+    monkeypatch.setattr(get_settings(), "model_phase_borrowing", False)
     c.repository.record_model_usage(c.task_run_id, c.lease, used, 0, 100000, phase="discovery")
     phases = []
 

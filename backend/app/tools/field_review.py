@@ -32,6 +32,13 @@ class UnknownField(Contract):
     reason: str = Field(min_length=1, max_length=500)
 
 
+class FieldSubmission(Contract):
+    """Match the tool arguments so SDK-erased validation causes remain explainable."""
+    opening_hours: list[OpeningClaim]
+    reservation_rules: list[ReservationClaim]
+    unknowns: list[UnknownField]
+
+
 @function_tool(failure_error_function=None)
 async def submit_research_fields(ctx: RunContextWrapper[RunContext], opening_hours: list[OpeningClaim],
                                  reservation_rules: list[ReservationClaim], unknowns: list[UnknownField]) -> dict:

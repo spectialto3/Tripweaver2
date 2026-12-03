@@ -52,6 +52,7 @@ async def ensure_verification_bodies(context, task=None):
     pipeline = source_pipeline(context, selected)
     coverage = _body_coverage(context, selected, pipeline, targets)
     urls = []
+    from ..tools.web_research import failed_source
     for place in selected:
         if coverage[place.id]:
             continue
@@ -63,7 +64,7 @@ async def ensure_verification_bodies(context, task=None):
             fields = {target["field"] for target in targets if target["place_id"] == place.id}
             if fields and not any(term in text for field in fields for term in FIELD_TERMS[field]):
                 continue
-            if url and authority(url, get_settings())["trusted"] and any(name in text for name in names):
+            if url and not failed_source(context, url) and authority(url, get_settings())["trusted"] and any(name in text for name in names):
                 if url not in urls:
                     urls.append(url)
                 break

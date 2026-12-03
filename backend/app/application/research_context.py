@@ -161,6 +161,7 @@ def build_research_context(context, *, max_unselected=6, include_sources=True, f
         counts = Counter(f.field for f in current if f.fresh(now))
         usage = next(item.get("usage", "visitable_stop") for item in selection["candidates"] if item["place_id"] == place.id)
         identities.append({**place.model_dump(mode="json"), "reason": reasons[place.id][:240], "usage": usage,
+                           "entry_kind": next(item.get("entry_kind", "unknown") for item in selection["candidates"] if item["place_id"] == place.id),
                            "fact_fields": dict(counts), "poi_identity_verified": bool(counts.get("poi")),
                            "operating_facts_verified": any(counts.get(field) for field in ("opening_hours", "reservation", "cost"))})
         for fact in current:
@@ -273,15 +274,25 @@ def _source_segments(content, names, limit):
     return [{"start": start, "end": end, "text": content[start:end]} for start, end in chosen]
 
 
-def build_verification_input(context, task):
+def build_verification_input(context, task, *, include_bodies=True):
     """Fresh canonical input for each verification turn, with no tool history.
 
     This only projects saved observations. Page segments are bounded views of
     originals, and verification continues to read the complete cached original.
     """
-    state = build_research_context(context, max_unselected=0)
+    full_state = build_research_context(context, max_unselected=0)
     from .verification_targets import unresolved_targets, FIELD_TERMS
     targets = unresolved_targets(context, task)
+    task_data = task.model_dump(mode="json") if hasattr(task, "model_dump") else deepcopy(task)
+    target_ids = {target["place_id"] for target in targets}
+    # Explicit delegation is authoritative. Legacy free-text callers retain
+    # their selected identities, including when no field can be inferred.
+    scoped = bool(task_data.get("targets"))
+    state = {"selected_places": [{key: place[key] for key in ("id", "name", "address", "category", "entry_kind") if key in place}
+                                for place in full_state["selected_places"] if not scoped or place["id"] in target_ids],
+             "source_pipeline": {pid: pipeline for pid, pipeline in full_state.get("source_pipeline", {}).items()
+                                 if not scoped or pid in target_ids},
+             "official_domain_hints": full_state["official_domain_hints"]}
     selected = {place["id"]: place for place in state["selected_places"]}
     canonical_places = context.places()
     roles = context.candidate_pool()["roles"]
@@ -316,7 +327,7 @@ def build_verification_input(context, task):
         content = data.get("content") if isinstance(data.get("content"), str) else ""
         related = set(linked.get(url, set()))
         related.update(pid for pid, names in aliases.items() if any(name in content for name in names))
-        if not related and observation.get("run_id") != context.task_run_id:
+        if not related and (scoped or observation.get("run_id") != context.task_run_id):
             continue
         page = saved.setdefault(url, {"url": url, "source_id": source_id(url),
             "place_ids": sorted(related), "trusted_domain": authority(url, settings)["trusted"],
@@ -343,7 +354,7 @@ def build_verification_input(context, task):
         content = page.pop("_content")
         names = [name for pid in page["place_ids"] for name in aliases.get(pid, [])]
         names += [term for target in targets if target["place_id"] in page["place_ids"] for term in FIELD_TERMS[target["field"]]]
-        segments = _source_segments(content, names, min(per_page, remaining)) if page["body_available"] else []
+        segments = _source_segments(content, names, min(per_page, remaining)) if page["body_available"] and include_bodies else []
         shown = sum(segment["end"] - segment["start"] for segment in segments)
         remaining -= shown
         certification_note = ("供应商返回的正文已截断，需取得完整原文后才能认证。" if page["content_truncated"] else
@@ -353,7 +364,7 @@ def build_verification_input(context, task):
                     message="各segment是同一原文中的独立连续片段；省略区间不能拼接摘录。" + certification_note +
                             "正文和搜索结果均不等于已认证事实。")
     return {"requirements": context.requirements.model_dump(mode="json"),
-            "task": task.model_dump(mode="json") if hasattr(task, "model_dump") else deepcopy(task),
+            "task": {key: value for key, value in task_data.items() if key in {"goal", "questions", "purpose"}},
             "research_state": state, "source_pages": pages, "recent_verification_failures": failures,
             "unresolved_targets": targets,
             "source_body_chars": 6000 - remaining, "source_body_char_limit": 6000,

@@ -41,10 +41,19 @@ export interface Activity {
   id: string; kind: string; place_id: string; title: string; start: string; end: string
   description: string; evidence_ids: string[]
   costs: Cost[]
+  alternative_place_id?: string | null
+  alternative_reason?: string | null
+  alternative_name?: string | null
+}
+export interface VisitCondition {
+  place_id: string; name: string; date: string; entry_kind: 'controlled_entry' | 'open_area' | 'unknown'
+  items: { field: string; status: 'KNOWN' | 'UNKNOWN' | 'ACTION_REQUIRED'; message: string; source_urls: string[]; evidence_ids: string[] }[]
+  verification_fields: string[]
 }
 export interface Plan {
   title: string; requirements: Requirements; report_ids: string[]; missing_facts: string[]
   days: { date: string; activities: Activity[]; routes: RouteLeg[] }[]
+  visit_conditions?: VisitCondition[]
 }
 export interface PlanValidation {
   verdict: string
@@ -52,6 +61,8 @@ export interface PlanValidation {
   issues: { rule: string; verdict: string; message: string }[]
 }
 export interface PlanResultSummary {
+  kind?: 'plan' | 'planning_attempt'
+  preferred?: boolean
   artifact_id: string
   run_id: string
   created_at: string
@@ -61,10 +72,11 @@ export interface PlanResultSummary {
   verdict: string | null
   activity_count: number
 }
-export interface PlanResult extends PlanResultSummary {
-  plan: Plan
-  validations: PlanValidation[]
-}
+export type PlanResult = PlanResultSummary & { validations: PlanValidation[] } & (
+  | { kind?: 'plan'; plan: Plan }
+  | { kind: 'planning_attempt'; plan: null; issues: { code: string; message: string }[]
+      preview_days: { date: string; activities: Pick<Activity, 'title' | 'start' | 'end'>[] }[] }
+)
 export interface Run {
   id: string; status: string; stage: string; error: string | null
   outcome: { summary: string; questions: string[] } | null

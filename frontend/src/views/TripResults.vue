@@ -19,11 +19,11 @@
     </section>
     <div v-if="results.length" class="results-layout">
       <aside class="glass-panel result-list" aria-label="已保存的方案">
-        <div class="list-heading"><h2>方案记录 <span>{{ results.length }}</span></h2><button v-if="!followLatest" class="text-button" @click="showLatest">跟随最新</button></div>
+        <div class="list-heading"><h2>方案记录 <span>{{ results.length }}</span></h2><button v-if="!followLatest" class="text-button" @click="showLatest">自动选择</button></div>
         <p class="list-note">包括初稿、返工稿和已发布版本</p>
         <ol><li v-for="(result, index) in results" :key="result.artifact_id">
           <button class="result-option" :class="{ selected: selectedId === result.artifact_id }" :aria-current="selectedId === result.artifact_id ? 'true' : undefined" @click="chooseResult(result.artifact_id)">
-            <div class="option-top"><span>方案 {{ results.length - index }}</span><span v-if="index === 0" class="latest-label">最新</span></div>
+            <div class="option-top"><span>方案 {{ results.length - index }}</span><span v-if="index === 0" class="latest-label">最新</span><span v-if="result.preferred" class="latest-label">推荐查看</span></div>
             <strong>{{ result.title }}</strong>
             <span class="saved-at">{{ savedAt(result.created_at) }} · {{ result.activity_count }} 个安排</span>
             <div class="option-tags"><a-tag :color="resultStatus(result).color">{{ resultStatus(result).label }}</a-tag><span v-if="result.version !== null" class="version-label">已发布 v{{ result.version }}</span></div>
@@ -32,11 +32,22 @@
       </aside>
       <section class="glass-panel plan-panel" aria-live="polite" :aria-busy="detailLoading">
         <a-alert v-if="detailError" type="warning" :message="detailError" show-icon />
-        <template v-if="current">
+        <template v-if="current?.kind === 'planning_attempt'">
+          <div class="plan-heading"><h2>{{ current.title }}</h2><a-tag color="red">草案需修正</a-tag></div>
+          <p class="review-note conflict">这次编排存在错误。以下为原始时间安排，仅供查看。</p>
+          <ul><li v-for="issue in current.issues" :key="issue.code">{{ issue.message }}</li></ul>
+          <section v-for="day in current.preview_days" :key="day.date">
+            <h3>{{ day.date }}</h3>
+            <ol><li v-for="(activity, index) in day.activities" :key="index">
+              {{ localTime(activity.start) }}–{{ localTime(activity.end) }}　{{ activity.title }}
+            </li></ol>
+          </section>
+        </template>
+        <template v-else-if="current?.plan">
           <div class="plan-heading"><div><p class="eyebrow">保存于 {{ savedAt(current.created_at) }}</p><h2>{{ current.plan.title }}</h2></div>
             <a-tag :color="resultStatus(current).color">{{ resultStatus(current).label }}</a-tag></div>
           <p v-if="current.verdict === 'FAIL'" class="review-note conflict">这份方案已保留，存在需要修正的冲突；可先查看安排，具体问题见下方校验详情。</p>
-          <p v-else-if="current.verdict === 'UNKNOWN'" class="review-note pending">行程已生成，部分资料仍待确认；可先查看安排，待确认内容见下方校验详情。</p>
+          <p v-else-if="current.verdict === 'UNKNOWN'" class="review-note pending">{{ visitStatusText(current.plan) }}</p>
           <p v-else-if="!current.verdict && current.version === null" class="review-note">这是已保存的草案，尚未完成校验。</p>
           <PlanItinerary :plan="current.plan" :validations="current.validations" />
           <footer class="plan-footer"><span>继续规划或提出修改需求</span><router-link :to="`/trips/${tripId}`">返回规划工作台 →</router-link></footer>
@@ -54,6 +65,12 @@ import { useRoute } from 'vue-router'
 import PlanItinerary from '@/components/PlanItinerary.vue'
 import { useTripResults } from '@/composables/useTripResults'
 import { resultStatus } from '@/services/planResults'
+import { visitStatusText } from '@/services/visitConditions'
+
+const clock = new Intl.DateTimeFormat('zh-CN', { timeZone: 'Asia/Shanghai', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
+function localTime(value: string) {
+  return /(?:Z|[+-]\d\d:\d\d)$/i.test(value) ? clock.format(new Date(value)) : value.slice(11, 16)
+}
 
 const route = useRoute()
 const tripId = computed(() => String(route.params.tripId))

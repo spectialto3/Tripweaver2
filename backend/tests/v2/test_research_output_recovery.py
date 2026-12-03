@@ -128,6 +128,7 @@ async def test_failed_correction_restores_partial_selection_without_choosing_new
 async def test_no_correction_budget_returns_a_receipt_instead_of_uncaught_error(execution, monkeypatch):
     c, plan = execution
     monkeypatch.setattr(get_settings(), "model_research_correction_budget", 1000)
+    monkeypatch.setattr(get_settings(), "model_phase_borrowing", False)
     model = BrokenAssessment(c, plan, failures=100)
     await TripExecutionController(c, SDKRuntime(c, None, model)).execute()
     assert c.repository.run(c.task_run_id)["status"] == "PARTIAL"

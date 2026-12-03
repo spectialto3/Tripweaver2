@@ -69,24 +69,39 @@ class Settings(BaseSettings):
     database_url: str = f"sqlite:///{DEFAULT_DB_PATH.as_posix()}"
     redis_url: str = "redis://localhost:6379/0"
     agent_model: str | None = None
-    model_token_budget: int = Field(default=100000, ge=1000, le=1000000)
-    model_discovery_budget: int = Field(default=18000, ge=1000)
-    model_assessment_budget: int = Field(default=10000, ge=1000)
+    # One-day base, with explicit additions instead of the same cap for every trip.
+    model_token_budget: int = Field(default=180000, ge=1000, le=1000000)
+    model_additional_day_budget: int = Field(default=60000, ge=0)
+    model_constraint_budget: int = Field(default=3000, ge=0)
+    model_max_token_budget: int = Field(default=1000000, ge=1000, le=10000000)
+    model_phase_borrowing: bool = True
+    model_discovery_budget: int = Field(default=25000, ge=1000)
+    model_assessment_budget: int = Field(default=14000, ge=1000)
     model_research_correction_budget: int = Field(default=8000, ge=1000)
     model_verification_budget: int = Field(default=40000, ge=1000)
     model_verification_reserve: int = Field(default=16000, ge=1000)
-    model_planning_budget: int = Field(default=27000, ge=1000)
-    model_repair_budget: int = Field(default=10000, ge=1000)
-    model_final_reserve: int = Field(default=10000, ge=1000)
-    model_tool_output_tokens: int = Field(default=3000, ge=512, le=32000)
-    model_assessment_output_tokens: int = Field(default=5000, ge=1024, le=32000)
-    model_planning_output_tokens: int = Field(default=10000, ge=1024, le=64000)
-    model_tool_reasoning_effort: Literal["none", "low", "high", "max"] = "low"
-    model_assessment_reasoning_effort: Literal["none", "low", "high", "max"] = "none"
-    model_planning_final_reasoning_effort: Literal["none", "low", "high", "max"] = "none"
-    model_fact_review_reasoning_effort: Literal["none", "low", "high", "max"] = "none"
-    model_repair_reasoning_effort: Literal["none", "low", "high", "max"] = "none"
-    model_planning_reasoning_effort: Literal["none", "low", "high", "max"] = "low"
+    model_planning_budget: int = Field(default=50000, ge=1000)
+    model_repair_budget: int = Field(default=30000, ge=1000)
+    model_final_reserve: int = Field(default=32000, ge=1000)
+    model_manager_reserve: int = Field(default=12000, ge=1000)
+    model_manager_output_tokens: int = Field(default=12000, ge=512, le=64000)
+    model_manager_closing_output_tokens: int = Field(default=6000, ge=512, le=32000)
+    model_tool_output_tokens: int = Field(default=8000, ge=512, le=32000)
+    model_assessment_output_tokens: int = Field(default=12000, ge=1024, le=32000)
+    model_planning_output_tokens: int = Field(default=32000, ge=1024, le=64000)
+    model_planning_final_output_tokens: int = Field(default=24000, ge=1024, le=64000)
+    model_repair_output_tokens: int = Field(default=24000, ge=1024, le=64000)
+    model_research_correction_output_tokens: int = Field(default=6000, ge=1024, le=32000)
+    model_manager_reasoning_effort: Literal["none", "low", "high", "max"] = "high"
+    model_manager_closing_reasoning_effort: Literal["none", "low", "high", "max"] = "low"
+    model_tool_reasoning_effort: Literal["none", "low", "high", "max"] = "high"
+    # Selection reasoning happens during discovery; final assessment serializes it.
+    model_assessment_reasoning_effort: Literal["none", "low", "high", "max"] = "low"
+    model_planning_final_reasoning_effort: Literal["none", "low", "high", "max"] = "high"
+    model_fact_review_reasoning_effort: Literal["none", "low", "high", "max"] = "low"
+    model_research_correction_reasoning_effort: Literal["none", "low", "high", "max"] = "low"
+    model_repair_reasoning_effort: Literal["none", "low", "high", "max"] = "high"
+    model_planning_reasoning_effort: Literal["none", "low", "high", "max"] = "high"
     enable_quality_rewrite: bool = False
     # Zero disables wall-clock termination; call/token limits remain independent.
     run_timeout_seconds: float = Field(default=0, ge=0, allow_inf_nan=False)

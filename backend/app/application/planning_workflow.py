@@ -79,12 +79,16 @@ def supplement_questions(c, state, issues):
     return [json.dumps(gap, ensure_ascii=False) for gap in gaps] + messages
 
 
+def requests_time_edits(message):
+    return bool(re.search(r"(?:只|仅)(?:调整|修改|修复|改|修)(?:一下)?(?:时段|时间|交通衔接|路线衔接)|修复(?:交通衔接|路线衔接)", message))
+
+
 def research_reuse_intent(message, *, exact_time=False):
     """Negated place changes do not turn a time repair into rediscovery."""
     positive = re.sub(r"(?:不要|无需|不用|不再|不)(?:更换|替换|换|调整|改变|重新(?:选择|挑选|选))[^，。；;\n]{0,12}?(?:地点|景点|餐厅|酒店|候选)", "", message)
     positive = re.sub(r"(?:地点|景点|餐厅|酒店)(?:保持)?不变|保持(?:原有|已有|现有)?(?:地点|景点|餐厅|酒店)", "", positive)
     change_places = bool(re.search(r"更换|替换|换成|换为|改去|换一家|换个|重新(?:选择|挑选|选)|(?:换|新增|增加|移除|删除|取消|另选|调整|改变)(?:地点|景点|餐厅|酒店|候选)|(?:其他|别的)餐厅", positive))
-    timing_only = bool(re.search(r"(?:只|仅)(?:调整|修改|修复|改|修)(?:一下)?(?:时段|时间|交通衔接|路线衔接)|修复(?:交通衔接|路线衔接)", message))
+    timing_only = requests_time_edits(message)
     no_research = bool(re.search(r"(?:不|不要|无需|不用|不再)(?:重新)?(?:研究|搜索|补查|查资料)", message))
     reuse = bool(exact_time or timing_only or no_research or re.search(r"(?:复用|使用)(?:已有|现有|已保存|之前)?研究", message))
     supplement_text = re.sub(r"(?:不|不要|无需|不用|不再)(?:重新)?(?:补查|核实)", "", message)
@@ -158,7 +162,8 @@ def prepare_run_context(c):
         if base and base.requirements == c.requirements and reuse:
             if restore_base_research(c, base):
                 state = c.repository.update_workflow(c.task_run_id, c.lease, report_ids=base.report_ids,
-                                                     reuse_reports_only=reports_only, research_reused=True, phase="READY")
+                                                     reuse_reports_only=reports_only, research_reused=True,
+                                                     time_edits_only=requests_time_edits(run["input"]), phase="READY")
             elif reports_only:
                 return ManagerOutcome(status="PARTIAL", summary="已有研究的范围、候选或地点证据已不满足安全复用条件；已保留原草案，未重新启动研究。",
                                       plan_id=current or draft_id, questions=[])

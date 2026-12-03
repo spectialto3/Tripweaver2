@@ -102,11 +102,14 @@ async def test_routes_are_queried_after_planning_soft_threshold(execution):
 
 
 async def test_global_exhaustion_keeps_missing_edges_unknown_without_api(execution):
+    from app.application.budget_policy import effective_token_budget
+
     c, plan = execution
     without_route_proof(c)
     plan.days[0].routes = []
     c.gaode = Gaode()
-    c.repository.record_model_usage(c.task_run_id, c.lease, 100000, 0, 100000)
+    limit = effective_token_budget(c)
+    c.repository.record_model_usage(c.task_run_id, c.lease, limit, 0, limit)
     enriched = await enrich_plan_routes(c, plan)
     assert c.gaode.calls == [] and enriched.days[0].routes == []
     event = c.repository.events(c.task_run_id)[-1]
@@ -222,19 +225,24 @@ async def test_cancellation_or_lost_lease_never_becomes_unknown(execution):
         await enrich_plan_routes(c, plan)
 
 
-async def test_real_duration_shifts_only_allowed_activities_without_shortening(execution):
+async def test_real_duration_preserves_planning_times_and_reports_conflict(execution):
+    from app.contracts.trips import ResearchReport
+    from app.domain.services import ValidationEngine
+
     c, plan = execution
     plan.changed_dates = [plan.days[0].date]
     activities = plan.days[0].activities
     activities[1].start = activities[0].end + timedelta(minutes=5)
     activities[1].end = activities[1].start + timedelta(hours=1)
-    previous_duration = activities[1].end - activities[1].start
     enriched = await enrich_plan_routes(c, plan)
-    assert enriched.days[0].activities[1].start == activities[0].end + timedelta(minutes=45)
-    assert enriched.days[0].activities[1].end - enriched.days[0].activities[1].start == previous_duration
+    assert enriched.days[0].activities == plan.days[0].activities
+    reports = [ResearchReport.model_validate(c.repository.artifact(key, c.trip_id, "research")["payload"])
+               for key in plan.report_ids]
+    validation = ValidationEngine().validate(enriched, c.requirements, reports, c.evidence())
+    assert any(issue.rule == "schedule" and issue.verdict == "FAIL" for issue in validation.issues)
 
 
-async def test_shifted_activity_clears_its_stale_outgoing_departure_reference(execution):
+async def test_route_acquisition_does_not_reschedule_lunch_or_outgoing_departure(execution):
     c, plan = execution
     plan.changed_dates = [plan.days[0].date]
     activities = plan.days[0].activities
@@ -244,8 +252,8 @@ async def test_shifted_activity_clears_its_stale_outgoing_departure_reference(ex
     outgoing.departure_at = activities[1].end
     original_departure = outgoing.departure_at
     enriched = await enrich_plan_routes(c, plan)
-    assert enriched.days[0].activities[1].end > original_departure
-    assert enriched.days[0].routes[1].departure_at is None
+    assert enriched.days[0].activities == plan.days[0].activities
+    assert enriched.days[0].routes[1].departure_at == original_departure
     assert outgoing.departure_at == original_departure
 
 
@@ -309,7 +317,7 @@ async def test_cross_day_edge_is_acquired_and_stored_on_departure_day(execution)
     assert len(enriched.days[1].routes) == 0
 
 
-async def test_shifted_cross_day_origin_clears_departure_without_changing_next_day(execution):
+async def test_cross_day_acquisition_preserves_both_days_and_departure(execution):
     c, plan = execution
     first = plan.days[0]
     following = first.model_copy(deep=True)
@@ -330,6 +338,46 @@ async def test_shifted_cross_day_origin_clears_departure_without_changing_next_d
     c.gaode = Gaode()
     enriched = await enrich_plan_routes(c, plan)
     actual = next(route for route in enriched.days[0].routes if route.id == "cross")
-    assert enriched.days[0].activities[-1].end > original_end
-    assert actual.departure_at is None
+    assert enriched.days[0].activities == plan.days[0].activities
+    assert actual.departure_at == original_end
     assert enriched.days[1] == following
+
+
+async def test_unproved_walking_mode_cannot_override_confirmed_transit_policy(execution):
+    c, plan = execution
+    plan.days[0].activities = plan.days[0].activities[:2]
+    plan.days[0].routes = plan.days[0].routes[:1]
+    plan.days[0].routes[0].mode = "walking"
+    enriched = await enrich_plan_routes(c, plan)
+    assert enriched.days[0].routes[0].mode == "transit"
+    assert enriched.days[0].routes[0].evidence_ids == ["r0"]
+    assert enriched.days[0].activities == plan.days[0].activities
+    assert c.repository.events(c.task_run_id)[-1]["payload"]["mode_corrections"][0]["code"] == "UNSUPPORTED_ROUTE_MODE"
+
+
+async def test_proved_walking_choice_is_reused_without_changing_schedule(execution):
+    c, plan = execution
+    plan.days[0].activities = plan.days[0].activities[:2]
+    plan.days[0].routes = plan.days[0].routes[:1]
+    proof = c.evidence()["r0"].model_copy(update={"id": "walk", "entity_id": "p0:p1:walking"})
+    c.repository.observe(c.task_run_id, c.lease, "walking-comparison", {"facts": [proof.model_dump(mode="json")]})
+    c.projection.invalidate()
+    plan.days[0].routes[0].mode = "walking"
+    plan.days[0].routes[0].evidence_ids = [proof.id]
+    c.gaode = Gaode()
+    enriched = await enrich_plan_routes(c, plan)
+    assert c.gaode.calls == []
+    assert enriched.days[0].routes[0].mode == "walking"
+    assert enriched.days[0].activities == plan.days[0].activities
+
+
+async def test_disallowed_mode_is_preserved_for_independent_validation(execution):
+    c, plan = execution
+    plan.days[0].activities = plan.days[0].activities[:2]
+    plan.days[0].routes = plan.days[0].routes[:1]
+    plan.days[0].routes[0].mode = "driving"
+    c.gaode = Gaode()
+    enriched = await enrich_plan_routes(c, plan)
+    assert enriched.days[0].routes == plan.days[0].routes
+    assert c.gaode.calls == []
+    assert c.repository.events(c.task_run_id)[-1]["payload"]["unresolved_edges"][0]["code"] == "DISALLOWED_ROUTE_MODE"

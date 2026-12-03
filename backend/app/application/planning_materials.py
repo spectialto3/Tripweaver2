@@ -23,6 +23,8 @@ def visitable_ids(payload):
 def route_context(context, place_ids):
     """Keep current route proofs once, excluding retired candidate combinations."""
     from ..contracts.trips import utcnow
+    from ..domain.evidence_requirements import FactCodec
+    from ..domain.transfer_time import transfer_minutes
     latest = {}
     for fact in context.evidence().values():
         parts = fact.entity_id.split(":")
@@ -35,5 +37,13 @@ def route_context(context, place_ids):
         previous = latest.get(key)
         if previous is None or fact.observed_at > previous.observed_at:
             latest[key] = fact
-    return [{"entity_id": fact.entity_id, "value": fact.value, "evidence_id": fact.id,
-             "applies_on": fact.model_dump(mode="json")["applies_on"]} for fact in latest.values()]
+    options = []
+    for fact in latest.values():
+        row = {"entity_id": fact.entity_id, "value": fact.value, "evidence_id": fact.id,
+               "applies_on": fact.model_dump(mode="json")["applies_on"]}
+        try:
+            row["min_gap_minutes"] = transfer_minutes(FactCodec.decode(fact)["duration_minutes"])
+        except (ValueError, KeyError, TypeError, OverflowError):
+            continue
+        options.append(row)
+    return options
