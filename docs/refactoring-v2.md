@@ -4,7 +4,7 @@
 
 ## 实现边界
 
-默认规划入口已改为 `/api/v2/trips`，前端 `/planner` 和 `/trips/:tripId` 使用新架构。
+规划入口为 `/api/v2/trips`，前端从 `/planner` 创建旅行，通过 `/trips/:tripId` 查看和调整行程。
 
 - Manager、Research、Planning 使用 OpenAI Agents SDK 0.24.0，串行 Agent as Tool，结构化委派和输出。
 - 执行控制层独立于 SDK Loop：生命周期、持久预算、强制校验、事务发布。
@@ -24,8 +24,8 @@
 3. 必要需求缺失先由应用返回具体补充问题，避免为已知缺失字段浪费模型调用。
 4. 增加 `verify_public_fact` 工具：网页搜索的模型陈述不能自行成为 VERIFIED。工具只读取配置允许的 HTTPS 官方域名，匹配原文摘录和结构化值。未配置来源、摘录不匹配或无法表达日期有效性的事实保持 UNKNOWN。
 5. PostgreSQL 生产环境必须使用 Alembic。SQLite 仅作为开发、旧数据兼容与快速测试后端。
-6. 旧社区、账号、地图、轨迹、协同表仍保留。正式发布时原子生成旧 TripHistory 展示副本，并写入 v2_reference；该副本不是 v2 权威方案。
-7. 旧规划和 RAG 调试链路默认关闭；显式设置 ENABLE_LEGACY_PLANNER=true 并安装旧依赖后可以用于对照。
+6. 现有账号和旧数据的表结构继续保留。v2 方案和版本写入 v2 持久层。
+7. v1 规划、社区、协同、轨迹和知识库入口已移除。历史实现可通过 Git 历史查看。
 
 ## 容器启动
 
@@ -47,7 +47,7 @@ Compose 顺序：PostgreSQL/Redis 健康检查 → Alembic migration → API/Wor
 
 ## 本地开发
 
-后端生产基准 Python 3.12；为避免 HelloAgents/RAG 旧依赖污染，应新建环境：
+后端生产基准 Python 3.12；建议使用独立环境：
 
 ```powershell
 python -m venv .venv-v2
@@ -72,7 +72,7 @@ python -m tools.migrate_legacy --source "sqlite:///D:/backup/trip_planner.db" --
 ```
 
 脚本保留用户、轨迹、帖子、邀请和协同记录的原 ID；冲突记录会导致事务回滚，不覆盖新数据。上传文件需要复制到新环境的 uploads 存储。
-旧数据不自动升级为 VERIFIED。旧协同行程仍是可编辑副本；需要继续在新 Agent 中规划时，应创建/进入对应 v2 旅行重新校验。
+如需继续规划历史旅行，请在 v2 中重新提交需求并生成经过当前规则校验的方案。
 
 ## 验证
 
@@ -84,7 +84,6 @@ python -m app.tasks.evaluate_agent --limit 50
 
 pytest 默认运行 tests/v2。测试包含确定性规则、数据库事务、API 所有权、事件重放、取消、预算恢复及真实 SDK Loop 搭配脚本模型的集成测试，不需要付费 API。
 设置 TEST_POSTGRES_URL 和 TEST_REDIS_URL 后，会额外运行真实 PostgreSQL/Redis 的 Worker 发布与恢复检查；未设置时明确跳过。这些测试也已配置到 GitHub Actions 的 Python 3.12 作业中。
-旧 tests/test_*.py 是保留用于比较的旧链路测试；需在安装旧 requirements 后显式指定文件运行。
 
 `tests/evals/scenarios.json` 是 50 项真实 Agent 场景目录。上面的评测命令默认仅检查场景，不调用模型。
 实际评测需要迁移好的 PostgreSQL、Redis、运行中的 Worker、专用已注册账号，以及 API 凭据：

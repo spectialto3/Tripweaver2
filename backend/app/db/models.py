@@ -1,4 +1,8 @@
-"""SQLModel persistence models for user profile, memory and feedback."""
+"""SQLModel models for accounts and retained historical data.
+
+Only ``User`` is used by the v2 API. The remaining tables stay in the schema so
+existing databases and account deletion keep working.
+"""
 
 from __future__ import annotations
 

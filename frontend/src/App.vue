@@ -1,4 +1,4 @@
-﻿<template>
+<template>
   <div id="app-shell">
     <a-layout class="app-layout">
       <a-layout-header v-if="showAppHeader" class="app-header">
@@ -56,9 +56,6 @@ const goRegister = () => router.push('/register')
 
 const logout = () => {
   clearAuthSession()
-  sessionStorage.removeItem('tripPlan')
-  sessionStorage.removeItem('tripPlannerSessionId')
-  sessionStorage.removeItem('tripPlannerUserId')
   router.push('/')
 }
 

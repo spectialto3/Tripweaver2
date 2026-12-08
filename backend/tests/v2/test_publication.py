@@ -4,7 +4,6 @@ from sqlalchemy import select
 from app.application.execution import TripExecutionController
 from app.contracts.trips import Verdict
 from app.db.models import TripHistory
-from app.models.schemas import TripPlan
 from app.persistence.models import ValidationRecord
 from app.persistence.repository import Conflict
 

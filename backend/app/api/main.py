@@ -10,7 +10,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from starlette.responses import Response
 
-from ..config import get_settings, print_config, validate_config
+from ..config import get_settings
 from ..db.database import init_db
 from .routes import auth, trips_v2
 from ..persistence.models import Base
@@ -56,15 +56,10 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# Planning is the only active product surface. Retired feature modules are not
-# imported, so their service dependencies cannot affect core startup.
+# Planning is the only active product surface. Only account and v2 trip routes
+# are mounted; any other path falls through to a 404.
 for router in (auth.router, trips_v2.router):
     app.include_router(router, prefix="/api")
-
-
-@app.post("/api/trip/plan", status_code=410, include_in_schema=False)
-def retired_planner():
-    return JSONResponse(status_code=410, content={"detail": "旧规划入口已停用，请使用 /api/v2/trips"})
 
 
 Path(settings.upload_dir).mkdir(parents=True, exist_ok=True)
@@ -105,7 +100,7 @@ async def startup_event() -> None:
     print("=" * 60)
 
     _install_access_log_filter()
-    logging.getLogger(__name__).info("Database backend=%s; legacy_planner=%s", engine.dialect.name, settings.enable_legacy_planner)
+    logging.getLogger(__name__).info("Database backend=%s", engine.dialect.name)
     if engine.dialect.name == "sqlite":
         # Local compatibility only. Production schema is managed by Alembic.
         init_db()
