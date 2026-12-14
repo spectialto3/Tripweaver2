@@ -14,7 +14,6 @@ from .travel import RunContext
 
 
 def web_adapter(c):
-    from ..adapters.tavily import TavilyAdapter
     if getattr(c, "tavily", None) is None:
         settings = get_settings()
         def attempt_allowed(operation):
@@ -29,14 +28,75 @@ def web_adapter(c):
                 return False
             c.repository.consume(c.task_run_id, c.lease, "tavily_http", settings.tavily_call_budget)
             return True
-        c.tavily = TavilyAdapter(settings.tavily_api_key, timeout=settings.tavily_timeout_seconds,
-                                 search_depth=settings.tavily_search_depth, max_results=settings.tavily_max_results,
-                                 max_content_chars=settings.tavily_max_content_chars, call_budget=settings.tavily_call_budget,
-                                 max_content_bytes=settings.tavily_max_content_bytes,
-                                 max_response_bytes=settings.tavily_max_response_bytes,
-                                 max_queries=settings.tavily_max_queries, max_extract_urls=settings.tavily_max_extract_urls,
-                                 consume_attempt=consume_attempt, attempt_allowed=attempt_allowed)
+        provider = settings.resolved_web_search_provider()
+        if provider == "aliyun_iqs":
+            from ..adapters.aliyun_iqs import AliyunIQSAdapter
+            c.tavily = AliyunIQSAdapter(
+                settings.aliyun_iqs_api_key,
+                base_url=settings.aliyun_iqs_base_url,
+                engine_type=settings.aliyun_iqs_engine_type,
+                readpage_mode=settings.aliyun_iqs_readpage_mode,
+                timeout=settings.aliyun_iqs_timeout_seconds,
+                max_results=settings.tavily_max_results,
+                max_content_chars=settings.tavily_max_content_chars,
+                call_budget=settings.tavily_call_budget,
+                max_content_bytes=settings.tavily_max_content_bytes,
+                max_response_bytes=settings.tavily_max_response_bytes,
+                max_queries=settings.tavily_max_queries,
+                max_extract_urls=settings.tavily_max_extract_urls,
+                default_gov_prefer=getattr(settings, "auto_trust_government_sources", True),
+                consume_attempt=consume_attempt,
+                attempt_allowed=attempt_allowed,
+            )
+        else:
+            from ..adapters.tavily import TavilyAdapter
+            c.tavily = TavilyAdapter(settings.tavily_api_key, timeout=settings.tavily_timeout_seconds,
+                                     search_depth=settings.tavily_search_depth, max_results=settings.tavily_max_results,
+                                     max_content_chars=settings.tavily_max_content_chars, call_budget=settings.tavily_call_budget,
+                                     max_content_bytes=settings.tavily_max_content_bytes,
+                                     max_response_bytes=settings.tavily_max_response_bytes,
+                                     max_queries=settings.tavily_max_queries, max_extract_urls=settings.tavily_max_extract_urls,
+                                     consume_attempt=consume_attempt, attempt_allowed=attempt_allowed)
     return c.tavily
+
+
+def _unread_trusted_urls(c, limit=5):
+    settings = get_settings()
+    urls = []
+    for row in reversed(c.projection.observations()):
+        payload = row["payload"]
+        if payload.get("operation") != "web_search":
+            continue
+        for item in (payload.get("data") or {}).get("results", []):
+            url = public_https_url(item.get("url"))
+            if (url and url not in urls and authority(url, settings)["trusted"]
+                    and not cached_source(c, url) and not failed_source(c, url)):
+                urls.append(url)
+                if len(urls) >= limit:
+                    return urls
+    return urls
+
+
+def _cache_inline_trusted_bodies(c, items, settings):
+    """Persist full trusted bodies already returned by search (e.g. IQS mainText) without extra HTTP calls."""
+    now = utcnow()
+    for item in items:
+        raw = item.get("raw_content")
+        if not isinstance(raw, str) or not raw.strip() or item.get("raw_content_truncated", False):
+            continue
+        url = public_https_url(item.get("url"))
+        if not url or not authority(url, settings)["trusted"] or cached_source(c, url):
+            continue
+        data = {
+            "url": url,
+            "source_id": source_id(url),
+            "content": raw,
+            "method": "iqs_search_maintext",
+            "content_truncated": False,
+            "trusted_domain": True,
+        }
+        page_result = ToolResult(status="OK", source=url, observed_at=now, expires_at=now + timedelta(hours=1), data=data)
+        c.save("web_extract", url, page_result)
 
 
 @function_tool(failure_error_function=None)
@@ -73,23 +133,31 @@ async def search_official_pages(ctx: RunContextWrapper[RunContext], query: str, 
         spent = c.repository.run(c.task_run_id)["counters"].get("tavily_http", 0)
         reserve = min(getattr(settings, "tavily_extract_reserve", 2), max(0, settings.tavily_call_budget - 1))
         if spent < settings.tavily_call_budget and spent >= settings.tavily_call_budget - reserve:
+            c.search_reserve_strikes = getattr(c, "search_reserve_strikes", 0) + 1
+            unread = _unread_trusted_urls(c)
             return {"status": "UNKNOWN", "provider_code": "EXTRACTION_RESERVED", "budgets": c.budget_state(),
-                    "error": "剩余网页额度预留给正文读取，请读取已有可信URL并核验字段，不再扩搜。"}
+                    "unread_trusted_urls": unread,
+                    "error": "剩余网页额度预留给正文读取，请立即改调 read_source_pages 读取已有可信URL，不再继续调用 search_official_pages。"}
+        c.search_reserve_strikes = 0
         result = await web_adapter(c).search(query, include_domains=preferred or None, include_domains_mode=domain_mode)
         if result.data is not None:
             result.data.update(query=query, place_id=place_id, domains=preferred, include_domains_mode=domain_mode)
             for item in result.data.get("results", []):
                 item["operating_topic_relevance"] = operating_topic_relevance(item.get("title"), item.get("content"))
         receipt = c.save("web_search", params, result)
+        if result.status == "OK" and result.data is not None:
+            _cache_inline_trusted_bodies(c, result.data.get("results", []), settings)
     results = []
     for item in (result.data or {}).get("results", []):
         url = public_https_url(item.get("url"))
         if not url:
             continue
         policy = authority(url, get_settings())
+        body_cached = bool(policy["trusted"] and cached_source(c, url))
         results.append({"source_id": source_id(url), "url": url, "title": item.get("title", "")[:200],
                         "snippet": item.get("content", "")[:400], "trusted_domain": policy["trusted"],
                         "authority_reason": policy["reason"],
+                        "body_cached": body_cached,
                         "operating_topic_relevance": item.get("operating_topic_relevance") or operating_topic_relevance(item.get("title"), item.get("content"))})
     return bound_model_result({"status": result.status, "results": results, "error": result.error, "provider_code": result.provider_code,
             "evidence_status": "UNKNOWN", "observation_id": receipt["observation_id"],
@@ -120,7 +188,8 @@ async def extract_source(c, url):
         record_extraction_failure(c, canonical, result, "页面正文为空")
         return {"status": "UNKNOWN", "error": "页面正文为空"}
     data = {"url": canonical, "source_id": source_id(canonical), "content": raw,
-            "method": "tavily_extract", "content_truncated": matches[0].get("content_truncated", False),
+            "method": matches[0].get("method") or "tavily_extract",
+            "content_truncated": matches[0].get("content_truncated", False),
             "trusted_domain": authority(canonical, get_settings())["trusted"]}
     result.data = data
     c.save("web_extract", canonical, result)
@@ -213,11 +282,28 @@ async def read_source_pages_impl(c, source_urls, place_id=None, *, complete_only
     urls = list(dict.fromkeys(public_https_url(raw) for raw in source_urls))
     if None in urls:
         return {"status": "UNKNOWN", "error": "需要公开HTTPS页面"}
+    c.search_reserve_strikes = 0
+    settings = get_settings()
+    skipped_untrusted = []
+    if getattr(c, "verification_collecting", False):
+        trusted_urls = []
+        for url in urls:
+            if authority(url, settings)["trusted"]:
+                trusted_urls.append(url)
+            else:
+                skipped_untrusted.append({"url": url, "provider_code": "SOURCE_REQUIRES_APPROVAL",
+                                          "error": "非官方可信域名不能认证事实，已跳过正文抓取，请仅读取 .gov.cn 或白名单官方域名。"})
+        urls = trusted_urls
+        if not urls:
+            return bound_model_result({"status": "UNKNOWN", "pages": [], "failed_pages": skipped_untrusted,
+                                       "error": "所选页面均为非可信域名，已跳过抓取以节省核验额度。",
+                                       "provider_code": "SOURCE_REQUIRES_APPROVAL", "evidence_status": "UNKNOWN",
+                                       "budgets": c.budget_state()})
     cached = {url: cached_source(c, url) for url in urls}
     if complete_only:
         cached = {url: page if page and not page.get("content_truncated", False) else None for url, page in cached.items()}
     pages = [page_view(c, page, place_id) for page in cached.values() if page]
-    failed = [failure for url in urls if not cached[url] and (failure := failed_source(c, url))]
+    failed = [*skipped_untrusted, *(failure for url in urls if not cached[url] and (failure := failed_source(c, url)))]
     failed_urls = {failure["url"] for failure in failed}
     pending = [url for url in urls if not cached[url] and url not in failed_urls]
     if not pending:
@@ -234,8 +320,9 @@ async def read_source_pages_impl(c, source_urls, place_id=None, *, complete_only
         url = public_https_url(row.get("url"))
         if url not in pending or not isinstance(row.get("raw_content"), str) or not row["raw_content"].strip():
             continue
-        data = {"url": url, "source_id": source_id(url), "content": row["raw_content"], "method": "tavily_extract",
-                "content_truncated": row.get("content_truncated", False), "trusted_domain": authority(url, get_settings())["trusted"]}
+        data = {"url": url, "source_id": source_id(url), "content": row["raw_content"],
+                "method": row.get("method") or "tavily_extract",
+                "content_truncated": row.get("content_truncated", False), "trusted_domain": authority(url, settings)["trusted"]}
         now = utcnow()
         page_result = ToolResult(status="OK", source=url, observed_at=now, expires_at=now + timedelta(hours=1), data=data)
         c.save("web_extract", url, page_result)

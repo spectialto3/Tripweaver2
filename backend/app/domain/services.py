@@ -136,7 +136,9 @@ class ValidationEngine:
                         elif cutoffs and start.time() > next(iter(cutoffs)):
                             add("last_admission", Verdict.FAIL, "活动开始晚于已核实的最后入场时间", [activity.id], sorted(applicable_ids))
                     elif entry_kinds.get(place.id) != "open_area":
-                        add("opening_hours", Verdict.UNKNOWN, "缺少活动当日的营业时间证据", [activity.id])
+                        from .gaps import _explicit_opening_hours_requirement
+                        if activity.kind != "meal" or _explicit_opening_hours_requirement(requirements):
+                            add("opening_hours", Verdict.UNKNOWN, "缺少活动当日的营业时间证据", [activity.id])
                 if place and activity.kind == "activity":
                     rules = [f for f in trusted(list(trusted_facts), "reservation", place.id)
                              if FactCodec.supports_date(f, day.date)]

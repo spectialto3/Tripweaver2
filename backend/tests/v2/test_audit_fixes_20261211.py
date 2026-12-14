@@ -68,9 +68,9 @@ def test_open_area_and_restaurant_prose_missing_facts_do_not_block_suggestion(sa
     assert not any(gap.entity_id == "p0" and gap.critical for gap in resolution.unresolved)
 
     validation = ValidationEngine().validate(plan, req, [report], facts)
-    assert validation.verdict == "UNKNOWN"
+    assert validation.verdict == "PASS"
     assert not any(issue.rule == "research_gap" for issue in validation.issues)
-    assert any(issue.rule == "opening_hours" and issue.activity_ids == ["a1"] for issue in validation.issues)
+    assert not any(issue.rule == "opening_hours" and issue.activity_ids == ["a1"] for issue in validation.issues)
     assert PlanDelivery.is_deliverable(plan, validation)
 
     # Safety invariant 1: an explicit closing fact on open_area still FAILs.

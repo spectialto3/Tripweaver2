@@ -197,8 +197,8 @@ def test_validator_merges_equivalent_unknowns_after_all_checks_and_keeps_failure
     result = ValidationEngine().validate(plan, req, [report], facts)
     unknowns = [issue for issue in result.issues if issue.verdict == "UNKNOWN"]
     assert {(issue.rule, tuple(issue.activity_ids)) for issue in unknowns} == {
-        ("opening_hours", ("a0",)), ("opening_hours", ("a1",)), ("reservation", ("a0",))}
-    assert len(unknowns) == 3
+        ("opening_hours", ("a0",)), ("reservation", ("a0",))}
+    assert len(unknowns) == 2
     assert result.verdict == "FAIL"
     assert any(issue.rule == "schedule" and issue.verdict == "FAIL" for issue in result.issues)
     assert report.missing_facts == ["营业时间和预约规则尚未核实"]

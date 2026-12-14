@@ -202,10 +202,10 @@ def support_cost(value, quote):
     if raw.currency != "CNY" or re.search(r"美元|美金|港元|港币|日元|欧元", quote):
         raise ValueError("币种与人民币费用不匹配")
     amounts = [float(n) for n in re.findall(r"(\d+(?:\.\d+)?)\s*元", quote)]
-    if not amounts and raw.lower == raw.upper == 0 and re.search(r"门票免费|免门票|门票0元", quote):
+    if not amounts and raw.lower == raw.upper == 0 and re.search(r"门票免费|免门票|门票0元|免票", quote):
         amounts = [0]
-    categories = {"activity": ("门票", "票价"), "meal": ("人均", "餐费"), "hotel": ("每晚", "房价"), "transport": ("车费", "票价", "交通")}
-    bases = {"person": ("每人", "人均", "门票", "票价"), "room": ("每间", "每房"), "group": ("每车", "每组", "包车")}
+    categories = {"activity": ("门票", "票价", "免票"), "meal": ("人均", "餐费"), "hotel": ("每晚", "房价"), "transport": ("车费", "票价", "交通")}
+    bases = {"person": ("每人", "人均", "门票", "票价", "免票"), "room": ("每间", "每房"), "group": ("每车", "每组", "包车")}
     if (not amounts or raw.upper != max(amounts) or raw.lower != min(amounts)
             or any(t in quote for t in ("元起", "参考", "最低", "约为", "估计"))
             or not any(t in quote for t in categories[raw.category])

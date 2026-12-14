@@ -324,7 +324,7 @@ def test_omitted_model_gaps_still_expose_all_required_entity_fields(sample):
             del facts[key]
     assert not plan.gaps and not report.gaps and not plan.missing_facts and not report.missing_facts
     result = resolve_plan_gaps(plan, [report], facts)
-    assert critical(result) == {("p0", "opening_hours", req.start_date), ("p1", "opening_hours", req.start_date),
+    assert critical(result) == {("p0", "opening_hours", req.start_date),
                                 ("p2", "opening_hours", req.start_date), ("p0", "reservation", req.start_date)}
     assert not any(g.field in {"reservation_window", "reservation_availability", "booking_confirmed"} for g in result.all_gaps)
 
@@ -335,7 +335,7 @@ def test_verified_required_facts_appear_as_resolved_even_without_model_declarati
     result = resolve_plan_gaps(plan, [report], facts)
     assert not critical(result)
     assert {(g.entity_id, g.field) for g in result.resolved} == {
-        ("p0", "opening_hours"), ("p1", "opening_hours"), ("p2", "opening_hours"), ("p0", "reservation"),
+        ("p0", "opening_hours"), ("p2", "opening_hours"), ("p0", "reservation"),
         ("p0:p1:transit", "route"), ("p1:p2:transit", "route")}
     assert all(g.resolved_by for g in result.resolved)
     assert next(g for g in result.resolved if g.field == "reservation").resolved_by == [source.id]
@@ -383,4 +383,4 @@ def test_required_gaps_only_derive_for_actual_selected_entities(sample):
     plan.days[0].activities = plan.days[0].activities[1:]
     generated = derive_required_gaps(plan, facts)
     assert {(g.entity_id, g.field) for g in generated} == {
-        ("p1", "opening_hours"), ("p2", "opening_hours"), ("p1:p2:transit", "route")}
+        ("p2", "opening_hours"), ("p1:p2:transit", "route")}

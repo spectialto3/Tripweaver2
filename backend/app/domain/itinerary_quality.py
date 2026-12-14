@@ -95,10 +95,23 @@ def assess_quality(plan, reports=(), facts=None):
         warn("scenic_family", "多个活动属于同一景区，请核对是否为有意的深入游览")
     text = " ".join(a.title + " " + a.description + " " + (places[a.place_id].category if a.place_id in places else "") for d in plan.days for a in d.activities)
     preferences = {p: p in text for p in plan.requirements.preferences}
-    missing = [p for p, found in preferences.items() if not found and p not in ("轻松", "慢节奏", "紧凑")]
+    abstract_pref = lambda p: bool(
+        p in ("轻松", "慢节奏", "紧凑", "舒适", "休闲", "深度", "经典", "小众", "多元化", "丰富", "合理")
+        or any(token in p for token in ("多元化", "多样", "想要", "一点", "一些", "尽量", "不要太", "不赶", "不累", "性价比", "节奏"))
+    )
+    missing = [p for p, found in preferences.items() if not found and not abstract_pref(p)]
     if missing:
         issues.append({"rule": "preference_review", "message": "需要人工确认偏好覆盖：" + "、".join(missing),
                        "severity": "info", "activity_ids": []})
+    meals = [a for day in plan.days for a in day.activities if a.kind == "meal"]
+    unverified_meals = [
+        a for a in meals
+        if not any(f.field == "opening_hours" and f.entity_id == a.place_id and f.fresh(now) for f in facts.values())
+    ]
+    if unverified_meals:
+        issues.append({"rule": "meal_hours_reference",
+                       "message": "餐厅营业时段多为地图参考信息，出行前建议确认门店午/晚市实际营业状态。",
+                       "severity": "info", "activity_ids": [a.id for a in unverified_meals]})
     if any(r for day in plan.days for r in day.routes):
         issues.append({"rule": "route_reference", "message": "路线耗时来自查询参考，出行前仍需确认实际班次与路况。",
                        "severity": "info", "activity_ids": []})

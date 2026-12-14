@@ -101,6 +101,28 @@ def _category(message, place):
     return None
 
 
+_UNSELECTED_VENUE_SUFFIX = (
+    r"博物馆|博物院|纪念馆|美术馆|科技馆|展览馆|艺术馆|天文馆|海洋馆|水族馆|动物园|植物园|"
+    r"风景区|风景名胜区|旅游区|景区|公园|寺|庙|塔|教堂|故居|旧址|遗址|贡院|书院|园林|古镇|古城|浴场"
+)
+_GENERIC_VENUE_PREFIX = re.compile(
+    r"^(?:各|所有|全部|相关|上述|以下|本次|所选|已选|候选|部分|其他|这些|那些|每个|各个|"
+    r"行程|活动|游览|主要|热门|核心|室内|室外|收费|免费|预约|涉票|涉预约|相邻|当地|市内|周边|"
+    r"知名|著名|大型|小型|传统|现代|公共|开放|封闭|的|和|与|及|等)+$"
+)
+
+
+def _named_unselected_entity(clause):
+    """Detect a specific named venue not in the adopted place list."""
+    pattern = rf"(?P<prefix>[\u4e00-\u9fffA-Za-z0-9·]{{2,20}}?)(?P<suffix>{_UNSELECTED_VENUE_SUFFIX})"
+    for match in re.finditer(pattern, clause):
+        prefix = match.group("prefix")
+        if _GENERIC_VENUE_PREFIX.fullmatch(prefix):
+            continue
+        return "unselected:" + match.group(0)
+    return None
+
+
 def _prose_role(message):
     """Scope unscoped prose notes that refer solely to meals or hotels."""
     if re.search(r"景点|景区|公园|博物馆|博物院|寺|塔|湖|湿地|堤|桥|街区|展馆|场馆|游览", message):
@@ -182,6 +204,11 @@ def _mandatory(field, message, category, requirements, requested, actual_roles=N
         # for an ordinary restaurant/hotel mentioned in the same legacy prose.
         # This changes obligation applicability, never invents a no-booking fact.
         return _explicit_reservation_requirement(requirements)
+    if (field == "opening_hours" and requirements is not None and actual_roles
+            and "activity" not in actual_roles and set(actual_roles) == {"meal"} and not hard_language):
+        # Ordinary restaurants rarely publish .gov.cn opening-hour notices;
+        # require official hours only when explicitly requested by the user.
+        return _explicit_opening_hours_requirement(requirements)
     if open_area and field in {"opening_hours", "reservation"} and not hard_language:
         # Open public areas avoid boilerplate admission/hours blockers unless
         # explicitly required by the user; known closing or required-booking
@@ -279,9 +306,13 @@ def canonical_gaps(*, missing_facts=(), gaps=(), places=(), dates=(), requiremen
                 if positions:
                     mentions.append((min(positions), pid))
             mentions.sort()
-            groups = [(None, clause)] if not mentions else [
-                (pid, clause[position:mentions[index + 1][0]] if index + 1 < len(mentions) else clause[position:])
-                for index, (position, pid) in enumerate(mentions)]
+            if not mentions:
+                unselected = _named_unselected_entity(clause) if known else None
+                groups = [(unselected, clause)]
+            else:
+                groups = [
+                    (pid, clause[position:mentions[index + 1][0]] if index + 1 < len(mentions) else clause[position:])
+                    for index, (position, pid) in enumerate(mentions)]
             for entity, segment in groups:
                 fields = _fields(segment)
                 if fields == ["unknown"] and mentions:
@@ -445,8 +476,9 @@ def derive_required_gaps(plan, facts, entry_kinds=None):
     for day in plan.days:
         for activity in day.activities:
             is_open_area = activity.kind == "activity" and entry_kinds.get(activity.place_id) == "open_area"
+            is_ordinary_meal = activity.kind == "meal" and not _explicit_opening_hours_requirement(plan.requirements)
             if activity.kind in {"activity", "meal", "hotel"}:
-                if not is_open_area or _explicit_opening_hours_requirement(plan.requirements):
+                if (not is_open_area and not is_ordinary_meal) or _explicit_opening_hours_requirement(plan.requirements):
                     required(activity.place_id, day.date, "opening_hours", "行程需要已核实的当日营业时间")
             if activity.kind == "activity":
                 if not is_open_area or _explicit_reservation_requirement(plan.requirements):

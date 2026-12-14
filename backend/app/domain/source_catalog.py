@@ -8,7 +8,25 @@ from .sources import authority
 # These bootstrap domains are backed by verified official-host receipts.
 # Do not derive a government hostname from a city spelling or a model response.
 # New destinations can use administrator-approved domains until catalogued.
-GOVERNMENT_SOURCE_CATALOG = {"杭州": ("wgly.hangzhou.gov.cn", "westlake.hangzhou.gov.cn")}
+GOVERNMENT_SOURCE_CATALOG = {
+    "杭州": ("wgly.hangzhou.gov.cn", "westlake.hangzhou.gov.cn"),
+    "青岛": ("whlyj.qingdao.gov.cn", "www.qingdao.gov.cn"),
+    "北京": ("whlyj.beijing.gov.cn", "www.beijing.gov.cn"),
+    "上海": ("whlyj.sh.gov.cn", "www.shanghai.gov.cn"),
+    "南京": ("wlj.nanjing.gov.cn", "www.nanjing.gov.cn"),
+    "苏州": ("wglj.suzhou.gov.cn", "www.suzhou.gov.cn"),
+    "西安": ("wlj.xa.gov.cn", "www.xa.gov.cn"),
+    "成都": ("cdwglj.chengdu.gov.cn", "www.chengdu.gov.cn"),
+    "重庆": ("whlyw.cq.gov.cn", "www.cq.gov.cn"),
+    "厦门": ("wlj.xm.gov.cn", "www.xm.gov.cn"),
+    "广州": ("wglj.gz.gov.cn", "www.gz.gov.cn"),
+    "深圳": ("wtl.sz.gov.cn", "www.sz.gov.cn"),
+    "武汉": ("wlj.wuhan.gov.cn", "www.wuhan.gov.cn"),
+    "长沙": ("wl.changsha.gov.cn", "www.changsha.gov.cn"),
+    "洛阳": ("wglj.ly.gov.cn", "www.ly.gov.cn"),
+    "桂林": ("wglj.guilin.gov.cn", "www.guilin.gov.cn"),
+    "三亚": ("lwj.sanya.gov.cn", "www.sanya.gov.cn"),
+}
 
 
 def operating_topic_relevance(title, content, *, scope="search_title_snippet"):
@@ -30,7 +48,7 @@ def official_domain_hints(destination, settings):
     if getattr(settings, "auto_trust_government_sources", True):
         text = (destination or "").strip()
         for name, domains in GOVERNMENT_SOURCE_CATALOG.items():
-            if text in {name, name + "市", "浙江" + name, "浙江省" + name, "浙江省" + name + "市"}:
+            if text in {name, name + "市"} or re.fullmatch(rf"[\u4e00-\u9fff]{{2,5}}省?{re.escape(name)}市?", text):
                 automatic.extend(domains)
     result = []
     for domain in [*automatic, *configured]:

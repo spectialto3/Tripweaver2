@@ -102,12 +102,47 @@ def _binding_family(place):
     return None
 
 
-def _other_named_place(text, aliases):
+def _enclosing_area_matches(text, aliases):
+    """Parent scenic areas explicitly stated in text to include this target."""
+    types = "|".join(sorted(map(re.escape, _ALL_ENTITY_TYPES), key=len, reverse=True))
+    pattern = rf"(?P<parent>[\u4e00-\u9fffA-Za-z0-9·]{{2,25}}(?:{types}))\s*[（(]\s*(?:含|包括|包含|内含|下辖)\s*(?P<members>[^）)]{{1,100}})[）)]"
+    parents, member_spans = [], []
+    for match in re.finditer(pattern, text):
+        members = match.group("members")
+        if any(alias in members for alias in aliases):
+            parent = match.group("parent")
+            if parent not in parents:
+                parents.append(parent)
+            member_spans.append(match.span("members"))
+    return parents, member_spans
+
+
+def _enclosing_parent_aliases(parents):
+    aliases = []
+    types = sorted(_ALL_ENTITY_TYPES, key=len, reverse=True)
+    for parent in parents:
+        if parent not in aliases:
+            aliases.append(parent)
+        kind = next((t for t in types if parent.endswith(t)), None)
+        if kind:
+            stem = parent[:-len(kind)]
+            for cut in range(1, max(1, len(stem) - 2)):
+                if len(stem[cut:]) >= 3:
+                    short = stem[cut:] + kind
+                    if short not in aliases:
+                        aliases.append(short)
+    return aliases
+
+
+def _other_named_place(text, aliases, *, enclosing_parents=(), member_spans=()):
     types = "|".join(sorted(map(re.escape, _ALL_ENTITY_TYPES), key=len, reverse=True))
     pattern = rf"(?P<prefix>[\u4e00-\u9fffA-Za-z0-9·]{{2,35}}?)(?P<kind>{types})"
+    allowed = (*aliases, *_enclosing_parent_aliases(enclosing_parents))
     for match in re.finditer(pattern, text):
         candidate = match.group(0)
-        if any(candidate.endswith(name) for name in aliases):
+        if any(candidate.endswith(name) for name in allowed):
+            continue
+        if any(start <= match.start() and match.end() <= end for start, end in member_spans):
             continue
         if not re.fullmatch(_GENERIC_PREFIX, match.group("prefix")):
             return True
@@ -127,7 +162,8 @@ def mentions_other_entity(place, text):
         kinds = {"activity": ("景区", "风景区", "公园"), "hotel": ("酒店", "宾馆", "旅馆"),
                  "meal": ("餐厅", "餐馆", "饭店")}.get(place.category, ())
     expanded = [*aliases, *(name + kind for name in aliases for kind in kinds if not name.endswith(kind))]
-    return _other_named_place(text, expanded)
+    parents, member_spans = _enclosing_area_matches(text, expanded)
+    return _other_named_place(text, expanded, enclosing_parents=parents, member_spans=member_spans)
 
 
 def limited_opening_heading(place, text, quote):

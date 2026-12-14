@@ -382,7 +382,7 @@ async def verify_public_fact_impl(c, place_id, source_url, field, quote, value, 
                 method = "direct_https"
         except httpx.HTTPError:
             pass
-        if (text is None or quote not in normalized(text)) and getattr(get_settings(), "tavily_api_key", ""):
+        if (text is None or quote not in normalized(text)) and get_settings().has_web_search_provider():
             extracted = await extract_source(c, url)
             if extracted.get("status") == "OK" and not extracted.get("content_truncated", False):
                 text, method = extracted["content"], extracted["method"]

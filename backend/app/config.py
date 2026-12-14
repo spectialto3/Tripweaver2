@@ -103,6 +103,12 @@ class Settings(BaseSettings):
     research_assessment_timeout_seconds: float = Field(default=0, ge=0, allow_inf_nan=False)
     planning_final_timeout_seconds: float = Field(default=0, ge=0, allow_inf_nan=False)
     verified_source_domains: str = ""
+    web_search_provider: Literal["auto", "aliyun_iqs", "tavily"] = "auto"
+    aliyun_iqs_api_key: str = ""
+    aliyun_iqs_base_url: str = "https://cloud-iqs.aliyuncs.com"
+    aliyun_iqs_engine_type: str = "CNAuto"
+    aliyun_iqs_readpage_mode: Literal["basic", "scrape", "basic_then_scrape"] = "basic_then_scrape"
+    aliyun_iqs_timeout_seconds: float = Field(default=15, gt=0, le=60)
     tavily_api_key: str = ""
     tavily_timeout_seconds: float = Field(default=12, gt=0, le=60)
     tavily_search_depth: Literal["basic", "advanced"] = "basic"
@@ -118,6 +124,20 @@ class Settings(BaseSettings):
     upload_dir: str = str(DEFAULT_UPLOAD_DIR)
 
     log_level: str = "INFO"
+
+    def resolved_web_search_provider(self) -> Literal["aliyun_iqs", "tavily"] | None:
+        if self.web_search_provider == "aliyun_iqs":
+            return "aliyun_iqs" if self.aliyun_iqs_api_key.strip() else None
+        if self.web_search_provider == "tavily":
+            return "tavily" if self.tavily_api_key.strip() else None
+        if self.aliyun_iqs_api_key.strip():
+            return "aliyun_iqs"
+        if self.tavily_api_key.strip():
+            return "tavily"
+        return None
+
+    def has_web_search_provider(self) -> bool:
+        return self.resolved_web_search_provider() is not None
 
     class Config:
         case_sensitive = False

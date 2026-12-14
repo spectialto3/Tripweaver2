@@ -87,13 +87,17 @@ def _reservation_scope_context(text, place_name=None):
     Opening-hours weekdays in an independent clause do not restrict reservation
     policy. A seasonal reservation/visitor-notice heading still applies.
     """
+    from .sources import _enclosing_area_matches, _enclosing_parent_aliases
+    parents, _ = _enclosing_area_matches(text, [place_name]) if place_name else ([], [])
+    enclosing = _enclosing_parent_aliases(parents)
     parts = [p.strip() for p in re.split(r"[，,。；;\n]+", text) if p.strip()]
     selected = []
     temporal = r"\d{4}(?:-|年)|周[一二三四五六日天]|星期[一二三四五六日天]|" + _TIME_LIMIT
     for index, part in enumerate(parts):
         named = re.match(r"^([\u4e00-\u9fff]{2,30}(?:博物馆|纪念馆|景区|公园|展馆|美术馆|图书馆|动物园|餐厅|酒店))", part)
         other_entity = (named and place_name and place_name not in part
-                        and not named.group(1).startswith(("本", "该", "此")))
+                        and not named.group(1).startswith(("本", "该", "此"))
+                        and not any(named.group(1).endswith(parent) for parent in enclosing))
         if other_entity:
             continue
         if "预约" in part:
@@ -134,10 +138,13 @@ def support_reservation(value: str, quote: str, place_name: str, page_context: s
         raise ValueError("开放初期规则不能提升为当前长期预约规则")
     if re.search(_POPULATION_LIMIT, quote_scope):
         raise ValueError("特定人群规则不能推广为该地点的普遍预约规则")
-    if re.search(r"已预约|已预订|预约成功|预订成功|订单确认", quote_scope):
+    if re.search(r"已预约|已预订|(?:预约|预订)成功(?!后)|订单确认", quote_scope):
         raise ValueError("用户预订状态不能作为公开预约规则")
-    no_reservation = bool(re.search(_NO_RESERVATION, quote_scope))
-    remainder = re.sub(_NO_RESERVATION, "免预约", quote_scope)
+    # '无需分开预约 / 无需重复预约' means one joint reservation covers both venues,
+    # not an exemption from booking altogether.
+    normalized_scope = re.sub(r"(?:无需|无须|不用|不必)(?:分开|重复|单独|另行|再次)预约", "合并预约", quote_scope)
+    no_reservation = bool(re.search(_NO_RESERVATION, normalized_scope))
+    remainder = re.sub(_NO_RESERVATION, "免预约", normalized_scope)
     if re.search(r"不需要|不需|无需|无须|不必", remainder):
         raise ValueError("预约否定表达包含未建模的范围")
     required = bool(re.search(_REQUIRED, remainder))
@@ -157,7 +164,7 @@ def support_reservation(value: str, quote: str, place_name: str, page_context: s
         if not all(date_in_text(str(day), quote) for day in (rule.applicable_from, rule.applicable_until)):
             raise ValueError("预约规则起止日期缺少原文支持")
     if rule.scope == "from_date":
-        starts = re.findall(r"自\s*(" + date_pattern + r")\s*起", quote_scope)
+        starts = re.findall(r"自\s*(" + date_pattern + r")\s*起", quote_scope) or re.findall(r"自\s*(" + date_pattern + r")\s*起", quote)
         if not any(date_in_text(str(rule.applicable_from), token) for token in starts):
             raise ValueError("预约起始生效日期缺少明确自该日起的原文支持")
         # A start date is an actual boundary, not a fabricated distant end.

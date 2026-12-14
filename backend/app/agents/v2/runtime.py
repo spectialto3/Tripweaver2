@@ -161,7 +161,8 @@ class ResearchHooks(LocalRunHooks):
             state = build_verification_input(c, getattr(c, "verification_task", {}))
             needed = state["unresolved_targets"]
             ready = all(any(relevant_body(page, target) for page in state["source_pages"]) for target in needed)
-            if ready or phase_remaining(c, "verification") <= get_settings().model_verification_reserve:
+            reserve_stalled = getattr(c, "search_reserve_strikes", 0) >= 2
+            if ready or reserve_stalled or phase_remaining(c, "verification") <= get_settings().model_verification_reserve:
                 raise VerificationCollectionEnded()
         await super().on_llm_start(context, agent, system_prompt, input_items)
 
@@ -1013,11 +1014,12 @@ class SDKRuntime:
         from ...config import get_settings
         # Initial discovery delivers options for Planning. Targeted field
         # research runs only when Manager or validation asks for it explicitly.
-        if task.purpose != "verify" or not get_settings().tavily_api_key or not c.candidate_pool()["discovery_complete"]:
+        if task.purpose != "verify" or not get_settings().has_web_search_provider() or not c.candidate_pool()["discovery_complete"]:
             return ref
         c.research_phase = "VERIFY"
         c.repository.update_workflow(c.task_run_id, c.lease, research_verification_failure=None)
         c.verification_collecting = True
+        c.search_reserve_strikes = 0
         payload = c.repository.artifact(ref.artifact_id, c.trip_id, "research")["payload"]
         decision = ResearchDecision(goal=payload["goal"], summary="已保留候选并更新已取得的真实证据；未核实字段由独立校验列明。",
             candidate_selection=payload["candidate_selection"], missing_facts=payload["missing_facts"], gaps=payload.get("gaps", []))
