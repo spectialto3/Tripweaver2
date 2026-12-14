@@ -92,6 +92,39 @@ export interface Snapshot {
   id: string; requirements: Requirements; current_version: number; current_plan_id: string | null
   latest_run: Run | null; versions: { version: number; artifact_id: string }[]
 }
+export interface CandidateCard {
+  place_id: string
+  name: string
+  address: string
+  longitude: number
+  latitude: number
+  category: string
+  role: 'activity' | 'meal' | 'hotel'
+  tier: 'alternative' | 'selected' | 'discovered'
+  entry_kind: 'controlled_entry' | 'open_area' | 'unknown'
+  reason: string
+  alternative_for: string[]
+  in_current_plan: boolean
+  fresh: boolean
+}
+export interface StagedCardItem {
+  activity_id?: string | null
+  place_id?: string | null
+  custom_query?: string | null
+  kind: 'activity' | 'meal' | 'hotel' | 'transport'
+  title?: string | null
+  locked?: boolean
+}
+export interface StagedDayBoard {
+  date: string
+  items: StagedCardItem[]
+}
+export interface CardBoardEdits {
+  base_artifact_id?: string | null
+  days: StagedDayBoard[]
+  removed_place_ids: string[]
+  exclude_removed?: boolean
+}
 export interface TaskEvent { id: number; type: string; payload: Record<string, unknown> }
 
 const base = (import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000').replace(/\/$/, '')

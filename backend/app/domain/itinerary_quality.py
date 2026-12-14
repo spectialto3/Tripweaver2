@@ -37,8 +37,11 @@ def assess_quality(plan, reports=(), facts=None):
                 except (ValueError, KeyError, TypeError):
                     continue
         complete = len(verified_routes) == len(required_edges)
+        route_duration_minutes = sum(r.duration_minutes for r in verified_routes)
         travel_minutes = sum(r.duration_minutes + r.buffer_minutes for r in verified_routes)
-        ratio = travel_minutes / max(1, active_minutes + travel_minutes) if complete else None
+        # Judge transfer overhead by actual route duration so mandatory 15-min
+        # safety buffers on short hops do not trigger misleading rewrite warnings.
+        ratio = route_duration_minutes / max(1, active_minutes + route_duration_minutes) if complete else None
         if not complete:
             issues.append({"rule": "route_coverage", "message": f"{day.date} 路线证据覆盖 {len(verified_routes)}/{len(required_edges)}，交通耗时、距离与占比暂不能完整评估。",
                            "severity": "info", "activity_ids": []})
@@ -47,7 +50,7 @@ def assess_quality(plan, reports=(), facts=None):
         if duplicate:
             warn("repeated_place", "同一天重复安排相同游览地点，请确认是否必要", [a.id for a in visits if a.place_id in duplicate])
         if ratio is not None and ratio > .4:
-            warn("travel_ratio", f"{day.date} 交通与缓冲占比约 {ratio:.0%}，建议合并活动区域")
+            warn("travel_ratio", f"{day.date} 实际路途耗时占比约 {ratio:.0%}，建议合并活动区域")
         limit = {"relaxed": 360, "balanced": 480, "intensive": 660}[plan.requirements.pace]
         if active_minutes + travel_minutes > limit:
             warn("pace_load", f"{day.date} 安排负荷超过所选节奏的参考范围")
@@ -67,6 +70,7 @@ def assess_quality(plan, reports=(), facts=None):
                 warn("long_transfer", f"{origin} → {destination}，转场约 {round(route.duration_minutes)} 分钟",
                      [route.from_activity_id, route.to_activity_id])
         daily.append({"date": str(day.date), "activity_minutes": round(active_minutes),
+                      "route_duration_minutes": round(route_duration_minutes) if complete else None,
                       "travel_minutes": round(travel_minutes) if complete else None,
                       "known_travel_minutes": round(travel_minutes),
                       "travel_ratio": round(ratio, 3) if ratio is not None else None, "activity_count": len(visits),

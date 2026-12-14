@@ -44,8 +44,13 @@
           </section>
         </template>
         <template v-else-if="current?.plan">
-          <div class="plan-heading"><div><p class="eyebrow">保存于 {{ savedAt(current.created_at) }}</p><h2>{{ current.plan.title }}</h2></div>
-            <a-tag :color="resultStatus(current).color">{{ resultStatus(current).label }}</a-tag></div>
+          <div class="plan-heading">
+            <div><p class="eyebrow">保存于 {{ savedAt(current.created_at) }}</p><h2>{{ current.plan.title }}</h2></div>
+            <div class="plan-heading__right">
+              <a-tag :color="resultStatus(current).color">{{ resultStatus(current).label }}</a-tag>
+              <a-button type="primary" size="small" @click="router.push(`/trips/${tripId}?base=${current.artifact_id}`)">在卡片工作台编辑</a-button>
+            </div>
+          </div>
           <p v-if="current.verdict === 'FAIL'" class="review-note conflict">这份方案已保留，存在需要修正的冲突；可先查看安排，具体问题见下方校验详情。</p>
           <p v-else-if="current.verdict === 'UNKNOWN'" class="review-note pending">{{ visitStatusText(current.plan) }}</p>
           <p v-else-if="!current.verdict && current.version === null" class="review-note">这是已保存的草案，尚未完成校验。</p>
@@ -61,7 +66,7 @@
 
 <script setup lang="ts">
 import { computed } from 'vue'
-import { useRoute } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 import PlanItinerary from '@/components/PlanItinerary.vue'
 import { useTripResults } from '@/composables/useTripResults'
 import { resultStatus } from '@/services/planResults'
@@ -73,6 +78,7 @@ function localTime(value: string) {
 }
 
 const route = useRoute()
+const router = useRouter()
 const tripId = computed(() => String(route.params.tripId))
 const { trip, results, selectedId, current, followLatest, loading, refreshing, detailLoading, error, detailError, active, refresh, chooseResult, showLatest } = useTripResults()
 const savedAt = (value: string) => new Date(value).toLocaleString('zh-CN', { timeZone: 'Asia/Shanghai', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false })
@@ -251,7 +257,15 @@ const savedAt = (value: string) => new Date(value).toLocaleString('zh-CN', { tim
   align-items:start;
   justify-content:space-between;
   gap:16px;
+  flex-wrap:wrap;
   margin-bottom:20px;
+}
+
+.plan-heading__right {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
 }
 
 .plan-heading .eyebrow {

@@ -70,7 +70,12 @@ def list_trips(user: User = Depends(get_current_user), repo: Repository = Depend
 
 @router.get("/trips/{trip_id}")
 def get_trip(trip_id: str, user: User = Depends(get_current_user), repo: Repository = Depends(repository)):
-    return repo.snapshot(trip_id, user.id)
+    snapshot = repo.snapshot(trip_id, user.id)
+    latest = snapshot.get("latest_run")
+    if isinstance(latest, dict):
+        state = latest.pop("workflow_state", None) or {}
+        latest.setdefault("delivery_level", state.get("delivery_level"))
+    return snapshot
 
 
 @router.post("/trips/{trip_id}/messages", status_code=202)
@@ -173,6 +178,7 @@ def get_run(run_id: str, user: User = Depends(get_current_user), repo: Repositor
     run["delivery_level"] = (run.get("workflow_state") or {}).get("delivery_level")
     run["quality"] = (run.get("workflow_state") or {}).get("quality")
     run["gap_resolution"] = (run.get("workflow_state") or {}).get("gap_resolution")
+    run.pop("workflow_state", None)
     run.pop("lease", None)
     return run
 
@@ -180,6 +186,7 @@ def get_run(run_id: str, user: User = Depends(get_current_user), repo: Repositor
 @router.post("/task-runs/{run_id}/cancel")
 def cancel(run_id: str, user: User = Depends(get_current_user), repo: Repository = Depends(repository)):
     result = repo.cancel(run_id, user.id)
+    result.pop("workflow_state", None)
     result.pop("lease", None)
     return result
 
@@ -219,6 +226,12 @@ def evidence(trip_id: str, user: User = Depends(get_current_user), repo: Reposit
     observations = repo.observations(trip_id)
     return {"facts": [f for o in observations for f in o["payload"].get("facts", [])],
             "places": list({p["id"]: p for o in observations for p in o["payload"].get("places", [])}.values())}
+
+
+@router.get("/trips/{trip_id}/candidates")
+def candidates(trip_id: str, user: User = Depends(get_current_user), repo: Repository = Depends(repository)):
+    from ...application.candidates import trip_candidates
+    return trip_candidates(repo, trip_id, user.id)
 
 
 @router.get("/preferences")

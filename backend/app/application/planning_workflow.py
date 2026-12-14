@@ -3,8 +3,11 @@ import json
 import re
 from datetime import timedelta
 from ..config import get_settings
-from ..contracts.trips import ArtifactRef, ManagerOutcome, PlanDraft, PlanningTask, ResearchTask, ResearchSelection, TripRequirements, utcnow
-from ..persistence.repository import NotFound
+from ..contracts.trips import (
+    ArtifactRef, CandidateChoice, CardBoardEdits, ManagerOutcome, PlanDraft, PlanningTask,
+    ResearchReport, ResearchSelection, ResearchTask, TripRequirements, utcnow,
+)
+from ..persistence.repository import NotFound, digest
 from .plan_assembler import revision_intent, requested_days
 
 
@@ -125,6 +128,123 @@ def restore_base_research(c, base):
         return False
 
 
+def _card_edits_changed_dates(card_edits: CardBoardEdits, base: PlanDraft | None, requirements: TripRequirements) -> list[str]:
+    valid_dates = {
+        str(requirements.start_date + timedelta(days=i))
+        for i in range(requirements.days or 0)
+    } if requirements.start_date else set()
+    if not card_edits.days:
+        return sorted(valid_dates)
+    base_by_date = {
+        str(day.date): [(act.place_id, act.kind) for act in day.activities]
+        for day in (base.days if base else [])
+    }
+    changed = []
+    for staged_day in card_edits.days:
+        day_str = str(staged_day.date)
+        if valid_dates and day_str not in valid_dates:
+            continue
+        staged_seq = [(item.place_id or item.custom_query, item.kind) for item in staged_day.items]
+        if base is None or base_by_date.get(day_str) != staged_seq:
+            changed.append(day_str)
+    return sorted(set(changed)) or sorted(valid_dates)
+
+
+def restore_card_board_research(c, base: PlanDraft | None, card_edits: CardBoardEdits) -> list[str] | None:
+    """Reuse prior trip POIs for dragged-in real cards without triggering fresh Research."""
+    from ..domain.research import apply_selection
+    if any(not item.place_id for day in card_edits.days for item in day.items):
+        return None
+    if base is None or base.requirements != c.requirements:
+        return None
+    staged_ids = {item.place_id for day in card_edits.days for item in day.items if item.place_id}
+    if not staged_ids:
+        return None
+    try:
+        reports = [c.repository.artifact(key, c.trip_id, "research") for key in base.report_ids]
+        if not reports:
+            return None
+        selections = [
+            report["payload"].get("candidate_selection")
+            for report in reports
+            if report["payload"].get("candidate_selection")
+        ]
+        if not selections:
+            return None
+        selection = ResearchSelection.model_validate(selections[-1])
+        base_pool = c.candidate_pool()
+        available = {place.id: place for place in base_pool["available_places"]}
+        if not staged_ids <= set(available):
+            return None
+
+        facts, now = c.evidence(), utcnow()
+        def _has_fresh_poi(pid: str) -> bool:
+            place = available.get(pid)
+            return bool(place and any(
+                key in facts and facts[key].field == "poi" and facts[key].entity_id == pid and facts[key].fresh(now)
+                for key in place.evidence_ids
+            ))
+
+        existing_map = {choice.place_id: choice for choice in selection.candidates}
+        needs_extended_report = any(
+            pid not in existing_map or existing_map[pid].usage != "visitable_stop"
+            for pid in staged_ids
+        )
+        if not needs_extended_report:
+            return base.report_ids if restore_base_research(c, base) else None
+
+        updated_choices = list(selection.candidates)
+        for pid in sorted(staged_ids):
+            if pid in existing_map:
+                updated_choices = [
+                    choice.model_copy(update={"usage": "visitable_stop"}) if choice.place_id == pid else choice
+                    for choice in updated_choices
+                ]
+            else:
+                updated_choices.append(
+                    CandidateChoice(
+                        place_id=pid,
+                        reason="用户通过卡片看板手动拖入行程",
+                        usage="visitable_stop",
+                        entry_kind="unknown",
+                    )
+                )
+        updated_selection = selection.model_copy(update={"candidates": updated_choices})
+        pool = apply_selection(c.requirements, base_pool, updated_selection)
+        selected_ids = {place.id for place in pool["places"]}
+        if not pool["discovery_complete"] or not staged_ids <= selected_ids:
+            return None
+        if any(not _has_fresh_poi(pid) for pid in staged_ids | selected_ids):
+            return None
+
+        c.record_selection(updated_selection)
+        latest_payload = reports[-1]["payload"]
+        chosen_ids = {place.id for place in pool["places"]}
+        report_facts = [
+            f for f in facts.values()
+            if f.entity_id in chosen_ids or f.field in ("weather", "route")
+        ]
+        merged_report = ResearchReport(
+            goal=latest_payload.get("goal") or "沿用卡片看板候选重规划",
+            summary=latest_payload.get("summary") or "沿用已有研究候选并纳入用户拖入的真实地点。",
+            places=pool["places"],
+            facts=report_facts,
+            missing_facts=list(latest_payload.get("missing_facts", [])),
+            candidate_selection=updated_selection,
+            gaps=list(latest_payload.get("gaps", [])),
+        )
+        saved = c.repository.save_artifact(
+            c.task_run_id,
+            c.lease,
+            "research",
+            digest(["card_board_reuse", sorted(chosen_ids), base.report_ids]),
+            merged_report.model_dump(mode="json"),
+        )
+        return [saved["id"]]
+    except (NotFound, ValueError):
+        return None
+
+
 def prepare_run_context(c):
     """Load authoritative request boundaries and eligible prior research for the Manager."""
     c.check()
@@ -144,10 +264,19 @@ def prepare_run_context(c):
     intent = state.get("revision_intent")
     if intent is None:
         run = c.repository.run(c.task_run_id)
+        raw_card_edits = state.get("card_edits")
+        card_edits = CardBoardEdits.model_validate(raw_card_edits) if raw_card_edits else None
         current = c.repository.trip(c.trip_id, c.user_id)["current_plan_id"]
         earlier = [a for a in c.repository.artifacts(c.trip_id, "plan") if a["run_id"] != c.task_run_id]
         draft_id = None
-        if not current and earlier:
+        if card_edits and card_edits.base_artifact_id:
+            try:
+                c.repository.artifact(card_edits.base_artifact_id, c.trip_id, "plan")
+                if not current:
+                    draft_id = card_edits.base_artifact_id
+            except NotFound:
+                pass
+        if not current and not draft_id and earlier:
             previous = c.repository.run(earlier[-1]["run_id"])
             selected = (previous.get("outcome") or {}).get("plan_id") or previous.get("artifact_id")
             previous_ids = {a["id"] for a in earlier if a["run_id"] == previous["id"]}
@@ -157,19 +286,35 @@ def prepare_run_context(c):
         intent["base_plan_id"] = current
         intent["base_draft_id"] = draft_id
         intent["prior_report_ids"] = base.report_ids if base else []
+        if card_edits is not None:
+            intent["changed_dates"] = _card_edits_changed_dates(card_edits, base, c.requirements)
+            intent["card_edits"] = card_edits.model_dump(mode="json")
         state = c.repository.update_workflow(c.task_run_id, c.lease, revision_intent=intent, phase="READY")
-        reuse, reports_only = research_reuse_intent(run["input"], exact_time=bool(intent.get("target_start_time")))
-        if base and base.requirements == c.requirements and reuse:
-            if restore_base_research(c, base):
-                state = c.repository.update_workflow(c.task_run_id, c.lease, report_ids=base.report_ids,
-                                                     reuse_reports_only=reports_only, research_reused=True,
-                                                     time_edits_only=requests_time_edits(run["input"]), phase="READY")
-            elif reports_only:
-                return ManagerOutcome(status="PARTIAL", summary="已有研究的范围、候选或地点证据已不满足安全复用条件；已保留原草案，未重新启动研究。",
-                                      plan_id=current or draft_id, questions=[])
-        elif reuse and reports_only:
-            return ManagerOutcome(status="PARTIAL", summary="当前需求与已有草案不一致，无法仅调整时段；未重新启动研究。",
-                                  questions=[])
+        if card_edits is not None:
+            reused_ids = restore_card_board_research(c, base, card_edits)
+            if reused_ids:
+                state = c.repository.update_workflow(
+                    c.task_run_id, c.lease,
+                    report_ids=reused_ids,
+                    current_research_report_id=reused_ids[-1],
+                    reuse_reports_only=True,
+                    research_reused=True,
+                    research_closed=True,
+                    phase="READY",
+                )
+        else:
+            reuse, reports_only = research_reuse_intent(run["input"], exact_time=bool(intent.get("target_start_time")))
+            if base and base.requirements == c.requirements and reuse:
+                if restore_base_research(c, base):
+                    state = c.repository.update_workflow(c.task_run_id, c.lease, report_ids=base.report_ids,
+                                                         reuse_reports_only=reports_only, research_reused=True,
+                                                         time_edits_only=requests_time_edits(run["input"]), phase="READY")
+                elif reports_only:
+                    return ManagerOutcome(status="PARTIAL", summary="已有研究的范围、候选或地点证据已不满足安全复用条件；已保留原草案，未重新启动研究。",
+                                          plan_id=current or draft_id, questions=[])
+            elif reuse and reports_only:
+                return ManagerOutcome(status="PARTIAL", summary="当前需求与已有草案不一致，无法仅调整时段；未重新启动研究。",
+                                      questions=[])
         if not base and re.search(r"继续生成|使用已保存|复用研究", run["input"]):
             from ..domain.research import apply_selection
             candidates = [a for a in c.repository.artifacts(c.trip_id, "research")

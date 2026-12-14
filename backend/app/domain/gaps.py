@@ -70,7 +70,7 @@ def _fields(message):
         found.append("booking_confirmed")
     if re.search(r"天气|气温|降雨|预报|weather", message, re.I):
         found.append("weather")
-    if _is_generic_route_note(message) or re.search(r"交通耗时|路线耗时|路线|接驳|route", message, re.I):
+    if _is_generic_route_note(message) or re.search(r"交通耗时|路线耗时|路线|接驳|公交方案|公交衔接|交通衔接|转场|route", message, re.I):
         found.append("route")
     if re.search(r"无障碍|轮椅|accessibility", message, re.I):
         found.append("accessibility")
@@ -101,6 +101,27 @@ def _category(message, place):
     return None
 
 
+def _prose_role(message):
+    """Scope unscoped prose notes that refer solely to meals or hotels."""
+    if re.search(r"景点|景区|公园|博物馆|博物院|寺|塔|湖|湿地|堤|桥|街区|展馆|场馆|游览", message):
+        return None
+    meal = bool(re.search(r"餐馆|餐厅|饭店|午餐|晚餐|早餐|午市|晚市|用餐|餐饮|美食|点餐|简餐", message))
+    hotel = bool(re.search(r"酒店|住宿|民宿|宾馆|旅馆|入住|房费|房价", message))
+    if meal and not hotel:
+        return "meal"
+    if hotel and not meal:
+        return "hotel"
+    return None
+
+
+def _explicit_opening_hours_requirement(requirements):
+    for constraint in getattr(requirements, "hard_constraints", ()):
+        for clause in re.split(r"[，,。；;\n]+", constraint.value):
+            if re.search(r"营业|开放|开园|闭园|闭馆|开馆|入园时间|opening|hours", clause, re.I) and not re.search(r"不(?:需要|要求|用|必|需)|无需|无须", clause):
+                return True
+    return False
+
+
 def _explicit_reservation_requirement(requirements):
     for constraint in getattr(requirements, "hard_constraints", ()):
         for clause in re.split(r"[，,。；;\n]+", constraint.value):
@@ -125,7 +146,7 @@ def _explicit_cost_requirement(requirements, category):
     return False
 
 
-def _mandatory(field, message, category, requirements, requested, actual_roles=None):
+def _mandatory(field, message, category, requirements, requested, actual_roles=None, *, open_area=False):
     hard_language = bool(re.search(r"安全|必须|禁止|硬约束|过敏|关闭|不可行", message))
     if field in {"reservation_availability", "booking_confirmed"} and requirements is not None:
         # Public policy is required for an itinerary; live stock and a user's
@@ -161,6 +182,13 @@ def _mandatory(field, message, category, requirements, requested, actual_roles=N
         # for an ordinary restaurant/hotel mentioned in the same legacy prose.
         # This changes obligation applicability, never invents a no-booking fact.
         return _explicit_reservation_requirement(requirements)
+    if open_area and field in {"opening_hours", "reservation"} and not hard_language:
+        # Open public areas avoid boilerplate admission/hours blockers unless
+        # explicitly required by the user; known closing or required-booking
+        # facts still enforce independently.
+        if field == "opening_hours":
+            return _explicit_opening_hours_requirement(requirements) if requirements is not None else False
+        return _explicit_reservation_requirement(requirements) if requirements is not None else False
     if field in OFFICIAL_FIELDS:
         # A model cannot downgrade required hours or public reservation policy.
         return True
@@ -401,10 +429,11 @@ def resolve_gaps(gaps, facts, *, selected_by_date=None, now=None, categories=Non
     return result
 
 
-def derive_required_gaps(plan, facts):
+def derive_required_gaps(plan, facts, entry_kinds=None):
     """Generate evidence obligations even when every model omits missing data."""
     from .evidence_requirements import FactCodec
     now = utcnow()
+    entry_kinds = entry_kinds or {}
     values = list(facts.values()) if isinstance(facts, dict) else list(facts)
     generated = {}
 
@@ -415,10 +444,13 @@ def derive_required_gaps(plan, facts):
 
     for day in plan.days:
         for activity in day.activities:
+            is_open_area = activity.kind == "activity" and entry_kinds.get(activity.place_id) == "open_area"
             if activity.kind in {"activity", "meal", "hotel"}:
-                required(activity.place_id, day.date, "opening_hours", "行程需要已核实的当日营业时间")
+                if not is_open_area or _explicit_opening_hours_requirement(plan.requirements):
+                    required(activity.place_id, day.date, "opening_hours", "行程需要已核实的当日营业时间")
             if activity.kind == "activity":
-                required(activity.place_id, day.date, "reservation", "游览活动需要已核实的当日预约规则")
+                if not is_open_area or _explicit_reservation_requirement(plan.requirements):
+                    required(activity.place_id, day.date, "reservation", "游览活动需要已核实的当日预约规则")
             elif activity.kind in {"meal", "hotel"} and _explicit_reservation_requirement(plan.requirements):
                 required(activity.place_id, day.date, "reservation", "用户明确要求预约，需要已核实的当日预约规则")
             elif activity.kind not in {"meal", "hotel"}:
@@ -458,6 +490,8 @@ def required_route_edges(plan):
 
 def resolve_plan_gaps(plan, reports, facts):
     places = {p.id: p for report in reports for p in report.places}
+    entry_kinds = {choice.place_id: choice.entry_kind for report in reports
+                   if report.candidate_selection for choice in report.candidate_selection.candidates}
     dates = [day.date for day in plan.days]
     selected = {day.date: {a.place_id for a in day.activities} for day in plan.days}
     categories = {}
@@ -484,7 +518,7 @@ def resolve_plan_gaps(plan, reports, facts):
     for report in [*reports, plan]:
         all_gaps.extend(canonical_gaps(missing_facts=report.missing_facts, gaps=report.gaps,
                                       places=scoped_places, dates=dates, requirements=plan.requirements))
-    all_gaps.extend(derive_required_gaps(plan, facts))
+    all_gaps.extend(derive_required_gaps(plan, facts, entry_kinds=entry_kinds))
     # Expand generic obligations to the actual adopted entities and route edges;
     # messages are provenance, not separate copies of the same requirement.
     expanded = []
@@ -494,6 +528,10 @@ def resolve_plan_gaps(plan, reports, facts):
         if gap.field == "cost":
             scope = {on: entities | route_targets.get(on, set()) for on, entities in selected.items()}
         targets = _targets(gap, scope, categories, aliases)
+        if gap.entity_id is None and gap.field in {"opening_hours", "reservation"}:
+            role_hint = _prose_role(gap.message)
+            if role_hint:
+                targets = [(entity, on) for entity, on in targets if role_hint in categories.get(entity, set())]
         if not targets:
             expanded.append(gap)
             continue
@@ -508,7 +546,9 @@ def resolve_plan_gaps(plan, reports, facts):
                     clone = gap.model_copy(deep=True)
                     clone.entity_id, clone.date, clone.category, clone.route_edge = entity, on, role, route_edge
                     clone.id = _identifier(None, clone.field, entity, on, role, route_edge)
-                    clone.critical = _mandatory(clone.field, clone.message, role, plan.requirements, clone.critical, categories.get(entity))
+                    is_open_area = entry_kinds.get(entity) == "open_area" and "activity" in categories.get(entity, set())
+                    clone.critical = _mandatory(clone.field, clone.message, role, plan.requirements, clone.critical,
+                                                categories.get(entity), open_area=is_open_area)
                     # Program-created booking-channel obligations must stay critical.
                     if gap.field == "reservation_channel" and gap.message == "需预约的地点需要已核实的预约渠道":
                         clone.critical = True

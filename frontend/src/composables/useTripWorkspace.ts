@@ -1,8 +1,9 @@
 import { computed, onUnmounted, reactive, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { request, subscribe, type Capabilities, type PlanDiff, type Plan, type Requirements, type Run, type Snapshot, type TaskEvent } from '@/services/tripsV2'
+import { request, subscribe, type CandidateCard, type Capabilities, type CardBoardEdits, type PlanDiff, type Plan, type PlanResult, type Requirements, type Run, type Snapshot, type TaskEvent } from '@/services/tripsV2'
 import { budgetWithAmount, createIntentStore } from '@/services/workspaceIntent'
 import { hasCurrentPlanConflict, listedCostLabel } from '@/services/planPresentation'
+import { useCardBoard } from '@/composables/useCardBoard'
 import { useAuthState } from '@/utils/auth'
 
 export function useTripWorkspace() {
@@ -24,6 +25,13 @@ const busy = ref(false), error = ref(''), connectionNote = ref(''), messageText 
 const researchNote = ref('')
 const viewDraft = ref(true)
 const evidence = ref<{ facts: { id: string; entity_id: string; field: string; status: string; source_url: string | null; expires_at: string | null }[]; places: { id: string; name: string; longitude: number; latitude: number }[] }>({ facts: [], places: [] })
+const candidates = ref<CandidateCard[]>([])
+const candidatesLoading = ref(false)
+const customBasePlan = ref<Plan | null>(null)
+const customBaseArtifactId = ref<string | null>(null)
+const highlightedPlaceId = ref('')
+const activeSideTab = ref<'pool' | 'map' | 'progress'>('pool')
+const showRequirementsDrawer = ref(false)
 const budgetIncludes = ref<string[]>(['activity', 'meal', 'hotel', 'transport'])
 const showCandidates = ref(false)
 const budgetAmount = ref<number | ''>(''), budgetBasis = ref('total'), confirmChanges = ref(false), selectedVersion = ref(0)
@@ -31,8 +39,14 @@ const comparison = ref<PlanDiff | null>(null)
 const active = computed(() => ['CREATED', 'RUNNING'].includes(run.value?.status || ''))
 const completedSuggestion = computed(() => run.value?.status === 'COMPLETED' && run.value.delivery_level === 'SUGGESTED')
 const canSwitchToDraft = computed(() => Boolean(published.value && run.value?.draft))
-const showingDraft = computed(() => (!published.value || viewDraft.value) && Boolean(run.value?.draft))
-const shownPlan = computed(() => showingDraft.value ? run.value?.draft : published.value)
+const showingDraft = computed(() => Boolean(customBasePlan.value) || ((!published.value || viewDraft.value) && Boolean(run.value?.draft)))
+const shownPlan = computed(() => customBasePlan.value || (showingDraft.value ? run.value?.draft : published.value))
+const shownArtifactId = computed(() => {
+  if (customBaseArtifactId.value) return customBaseArtifactId.value
+  if (showingDraft.value) return (run.value as (Run & { artifact_id?: string | null }) | null)?.artifact_id || null
+  return trip.value?.versions.find(v => v.version === selectedVersion.value)?.artifact_id || trip.value?.current_plan_id || null
+})
+const board = useCardBoard(shownPlan, shownArtifactId, candidates)
 const showingRunPlan = computed(() => showingDraft.value ||
   (run.value?.status === 'COMPLETED' && !completedSuggestion.value && selectedVersion.value === trip.value?.current_version))
 const shownQuality = computed(() => showingRunPlan.value ? run.value?.quality : null)
@@ -42,9 +56,22 @@ const shownQualityNotes = computed(() => [...new Set([
   ...(shownQuality.value?.issues || []).map(issue => issue.message),
   ...(shownQuality.value?.suggestions || []),
 ])])
-const selectedPlaceIds = computed(() => new Set(shownPlan.value?.days.flatMap(day => day.activities.map(a => a.place_id)) || run.value?.research?.places.map(p => p.id) || []))
-const mapOrder = computed(() => shownPlan.value?.days.flatMap((day, index) => day.activities.map((a, i) => ({ place_id: a.place_id, label: `第${index + 1}天 ${i + 1}` }))) || [])
-const mapPlaces = computed(() => showCandidates.value ? evidence.value.places : evidence.value.places.filter(p => selectedPlaceIds.value.has(p.id)))
+const selectedPlaceIds = computed(() => {
+  if (board.stagedDays.value.length) return board.scheduledPlaceIds.value
+  return new Set(shownPlan.value?.days.flatMap(day => day.activities.map(a => a.place_id)) || run.value?.research?.places.map(p => p.id) || [])
+})
+const mapOrder = computed(() => {
+  if (board.stagedDays.value.length) {
+    return board.stagedDays.value.flatMap((day, index) => day.cards.map((card, i) => ({ place_id: card.place_id, label: `D${index + 1}·${i + 1}` })))
+  }
+  return shownPlan.value?.days.flatMap((day, index) => day.activities.map((a, i) => ({ place_id: a.place_id, label: `D${index + 1}·${i + 1}` }))) || []
+})
+const mapPlaces = computed(() => {
+  if (showCandidates.value) return evidence.value.places
+  const ids = new Set(selectedPlaceIds.value)
+  if (highlightedPlaceId.value) ids.add(highlightedPlaceId.value)
+  return evidence.value.places.filter(p => ids.has(p.id))
+})
 const shownFacts = computed(() => {
   const plan = shownPlan.value
   const activities = new Map(plan?.days.flatMap(d => d.activities.map(a => [a.id, a] as const)) || [])
@@ -100,16 +127,39 @@ function requirements(): Requirements {
 async function action(fn: () => Promise<void>) { if (busy.value) return; const token = generation; busy.value = true; error.value = ''; try { await fn() } catch (e) { if (token === generation) error.value = e instanceof Error ? e.message : String(e) } finally { busy.value = false; pendingIntent.value = intent.pending() } }
 async function create() { await action(async () => { const token = generation; const result = await intent.execute<{ trip_id: string }>('/trips', { requirements: requirements(), message: messageText.value || '请根据需求规划旅行。' }, request); if (token === generation) await router.push(`/trips/${result.trip_id}`) }) }
 async function savePreferences() { await action(async () => { await request('/preferences', preferences.value.split(/[,，]/).map(s => s.trim()).filter(Boolean), 'PUT') }) }
-async function sendContent(content: string, includeRequirements = true) {
+async function sendContent(content: string, includeRequirements = true, cardEdits?: CardBoardEdits) {
   if (!trip.value) return
   await action(async () => {
     const id = trip.value!.id, token = generation
-    await intent.execute(`/trips/${id}/messages`, { content, ...(includeRequirements ? { requirements: requirements(), confirm_constraint_changes: confirmChanges.value } : {}) }, request)
+    const body: Record<string, unknown> = { content }
+    if (includeRequirements) {
+      body.requirements = requirements()
+      body.confirm_constraint_changes = confirmChanges.value
+    }
+    if (cardEdits) body.card_edits = cardEdits
+    await intent.execute(`/trips/${id}/messages`, body, request)
     if (token !== generation || trip.value?.id !== id) return
-    messageText.value = ''; confirmChanges.value = false; await openTrip(id)
+    messageText.value = ''; confirmChanges.value = false
+    customBasePlan.value = null; customBaseArtifactId.value = null
+    showRequirementsDrawer.value = false
+    activeSideTab.value = 'progress'
+    if (route.query.base) {
+      const nextQuery = { ...route.query }
+      delete nextQuery.base
+      await router.replace({ query: nextQuery })
+    }
+    await openTrip(id)
   })
 }
 async function send() { await sendContent(messageText.value || '请根据更新后的需求继续规划。') }
+async function submitCardReplan() {
+  const payload = board.buildReplanPayload()
+  if (!payload) return
+  await sendContent(payload.content, false, payload.card_edits)
+}
+function focusPlace(placeId: string) {
+  highlightedPlaceId.value = placeId
+}
 async function cancel() { if (run.value) await action(async () => { await request(`/task-runs/${run.value!.id}/cancel`, {}); await refresh() }) }
 async function loadVersion() {
   const id = trip.value?.id, number = selectedVersion.value, token = generation
@@ -133,12 +183,20 @@ async function restoreVersion() { const v = trip.value?.versions.find(v => v.ver
 async function refresh() {
   if (!trip.value) return
   const id = trip.value.id, token = generation
-  const snapshot = await request<Snapshot>(`/trips/${id}`)
-  const latest = snapshot.latest_run ? await request<Run>(`/task-runs/${snapshot.latest_run.id}`) : null
-  const sources = await request<typeof evidence.value>(`/trips/${id}/evidence`)
-  if (token !== generation || trip.value?.id !== id) return
-  trip.value = snapshot; run.value = latest; evidence.value = sources
-  if (snapshot.current_version && selectedVersion.value !== snapshot.current_version) { selectedVersion.value = snapshot.current_version; await loadVersion() }
+  candidatesLoading.value = true
+  try {
+    const snapshot = await request<Snapshot>(`/trips/${id}`)
+    const [latest, sources, pool] = await Promise.all([
+      snapshot.latest_run ? request<Run>(`/task-runs/${snapshot.latest_run.id}`) : Promise.resolve(null),
+      request<typeof evidence.value>(`/trips/${id}/evidence`),
+      request<{ candidates: CandidateCard[] }>(`/trips/${id}/candidates`).catch(() => ({ candidates: [] })),
+    ])
+    if (token !== generation || trip.value?.id !== id) return
+    trip.value = snapshot; run.value = latest; evidence.value = sources; candidates.value = pool.candidates
+    if (snapshot.current_version && selectedVersion.value !== snapshot.current_version) { selectedVersion.value = snapshot.current_version; await loadVersion() }
+  } finally {
+    if (token === generation) candidatesLoading.value = false
+  }
 }
 async function listen(token: number) {
   let cursor = 0, failures = 0
@@ -164,7 +222,7 @@ async function listen(token: number) {
 }
 async function openTrip(id?: string) {
   const token = ++generation
-  controller?.abort(); events.value = []; researchNote.value = ''; comparison.value = null; published.value = null; run.value = null; trip.value = null; selectedVersion.value = 0; viewDraft.value = true; evidence.value = { facts: [], places: [] }
+  controller?.abort(); events.value = []; researchNote.value = ''; comparison.value = null; published.value = null; run.value = null; trip.value = null; selectedVersion.value = 0; viewDraft.value = true; evidence.value = { facts: [], places: [] }; candidates.value = []; customBasePlan.value = null; customBaseArtifactId.value = null; highlightedPlaceId.value = ''
   try {
     const [trips, available] = await Promise.all([request<typeof history.value>('/trips'), request<Capabilities>('/capabilities').catch(() => null)])
     if (token !== generation) return
@@ -182,16 +240,32 @@ async function openTrip(id?: string) {
     preferences.value = form.preferences.join('，'); budgetAmount.value = form.budget?.amount || ''; budgetBasis.value = form.budget?.basis || 'total'; budgetIncludes.value = [...(form.budget?.includes || ['activity', 'meal', 'hotel', 'transport'])]
     await refresh()
     if (token !== generation) return
+    const requestedBase = typeof route.query.base === 'string' ? route.query.base : ''
+    if (requestedBase) {
+      try {
+        const saved = await request<PlanResult>(`/trips/${id}/drafts/${requestedBase}`)
+        if (token === generation && saved.kind !== 'planning_attempt' && saved.plan) {
+          customBasePlan.value = saved.plan
+          customBaseArtifactId.value = saved.artifact_id
+        }
+      } catch {
+        // Fallback to default active plan if requested base draft is unavailable.
+      }
+    }
     const requestedVersion = Number(route.query.version)
-    if (trip.value?.versions.some(v => v.version === requestedVersion)) { selectedVersion.value = requestedVersion; viewDraft.value = false; await loadVersion() }
+    if (!requestedBase && trip.value?.versions.some(v => v.version === requestedVersion)) { selectedVersion.value = requestedVersion; viewDraft.value = false; await loadVersion() }
+    activeSideTab.value = active.value ? 'progress' : 'pool'
     void listen(token)
   } catch (e) { if (token === generation) error.value = e instanceof Error ? e.message : String(e) }
 }
+watch(active, isRunning => { if (isRunning) activeSideTab.value = 'progress' })
 watch(() => route.params.tripId, id => { if (!id) { Object.assign(form, emptyForm()); budgetIncludes.value = ['activity', 'meal', 'hotel', 'transport']; preferences.value = ''; budgetAmount.value = ''; messageText.value = '' } void openTrip(id ? String(id) : undefined) }, { immediate: true })
 onUnmounted(() => { generation++; controller?.abort() })
 return { router, form, trip, run, published, history, businessEvents, technicalEvents, mealLabels, budgetLabels, candidateLabels,
-coverageLabels, busy, error, connectionNote, messageText, preferences, researchNote, viewDraft, evidence, budgetIncludes, completedSuggestion,
-showCandidates, budgetAmount, budgetBasis, confirmChanges, selectedVersion, comparison, active, showingDraft, shownPlan,
+coverageLabels, busy, error, connectionNote, messageText, preferences, researchNote, viewDraft, evidence, candidates, candidatesLoading, budgetIncludes, completedSuggestion,
+showCandidates, budgetAmount, budgetBasis, confirmChanges, selectedVersion, comparison, active, showingDraft, shownPlan, shownArtifactId,
+highlightedPlaceId, activeSideTab, showRequirementsDrawer, customBaseArtifactId,
 mapOrder, mapPlaces, shownFacts, planCost, labels, modes, statusLabel, stageLabel, statusColor, pendingIntent,
-time, addConstraint, eventLabel, create, savePreferences, send, cancel, loadVersion, compare, restoreVersion, retryPending, chooseVersion, shownQuality, shownQualityNotes, shownValidations, runHasConflict, canSwitchToDraft, capabilities }
+time, addConstraint, eventLabel, create, savePreferences, send, submitCardReplan, focusPlace, cancel, loadVersion, compare, restoreVersion, retryPending, chooseVersion, shownQuality, shownQualityNotes, shownValidations, runHasConflict, canSwitchToDraft, capabilities,
+...board }
 }

@@ -358,11 +358,39 @@ class CreateTrip(Contract):
     request_id: str = Field(default_factory=uid, max_length=100)
 
 
+class StagedCardItem(Contract):
+    activity_id: str | None = None
+    place_id: str | None = None
+    custom_query: str | None = Field(default=None, max_length=200)
+    kind: Literal["activity", "meal", "hotel", "transport"] = "activity"
+    title: str | None = Field(default=None, max_length=200)
+    locked: bool = False
+
+    @model_validator(mode="after")
+    def has_target(self):
+        if not self.place_id and not (self.custom_query and self.custom_query.strip()):
+            raise ValueError("卡片项必须提供 place_id 或 custom_query")
+        return self
+
+
+class StagedDayBoard(Contract):
+    date: CalendarDate
+    items: list[StagedCardItem] = Field(default_factory=list, max_length=30)
+
+
+class CardBoardEdits(Contract):
+    base_artifact_id: str | None = Field(default=None, max_length=64)
+    days: list[StagedDayBoard] = Field(default_factory=list, max_length=30)
+    removed_place_ids: list[str] = Field(default_factory=list, max_length=100)
+    exclude_removed: bool = False
+
+
 class TripMessage(Contract):
     content: str = Field(min_length=1, max_length=12000)
     requirements: TripRequirements | None = None
     # Explicit acknowledgement required before replacing existing hard constraints.
     confirm_constraint_changes: bool = False
+    card_edits: CardBoardEdits | None = None
     request_id: str = Field(default_factory=uid, max_length=100)
 
 

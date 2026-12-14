@@ -20,16 +20,25 @@ export function useTripResults() {
   const current = computed(() => detail.value?.artifact_id === selectedId.value ? detail.value : null)
   let generation = 0
   let detailRequest = 0
+  let loadedSignature = ''
 
-  async function loadDetail() {
-    if (!selectedId.value) { detail.value = null; return }
+  function summarySignature(summary: PlanResultSummary | undefined) {
+    if (!summary) return ''
+    return JSON.stringify([summary.artifact_id, summary.verdict, summary.version, summary.run_status, summary.preferred])
+  }
+
+  async function loadDetail(expectedSignature = '') {
+    if (!selectedId.value) { detail.value = null; loadedSignature = ''; return }
     const token = generation, sequence = ++detailRequest
     const tripId = String(route.params.tripId), artifactId = selectedId.value
     detailLoading.value = true
     detailError.value = ''
     try {
       const saved = await request<PlanResult>(`/trips/${tripId}/drafts/${artifactId}`)
-      if (token === generation && sequence === detailRequest && artifactId === selectedId.value) detail.value = saved
+      if (token === generation && sequence === detailRequest && artifactId === selectedId.value) {
+        detail.value = saved
+        loadedSignature = expectedSignature || summarySignature(results.value.find(item => item.artifact_id === artifactId))
+      }
     } catch (cause) {
       if (token === generation && sequence === detailRequest) detailError.value = cause instanceof Error ? cause.message : String(cause)
     } finally {
@@ -37,7 +46,7 @@ export function useTripResults() {
     }
   }
 
-  async function refresh() {
+  async function refresh(fromPoll = false) {
     if (refreshing.value) return
     const token = generation, tripId = String(route.params.tripId)
     refreshing.value = true
@@ -51,8 +60,11 @@ export function useTripResults() {
       if (token !== generation) return
       trip.value = snapshot
       results.value = saved
-      selectedId.value = selectResult(saved, selectedId.value, followLatest.value)
-      await loadDetail()
+      const nextId = selectResult(saved, selectedId.value, followLatest.value)
+      const nextSignature = summarySignature(saved.find(item => item.artifact_id === nextId))
+      const unchanged = fromPoll && nextId === selectedId.value && detail.value?.artifact_id === nextId && nextSignature === loadedSignature
+      selectedId.value = nextId
+      if (!unchanged) await loadDetail(nextSignature)
     } catch (cause) {
       if (token === generation) error.value = cause instanceof Error ? cause.message : String(cause)
     } finally {
@@ -78,6 +90,7 @@ export function useTripResults() {
   watch(() => route.params.tripId, () => {
     generation++
     detailRequest++
+    loadedSignature = ''
     trip.value = null
     results.value = []
     detail.value = null
@@ -97,7 +110,7 @@ export function useTripResults() {
   })
 
   // Read saved state while the agent runs; no planning request is created here.
-  const timer = setInterval(() => { if (active.value && !detailLoading.value) void refresh() }, 5000)
+  const timer = setInterval(() => { if (active.value && !detailLoading.value) void refresh(true) }, 5000)
   onUnmounted(() => { generation++; detailRequest++; clearInterval(timer) })
   return { trip, results, selectedId, current, followLatest, loading, refreshing, detailLoading, error, detailError, active, refresh, chooseResult, showLatest }
 }

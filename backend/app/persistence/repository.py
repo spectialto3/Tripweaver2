@@ -107,8 +107,11 @@ class Repository:
             if trip is None:
                 raise NotFound("旅行不存在")
             existing = s.scalar(select(TaskRun).where(TaskRun.trip_id == trip_id, TaskRun.request_id == payload.request_id))
+            incoming_edits = payload.card_edits.model_dump(mode="json") if payload.card_edits else None
             if existing:
-                if existing.input != payload.content or (payload.requirements and existing.requirements != payload.requirements.model_dump(mode="json")):
+                if (existing.input != payload.content
+                        or (payload.requirements and existing.requirements != payload.requirements.model_dump(mode="json"))
+                        or (existing.workflow_state or {}).get("card_edits") != incoming_edits):
                     raise Conflict("request_id 已用于不同的消息")
                 return record(existing)
             if s.scalar(select(TaskRun.id).where(TaskRun.trip_id == trip_id, TaskRun.status.in_(ACTIVE))):
@@ -122,8 +125,9 @@ class Repository:
                 raise Conflict("修改已确认的日期、人数、预算或硬约束需要明确确认")
             trip.requirements = requirements
             trip.revision += 1
+            initial_state = {"card_edits": incoming_edits} if incoming_edits else {}
             run = TaskRun(trip_id=trip_id, request_id=payload.request_id, input=payload.content,
-                          base_revision=trip.revision, requirements=requirements)
+                          base_revision=trip.revision, requirements=requirements, workflow_state=initial_state)
             s.add(run)
             s.flush()
             self.event(s, run.id, "created", {"status": "CREATED", "constraint_changes_confirmed": changes})
